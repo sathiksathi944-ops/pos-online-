@@ -181,6 +181,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
 #grid tr td:first-child{color:var(--muted);font-weight:700}
 #entry.srch{border-color:#ea580c;background:#fff7ed}
 .searchBtn{padding:0 10px}.searchBtn.on{background:linear-gradient(135deg,#f97316,#ea580c);border-color:#c2410c;color:#fff}
+.newBtn{padding:0 10px;color:#166534;border-color:#86efac;background:#f0fdf4}
 .thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#eef2ff;border:1px solid #e2e8f0;flex:none}
 #grid td.name .thumb{display:inline-block}
 #dd .r{grid-template-columns:44px minmax(0,1fr) 90px 110px 80px 60px;align-items:center}
@@ -262,7 +263,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
 
   .entryRow{flex-wrap:wrap}
   #entry{order:1;flex:1 1 100%;height:52px;font-size:17px}
-  #modeSel{order:2;flex:1 1 auto;height:46px} #btnSearch{order:3;height:46px} #btnMulti{order:3;height:46px;padding:0 10px} #qtyIn{order:4;width:62px;height:46px;padding:4px}
+  #modeSel{order:2;flex:1 1 auto;height:46px} #btnNew{order:3;height:46px} #btnSearch{order:3;height:46px} #btnMulti{order:3;height:46px;padding:0 10px} #qtyIn{order:4;width:62px;height:46px;padding:4px}
   #btnAdd{order:5;height:46px;flex:1 1 70px}
   #dd{width:100%} #dd .r{grid-template-columns:40px minmax(0,1fr) 70px;font-size:14px} #dd .r span{display:none} #dd .r .thumb+b+span+span+b{display:block}
 
@@ -321,7 +322,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
   .tile.grand small{font-size:12px} .tile.grand b{font-size:clamp(26px,5.5vh,36px)}
   .discRow{margin-top:6px} .discRow input{padding:5px 8px}
   #bTender{margin-top:8px!important;padding:clamp(10px,2.2vh,16px) 0!important;font-size:clamp(17px,3vh,22px)!important}
-  #entry,#qtyIn,#btnAdd,#btnMulti,#btnSearch{height:44px}
+  #entry,#qtyIn,#btnAdd,#btnMulti,#btnNew,#btnSearch{height:44px}
   #btnFs{padding:7px 9px;min-height:0;display:inline-flex;align-items:center}
 }
 @media (min-width:701px) and (max-height:640px){
@@ -385,6 +386,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
           <select id="modeSel" title="Bill mode"><option>Retail</option><option>Wholesale</option><option>Return</option></select>
           <input id="entry" autocomplete="off" placeholder="Scan barcode / type code + Enter   (F4 = search by name · 5*code = qty 5)">
           <button id="btnSearch" class="multiBtn searchBtn" type="button" title="Search items by name (F4). Normal typing only accepts an exact barcode / SKU."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><small>Search<br>F4</small></button>
+          <button id="btnNew" class="multiBtn newBtn" type="button" title="New bill (F2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg><small>New<br>F2</small></button>
           <button id="btnMulti" class="multiBtn" type="button" title="Quantity mode: Single = adds 1 automatically, Multiple = asks the quantity in a popup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 4h10a3 3 0 0 1 3 3v10"/><path d="M9.5 14.5h4M11.5 12.5v4"/></svg><small id="multiLbl">Single<br>qty</small></button>
           <input id="qtyIn" type="number" step="any" value="1" title="Quantity for the next item">
           <button class="b-blue" id="btnAdd">ADD</button>
@@ -1461,7 +1463,12 @@ function bindEvents(){
     else if(e.key==='ArrowUp'){ e.preventDefault(); ddMove(-1); }
     else if(e.key==='Escape'){ en.value=''; ddHide(); if(A.search) setSearch(false); }
   });
-  en.addEventListener('blur', function(){ setTimeout(ddHide, 150); });
+  en.addEventListener('blur', function(e){
+    var rt = e.relatedTarget; if(rt && rt.id==='btnSearch') return;
+    if(A.search) setSearch(false);                         // clicked somewhere else -> search switches itself off
+    setTimeout(ddHide, 150);
+  });
+  $('#btnSearch').addEventListener('mousedown', function(e){ e.preventDefault(); });   // keep focus in the box
   $('#dd').addEventListener('mousedown', function(e){
     var r = e.target.closest('.r'); if(!r) return; e.preventDefault();
     var it = ddItems[Number(r.dataset.i)], q = readQtyIn(), txt = en.value, p = txt.indexOf('*');
@@ -1472,6 +1479,7 @@ function bindEvents(){
   $('#btnAdd').onclick = onEntry;
   $('#mTender').onclick = function(){ $('#bTender').click(); };
   $('#btnSearch').onclick = function(){ setSearch(!A.search); };
+  $('#btnNew').onclick = function(){ newBillAsk(); };
   $('#btnMulti').onclick = function(){ setMulti(!A.multi); focusEntry(); };
   $('#btnAddItem').onclick = function(){ itemDlg(null); };
   $('#btnEditItem').onclick = function(){ var l = A.bill.lines[A.lastLine], it = l && A.bySku[l.sku.toLowerCase()]; if(it) itemDlg(it); };
