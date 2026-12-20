@@ -179,6 +179,8 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
 #entry,#qtyIn,#btnAdd{height:48px}
 
 #grid tr td:first-child{color:var(--muted);font-weight:700}
+#entry.srch{border-color:#ea580c;background:#fff7ed}
+.searchBtn{padding:0 10px}.searchBtn.on{background:linear-gradient(135deg,#f97316,#ea580c);border-color:#c2410c;color:#fff}
 .thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#eef2ff;border:1px solid #e2e8f0;flex:none}
 #grid td.name .thumb{display:inline-block}
 #dd .r{grid-template-columns:44px minmax(0,1fr) 90px 110px 80px 60px;align-items:center}
@@ -260,7 +262,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
 
   .entryRow{flex-wrap:wrap}
   #entry{order:1;flex:1 1 100%;height:52px;font-size:17px}
-  #modeSel{order:2;flex:1 1 auto;height:46px} #btnMulti{order:3;height:46px;padding:0 10px} #qtyIn{order:4;width:62px;height:46px;padding:4px}
+  #modeSel{order:2;flex:1 1 auto;height:46px} #btnSearch{order:3;height:46px} #btnMulti{order:3;height:46px;padding:0 10px} #qtyIn{order:4;width:62px;height:46px;padding:4px}
   #btnAdd{order:5;height:46px;flex:1 1 70px}
   #dd{width:100%} #dd .r{grid-template-columns:40px minmax(0,1fr) 70px;font-size:14px} #dd .r span{display:none} #dd .r .thumb+b+span+span+b{display:block}
 
@@ -319,7 +321,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
   .tile.grand small{font-size:12px} .tile.grand b{font-size:clamp(26px,5.5vh,36px)}
   .discRow{margin-top:6px} .discRow input{padding:5px 8px}
   #bTender{margin-top:8px!important;padding:clamp(10px,2.2vh,16px) 0!important;font-size:clamp(17px,3vh,22px)!important}
-  #entry,#qtyIn,#btnAdd,#btnMulti{height:44px}
+  #entry,#qtyIn,#btnAdd,#btnMulti,#btnSearch{height:44px}
   #btnFs{padding:7px 9px;min-height:0;display:inline-flex;align-items:center}
 }
 @media (min-width:701px) and (max-height:640px){
@@ -381,7 +383,8 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
       <div class="card">
         <div class="entryRow">
           <select id="modeSel" title="Bill mode"><option>Retail</option><option>Wholesale</option><option>Return</option></select>
-          <input id="entry" autocomplete="off" placeholder="Scan barcode / type SKU or name   (5*rice = qty 5)">
+          <input id="entry" autocomplete="off" placeholder="Scan barcode / type code + Enter   (F4 = search by name · 5*code = qty 5)">
+          <button id="btnSearch" class="multiBtn searchBtn" type="button" title="Search items by name (F4). Normal typing only accepts an exact barcode / SKU."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><small>Search<br>F4</small></button>
           <button id="btnMulti" class="multiBtn" type="button" title="Quantity mode: Single = adds 1 automatically, Multiple = asks the quantity in a popup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 4h10a3 3 0 0 1 3 3v10"/><path d="M9.5 14.5h4M11.5 12.5v4"/></svg><small id="multiLbl">Single<br>qty</small></button>
           <input id="qtyIn" type="number" step="any" value="1" title="Quantity for the next item">
           <button class="b-blue" id="btnAdd">ADD</button>
@@ -399,7 +402,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
           <button id="bQtyE" class="b-ghost">Edit Qty <small>F3</small></button>
           <button id="bRem" class="b-red">Remove</button>
           <button id="bDisc" class="b-orange">Discount <small>F7</small></button>
-          <button id="bHold" class="b-purple">Hold <small>F4</small></button>
+          <button id="bHold" class="b-purple">Hold <small>F9</small></button>
           <button id="bRecall" class="b-purple">Recall <small id="heldCnt"></small><small>F6</small></button>
           <button id="bNew" class="b-ghost">New <small>F2</small></button>
           <button id="bPrint" class="b-teal">Print Last <small>F8</small></button>
@@ -831,6 +834,7 @@ var ddItems = [], ddSel = -1, ddArrowed = false;
 function stripQty(q){ var p = q.indexOf('*'); if(p>0 && !isNaN(Number(q.slice(0,p)))) return q.slice(p+1).trim(); return q; }
 function ddUpdate(){
   var q = stripQty($('#entry').value.trim()), dd = $('#dd');
+  if(!A.search){ dd.classList.add('hidden'); ddItems=[]; ddSel=-1; return; }
   ddArrowed = false;
   if(!q){ dd.classList.add('hidden'); ddItems=[]; return; }
   ddItems = searchItems(q); ddSel = ddItems.length ? 0 : -1;
@@ -852,7 +856,7 @@ function ddHide(){ $('#dd').classList.add('hidden'); ddItems=[]; ddSel=-1; }
    ===================================================================== */
 function readQtyIn(){ var v = parseFloat($('#qtyIn').value); return (isFinite(v) && v>0) ? v : 1; }
 function commitEntry(it, q, pre){
-  var done = function(){ $('#qtyIn').value = 1; focusEntry(); };
+  var done = function(){ $('#qtyIn').value = 1; setSearch(false); focusEntry(); };
   if(A.multi && pre===null){
     qtyDlg(it, q).then(function(v){ if(v) addItem(it, v); done(); });
   } else { addItem(it, q); done(); }
@@ -864,11 +868,20 @@ function onEntry(){
   if(p>0 && !isNaN(Number(txt.slice(0,p)))){ q = Math.abs(Number(txt.slice(0,p))); pre = q; txt = txt.slice(p+1).trim(); }
   if(!(q>0)) q = 1;
   var it = findExact(txt);
-  if(!it && ddItems.length){ it = (ddArrowed || ddItems.length) ? ddItems[Math.max(ddSel,0)] : null; }
-  else if(it && ddArrowed && ddItems[ddSel]) it = ddItems[ddSel];
+  if(A.search){                                  // F4 search mode: the list may decide
+    if(!it && ddItems.length){ it = ddItems[Math.max(ddSel,0)]; }
+    else if(it && ddArrowed && ddItems[ddSel]) it = ddItems[ddSel];
+  }                                              // normal mode: ONLY an exact barcode / SKU is accepted
   inp.value = ''; ddHide();
-  if(!it){ setStatus('Not found: '+txt, true); inp.focus(); return; }
+  if(!it){ setStatus('Not found: '+txt+(A.search?'':'   (press F4 to search by name)'), true); inp.focus(); return; }
   commitEntry(it, q, pre);
+}
+function setSearch(on){
+  A.search = !!on;
+  var en = $('#entry'); en.classList.toggle('srch', A.search); $('#btnSearch').classList.toggle('on', A.search);
+  en.placeholder = A.search ? 'SEARCH MODE: type part of the item name / code, ↑↓ to choose, Enter to add' : 'Scan barcode / type code + Enter   (F4 = search by name · 5*code = qty 5)';
+  if(A.search){ setStatus('Search mode ON (F4). Type the item name - the list will appear.', false); en.focus(); ddUpdate(); }
+  else ddHide();
 }
 /* ---- Single / Multiple quantity mode + the quantity popup ---- */
 function setMulti(on){
@@ -1004,7 +1017,7 @@ function renderBill(){
   var b = A.bill, incl = setBool('Prices_Include_Tax', false), tb = $('#grid'), h = '';
   for(var i=b.lines.length-1; i>=0; i--){          // newest line first (on top)
     var l = b.lines[i], a = lineAmounts(l, incl);
-    h += '<tr data-i="'+i+'" class="'+(i===A.lastLine?'sel':'')+'"><td>'+(i+1)+'</td><td>'+esc(l.sku)+'</td><td class="name" title="'+esc(l.name)+'">'+thumbHtml(A.bySku[l.sku.toLowerCase()], l.name)+esc(l.name)+'</td>'+
+    h += '<tr data-i="'+i+'" class="'+(i===A.lastLine?'sel':'')+'"><td>'+(b.lines.length-i)+'</td><td>'+esc(l.sku)+'</td><td class="name" title="'+esc(l.name)+'">'+thumbHtml(A.bySku[l.sku.toLowerCase()], l.name)+esc(l.name)+'</td>'+
       '<td class="num"><input data-f="qty" type="number" step="any" value="'+l.qty+'" class="'+(l.qty<0?'neg':'')+'"></td>'+
       '<td class="num">'+n2(l.price)+'</td>'+
       '<td class="num"><input data-f="disc" type="number" step="any" value="'+l.disc+'"></td>'+
@@ -1446,7 +1459,7 @@ function bindEvents(){
     if(e.key==='Enter'){ e.preventDefault(); onEntry(); }
     else if(e.key==='ArrowDown'){ e.preventDefault(); ddMove(1); }
     else if(e.key==='ArrowUp'){ e.preventDefault(); ddMove(-1); }
-    else if(e.key==='Escape'){ en.value=''; ddHide(); }
+    else if(e.key==='Escape'){ en.value=''; ddHide(); if(A.search) setSearch(false); }
   });
   en.addEventListener('blur', function(){ setTimeout(ddHide, 150); });
   $('#dd').addEventListener('mousedown', function(e){
@@ -1458,6 +1471,7 @@ function bindEvents(){
   });
   $('#btnAdd').onclick = onEntry;
   $('#mTender').onclick = function(){ $('#bTender').click(); };
+  $('#btnSearch').onclick = function(){ setSearch(!A.search); };
   $('#btnMulti').onclick = function(){ setMulti(!A.multi); focusEntry(); };
   $('#btnAddItem').onclick = function(){ itemDlg(null); };
   $('#btnEditItem').onclick = function(){ var l = A.bill.lines[A.lastLine], it = l && A.bySku[l.sku.toLowerCase()]; if(it) itemDlg(it); };
@@ -1509,7 +1523,7 @@ function bindEvents(){
     if($('.mback') || $('#app').classList.contains('hidden')) return;
     var k = e.key;
     if(k==='F2'){ e.preventDefault(); newBillAsk(); } else if(k==='F3'){ e.preventDefault(); editQty(); }
-    else if(k==='F4'){ e.preventDefault(); holdBill(); } else if(k==='F6'){ e.preventDefault(); recallDlg(); }
+    else if(k==='F4'){ e.preventDefault(); setSearch(!A.search); } else if(k==='F9'){ e.preventDefault(); holdBill(); } else if(k==='F6'){ e.preventDefault(); recallDlg(); }
     else if(k==='F7'){ e.preventDefault(); discountDlg(); } else if(k==='F8'){ e.preventDefault(); printLast(); }
     else if(k==='Enter' && (e.ctrlKey||e.metaKey)){ e.preventDefault(); tender(); }
   });
