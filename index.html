@@ -179,6 +179,8 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
 #entry,#qtyIn,#btnAdd{height:48px}
 
 #grid tr td:first-child{color:var(--muted);font-weight:700}
+.du{margin-left:4px;color:var(--muted);font-weight:700;font-size:11.5px}
+@media (max-width:700px){.du{display:none}}
 #entry.srch{border-color:#ea580c;background:#fff7ed}
 .searchBtn{padding:0 10px}.searchBtn.on{background:linear-gradient(135deg,#f97316,#ea580c);border-color:#c2410c;color:#fff}
 .newBtn{padding:0 10px;color:#166534;border-color:#86efac;background:#f0fdf4}
@@ -278,7 +280,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
   #grid td:nth-child(4){grid-area:2/1/3/2} #grid td:nth-child(5){grid-area:2/2/3/3} #grid td:nth-child(6){grid-area:2/3/3/4}
   #grid td:nth-child(8){grid-area:1/3/2/4;text-align:right!important;font-size:19px;align-self:center}
   #grid td:nth-child(4)::before,#grid td:nth-child(5)::before,#grid td:nth-child(6)::before{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase}
-  #grid td:nth-child(4)::before{content:"Qty"} #grid td:nth-child(5)::before{content:"Price"} #grid td:nth-child(6)::before{content:"Disc %"}
+  #grid td:nth-child(4)::before{content:"Qty"} #grid td:nth-child(5)::before{content:"Price"} #grid td:nth-child(6)::before{content:"Disc " attr(data-u)}
   #grid td:nth-child(5){align-self:center;font-size:16px;font-weight:700}
   #grid input{width:100%;text-align:center;font-size:17px;padding:8px 4px;min-height:42px}
   #grid tr:not([data-i]){display:block} #grid tr:not([data-i]) td{display:block}
@@ -331,25 +333,88 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
   #v-bill .btnRow button{padding:6px 9px;font-size:13px}
 }
 @media (max-width:700px){#btnFs{display:none}}
+
+#btnImport{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 4px 12px rgba(29,78,216,.45);padding:8px 14px;border-radius:99px}
+#btnImport svg{width:18px;height:18px}
+#btnAlerts{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 4px 12px rgba(217,119,6,.45);padding:8px 14px;border-radius:99px}
+#btnAlerts .bd{background:#ef4444;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;font-weight:800}
+#btnAlerts .bd:empty{display:none}
+details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--blue,#2563eb);padding:4px 0}
+.alT{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}.alT th,.alT td{padding:5px 8px;border-bottom:1px solid #e5e7eb;text-align:left}.alT tr.alR{cursor:pointer}.alT tr.alR:hover{background:#f1f5f9}.alH{font-weight:800;margin:10px 0 4px}.alH.r{color:#dc2626}.alH.o{color:#d97706}
+.imp .impStep{display:flex;gap:12px;margin-bottom:12px} .imp .impStep>b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.impBtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;align-items:center}
+.imp .hint{font-size:12px;color:var(--muted)}
+.impChips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px} .impChips span{padding:4px 12px;border-radius:99px;font-weight:700;font-size:13px;color:#fff}
+.impChips .c1{background:#16a34a}.impChips .c2{background:#2563eb}.impChips .c3{background:#dc2626}.impChips .c4{background:#64748b}
+#impOpts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0 8px} #impOpts label{font-size:13.5px;font-weight:600}
+.impTbl{max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:10px} .impTbl table{font-size:12.5px} .impTbl td,.impTbl th{padding:5px 8px;white-space:nowrap}
+.pill{padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;color:#fff} .pill.n{background:#16a34a}.pill.u{background:#2563eb}.pill.s{background:#64748b}.pill.e{background:#dc2626;white-space:normal}
+.impErr{background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px 12px;font-weight:600;font-size:13px;margin:6px 0}
+@media (max-width:700px){#btnImport{order:8;font-size:0;gap:0;padding:8px 12px;min-height:38px}#btnImport svg{width:20px;height:20px}#btnAlerts{order:8;font-size:0;gap:2px;padding:8px 12px;min-height:38px}#btnAlerts:before{content:'⚠';font-size:16px}#btnAlerts .bd{font-size:10px}}
+</style>
+<style id="loginStyle">
+.lwrap{display:flex;align-items:stretch;justify-content:center;width:min(410px,100%)}
+.lside{display:none}
+.lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
+#lNet{display:flex;justify-content:center}
+#lNet span{display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600}
+#lNet span:before{content:"";width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+#lNet span.off{background:#fffbeb;color:#b45309;border-color:#fde68a}#lNet span.off:before{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.eye{display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0!important}.eye svg{width:19px;height:19px}
+.lcard .fld input:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.18)}
+#lGo:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+@media (min-width:901px){
+  .lwrap{width:min(940px,100%);min-height:560px;border-radius:28px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.5);animation:lrise .5s ease both}
+  .lside{display:flex;flex-direction:column;justify-content:center;flex:1.05;padding:48px 44px;color:#e0e7ff;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),linear-gradient(150deg,#4338ca,#1e3a8a);position:relative;overflow:hidden}
+  .lside:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-140px;top:-140px;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+  .lside:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;left:-120px;bottom:-120px;background:radial-gradient(circle,rgba(56,189,248,.3),transparent 70%)}
+  .lside>*{position:relative;z-index:1}
+  .lside .appicon{width:76px;height:76px;border-radius:20px;box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 0 5px rgba(255,255,255,.18)}
+  .lside h1{margin:20px 0 6px;font-size:34px;font-weight:800;color:#fff;letter-spacing:-.5px}
+  .lside .sub{margin:0 0 28px;font-size:15px;color:#c7d2fe;max-width:340px}
+  .lside ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .lside li{display:flex;gap:14px;align-items:flex-start}
+  .lside li i{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:#fff}
+  .lside li i svg{width:21px;height:21px}
+  .lside li b{display:block;color:#fff;font-size:14.5px}.lside li span{display:block;font-size:12.5px;color:#c7d2fe;margin-top:1px}
+  .lwrap .lcard{width:420px;flex:none;border-radius:0;box-shadow:none;animation:none;padding:46px 40px 30px;display:flex;flex-direction:column;justify-content:center}
+  .lwrap .lbrand{text-align:left;margin-bottom:10px}
+  .lwrap .lbrand #lIcon{display:none}
+  .lwrap .lbrand h2{font-size:28px}
+  .lwrap .lfoot{display:none}
+}
 </style>
 <style id="pageStyle">@page{size:auto;margin:0}</style>
 </head>
 <body>
 <div id="login" class="hidden">
+ <div class="lwrap">
+  <aside class="lside">
+    <img class="appicon" alt="">
+    <h1>Branch Billing</h1>
+    <p class="sub">Fast, simple billing for every branch of your business.</p>
+    <ul>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/></svg></i><div><b>All branches, one place</b><span>Every branch bills on its own PC and syncs to the head office.</span></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></i><div><b>Works offline</b><span>Keep billing even when the internet is down.</span></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5H7z"/><path d="M12 12v5M9.5 14.5L12 12l2.5 2.5"/></svg></i><div><b>Google Sheets sync</b><span>Sales and stock saved safely in your own Sheet.</span></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Secure login</b><span>Admin and Cashier access are kept separate.</span></div></li>
+    </ul>
+  </aside>
   <div class="lcard">
-    <div class="lbrand"><img class="appicon" alt=""><h2>Branch Billing</h2><p>Fast billing · works offline · all branches in one place</p></div>
+    <div class="lbrand"><img class="appicon" id="lIcon" alt=""><h2>Welcome back</h2><p>Sign in to start billing</p></div>
     <label for="lUser">Username</label>
     <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
       <input id="lUser" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Enter username"></div>
     <label for="lPass">Password</label>
     <div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-      <input id="lPass" type="password" autocomplete="current-password" placeholder="Enter password"><button type="button" class="eye" id="lEye">Show</button></div>
+      <input id="lPass" type="password" autocomplete="current-password" placeholder="Enter password"><button type="button" class="eye" id="lEye" title="Show / hide password" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div id="lErr"></div>
     <button class="b-blue" id="lGo">Login</button>
     <div id="lNet" style="margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center"></div>
-    <details><summary>Server (first time only)</summary><input id="lUrl" placeholder="https://script.google.com/macros/s/.../exec"></details>
-    <div class="lfoot"><span>🔒 Secure login</span><span>☁ Google Sheets sync</span><span>⚡ Offline ready</span></div>
+    <details id="lSrv" class="hidden"><summary>Server setup</summary><input id="lUrl" placeholder="https://script.google.com/macros/s/.../exec"></details>
+    <div class="lfoot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Secure login</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5H7z"/><path d="M12 12v5M9.5 14.5L12 12l2.5 2.5"/></svg>Sheets sync</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Offline ready</span></div>
   </div>
+ </div>
 </div>
 
 <div id="app" class="hidden">
@@ -363,6 +428,8 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
     <button class="b-green" id="btnSync">⟳ Sync Now</button>
     <span class="spacer"></span>
     <button id="btnAddItem" class="adminOnly" title="Add a new item to the catalog (saved in Google Sheet)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add Item</button>
+    <button id="btnImport" class="adminOnly" title="Import many items from an Excel sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Import</button>
+    <button id="btnAlerts" class="adminOnly" title="Expired / expiring items and low stock">⚠ Alerts<span class="bd" id="alBd"></span></button>
     <div id="nav">
       <button data-v="bill" class="active">Billing</button>
       <button data-v="hist">History</button>
@@ -394,7 +461,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
         </div>
         <div class="gridWrap">
           <table>
-            <thead><tr><th>#</th><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Disc %</th><th class="num">Tax %</th><th class="num">Total</th></tr></thead>
+            <thead><tr><th>#</th><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Disc</th><th class="num">Tax %</th><th class="num">Total</th></tr></thead>
             <tbody id="grid"></tbody>
           </table>
         </div>
@@ -732,7 +799,7 @@ function normKey(s){
   return s;
 }
 function indexCatalog(list){
-  A.catalog = list; A.bySku = {}; A.byBar = {}; A.byNorm = {};
+  A.catalog = list; setTimeout(updAlertBadge, 0); A.bySku = {}; A.byBar = {}; A.byNorm = {};
   list.forEach(function(it){
     it._hay = (it.name+' '+it.sku+' '+it.bar).toLowerCase();
     A.bySku[it.sku.toLowerCase()] = it;
@@ -740,6 +807,40 @@ function indexCatalog(list){
     var ns = 's:'+normKey(it.sku); if(!A.byNorm[ns]) A.byNorm[ns] = it;
     if(it.bar){ var nb = 'b:'+normKey(it.bar); if(!A.byNorm[nb]) A.byNorm[nb] = it; }
   });
+}
+function alertLists(days){
+  var ex = [], soon = [], low = [];
+  A.catalog.forEach(function(c){
+    if(!c.active) return;
+    var xi = expInfo(c); if(xi){ if(xi.days < 0) ex.push({c:c, d:xi.days}); else if(xi.days <= days) soon.push({c:c, d:xi.days}); }
+    var mq = Number(c.minq); if(c.minq!=='' && c.minq!=null && mq>0 && stockOf(c.sku) <= mq) low.push({c:c});
+  });
+  ex.sort(function(a,b){ return b.d - a.d; }); soon.sort(function(a,b){ return a.d - b.d; });
+  return {ex:ex, soon:soon, low:low};
+}
+function updAlertBadge(){
+  var b = $('#alBd'); if(!b) return;
+  var L = alertLists(Number(setting('Expiry_Warn_Days',30))||30), n = L.ex.length + L.soon.length + L.low.length;
+  b.textContent = n ? (n>99?'99+':n) : '';
+}
+function alertsDlg(){
+  if(!isAdmin()) return;
+  var days = Number(setting('Expiry_Warn_Days',30))||30;
+  var html = '<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:13px">Show items expiring within <input id="alDays" type="number" min="1" max="365" value="'+days+'" style="width:70px"> days</div><div id="alBody"></div>';
+  return modal({title:'⚠ Expiry & stock alerts', html:html, wide:true, buttons:[{id:'cancel',label:'Close'}], onOpen:function(root, close){
+    var draw = function(){
+      var d = Math.max(1, Number($('#alDays',root).value)||30), L = alertLists(d);
+      var tbl = function(rows, cols){ return rows.length ? '<table class="alT"><thead><tr>'+cols.map(function(c){ return '<th>'+c+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>' : '<div class="hint">None 👍</div>'; };
+      var row = function(o, extra){ return '<tr class="alR" data-sku="'+esc(o.c.sku)+'"><td>'+esc(o.c.name)+'<div class="hint">'+esc(o.c.sku)+(o.c.batch?' · batch '+esc(o.c.batch):'')+'</div></td>'+extra+'</tr>'; };
+      $('#alBody',root).innerHTML =
+        '<div class="alH r">Expired ('+L.ex.length+')</div>'+tbl(L.ex.map(function(o){ return row(o,'<td>'+esc(o.c.exp)+'</td><td>'+(-o.d)+' days ago</td><td>'+stockOf(o.c.sku)+'</td>'); }), ['Item','Expiry','Expired','In stock'])+
+        '<div class="alH o">Expiring within '+d+' days ('+L.soon.length+')</div>'+tbl(L.soon.map(function(o){ return row(o,'<td>'+esc(o.c.exp)+'</td><td>'+o.d+' days left</td><td>'+stockOf(o.c.sku)+'</td>'); }), ['Item','Expiry','Left','In stock'])+
+        '<div class="alH o">Low stock ('+L.low.length+')</div>'+tbl(L.low.map(function(o){ return row(o,'<td>'+stockOf(o.c.sku)+'</td><td>'+o.c.minq+'</td>'); }), ['Item','In stock','Min level'])+
+        '<div class="hint">Tap a row to edit that item. Set Expiry date / Min stock in Add/Edit Item → "More details", or in the Excel import.</div>';
+      Array.prototype.forEach.call(root.querySelectorAll('tr.alR'), function(tr){ tr.onclick = function(){ var it = A.bySku[tr.getAttribute('data-sku').toLowerCase()]; if(it){ close('x'); setTimeout(function(){ itemDlg(it); }, 50); } }; });
+    };
+    $('#alDays',root).oninput = draw; draw();
+  }});
 }
 function pendingQtyBySku(){
   var m = {};
@@ -795,7 +896,7 @@ function refreshCatalog(silent){
    ===================================================================== */
 function newBill(mode){ return {mode:mode||'Retail', discPct:0, lines:[]}; }
 function lineAmounts(l, incl){
-  var b = l.qty * l.price * (1 - l.disc/100), net, tax, gross;
+  var b = (l.dt==='A') ? l.qty * Math.max(0, l.price - l.disc) : l.qty * l.price * (1 - l.disc/100), net, tax, gross;
   if(incl){ gross = b; tax = b - b/(1+l.tax/100); net = gross - tax; }
   else    { net = b; tax = b*l.tax/100; gross = b + tax; }
   return {net:rnd2(net), tax:rnd2(tax), gross:rnd2(gross)};
@@ -809,6 +910,18 @@ function calcTotals(b){
 }
 function qtyInBill(sku){ return A.bill.lines.reduce(function(s,l){ return l.sku===sku ? s+l.qty : s; }, 0); }
 function priceFor(it, mode){ var p = it.retail; if(mode==='Wholesale' && it.whole > 0) p = it.whole; return p; }
+/* ---- item-level RETAIL discount: % (dt 'P') or amount off each unit (dt 'A') ---- */
+function effPct(l){ if(l.dt!=='A') return l.disc; return l.price>0 ? Math.min(100, Math.round(l.disc/l.price*1e6)/1e4) : 0; }
+function discUnit(l){ return l.dt==='A' ? (cur().trim() || 'Rs') : '%'; }
+function itemDisc(it, mode){
+  if(mode!=='Retail' || !(it.dval>0) || !it.dtype) return {disc:0, dt:'P'};
+  var price = priceFor(it, 'Retail');
+  return it.dtype==='AMT' ? {disc:Math.min(it.dval, price), dt:'A'} : {disc:Math.min(100, it.dval), dt:'P'};
+}
+function sdTxt(l){                                  // discount text of a saved bill line
+  if(l.disc_type==='A' && l.disc_val>0) return '-'+cur()+n2(l.disc_val)+' each';
+  return l.disc_pct ? '-'+l.disc_pct+'%' : '';
+}
 function maxDisc(){ var m = parseFloat(setting('Max_Disc_Pct','100')); return (m>0) ? m : 100; }
 
 /* =====================================================================
@@ -922,8 +1035,15 @@ function checkStock(it, addQty){
   if(addQty > avail + 1e-7){ setStatus('Only '+avail+' left in stock: '+it.name, true); return false; }
   return true;
 }
+function expInfo(it){
+  if(!it.exp) return null;
+  var t = new Date(); t.setHours(0,0,0,0); var p = it.exp.split('-'), e = new Date(+p[0], +p[1]-1, +p[2]);
+  return {days: Math.round((e - t)/86400000)};
+}
 function addItem(it, qty){
   if(!it.active){ setStatus('Item is inactive: '+it.name, true); return; }
+  var xi = (A.bill.mode!=='Return') ? expInfo(it) : null;
+  if(xi && xi.days < 0 && !confirm('⚠ EXPIRED\n\n'+it.name+'\nExpired on '+it.exp+' ('+(-xi.days)+' day'+(xi.days===-1?'':'s')+' ago)\n\nSell it anyway?')){ setStatus('Not added - expired: '+it.name, true); return; }
   var b = A.bill; qty = (b.mode==='Return') ? -Math.abs(qty) : Math.abs(qty);
   var found = -1; for(var i=0;i<b.lines.length;i++) if(b.lines[i].sku.toLowerCase()===it.sku.toLowerCase()){ found = i; break; }
   var sel;
@@ -933,11 +1053,16 @@ function addItem(it, qty){
   } else {
     if(b.lines.length >= MAX_LINES){ setStatus('Bill is full ('+MAX_LINES+' lines). Finish or hold this bill.', true); return; }
     if(!checkStock(it, qty)) return;
-    b.lines.push({sku:it.sku, name:it.name, qty:qty, price:priceFor(it,b.mode), disc:0, tax:it.tax});
+    var d = itemDisc(it, b.mode);
+    b.lines.push({sku:it.sku, name:it.name, qty:qty, price:priceFor(it,b.mode), disc:d.disc, dt:d.dt, auto:true, tax:it.tax});
     sel = b.lines.length-1;
   }
   A.lastLine = sel; renderBill();
-  setStatus('Added: '+b.lines[sel].name+'   (qty '+b.lines[sel].qty+')', false);
+  var warn = '';
+  if(xi && xi.days >= 0 && xi.days <= (Number(setting('Expiry_Warn_Days', 30))||30)) warn = '   ⚠ expires in '+xi.days+' day'+(xi.days===1?'':'s')+' ('+it.exp+')';
+  else if(xi && xi.days < 0) warn = '   ⚠ EXPIRED '+it.exp;
+  var mq = Number(it.minq); if(it.minq!=='' && it.minq!=null && mq>0 && stockOf(it.sku)-qtyInBill(it.sku) <= mq) warn += '   ⚠ low stock';
+  setStatus('Added: '+b.lines[sel].name+'   (qty '+b.lines[sel].qty+')'+warn, !!warn);
 }
 function selLine(){
   var n = A.bill.lines.length;
@@ -977,22 +1102,23 @@ function removeLine(i, confirm){
 }
 function discountDlg(){
   var b = A.bill; if(!b.lines.length){ setStatus('Add an item first.', true); return; }
-  var i = selLine(), mx = maxDisc();
+  var i = selLine(), mx = maxDisc(), L0 = b.lines[i];
+  var lim = function(w){ return w==='line' && L0.dt==='A' ? L0.price : mx; }, unit = function(w){ return w==='line' ? discUnit(L0) : '%'; };
   modal({title:'Discount', html:
     '<div style="margin-bottom:10px;font-weight:600">Apply to:</div>'+
     '<label><input type="radio" name="dw" value="line" checked> Selected line — '+esc(b.lines[i].name)+'</label><br>'+
     '<label><input type="radio" name="dw" value="bill"> Whole bill</label>'+
-    '<div style="margin:12px 0 6px;font-weight:600">Discount % (0 - '+mx+')</div><input class="big2" id="dv" type="number" step="any" value="'+b.lines[i].disc+'">',
+    '<div id="dlbl" style="margin:12px 0 6px;font-weight:600">Discount '+unit('line')+' (0 - '+lim('line')+')</div><input class="big2" id="dv" type="number" step="any" value="'+b.lines[i].disc+'">',
     buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Apply',primary:true,validate:function(root){
-      var v = Number($('#dv',root).value); if(isNaN(v) || v<0 || v>mx){ $('#dv',root).style.outline='2px solid red'; return false; }
+      var w = $('input[name=dw]:checked', root).value, v = Number($('#dv',root).value); if(isNaN(v) || v<0 || v>lim(w)){ $('#dv',root).style.outline='2px solid red'; return false; }
     }}],
     onOpen:function(root){
-      $$('input[name=dw]',root).forEach(function(r){ r.onchange=function(){ $('#dv',root).value = (r.value==='line' && r.checked) ? b.lines[i].disc : b.discPct; }; });
+      $$('input[name=dw]',root).forEach(function(r){ r.onchange=function(){ var w = r.value; $('#dv',root).value = (w==='line') ? b.lines[i].disc : b.discPct; $('#dlbl',root).textContent = 'Discount '+unit(w)+' (0 - '+lim(w)+')'; }; });
     }
   }).then(function(r){
     if(r.id!=='ok') return;
     var v = Number($('#dv',r.root).value), w = $('input[name=dw]:checked', r.root).value;
-    if(w==='line') b.lines[i].disc = v; else b.discPct = v;
+    if(w==='line'){ b.lines[i].disc = v; b.lines[i].auto = false; } else b.discPct = v;
     A.lastLine = i; renderBill();
   });
 }
@@ -1001,7 +1127,7 @@ function setMode(nm){
   if(nm===prev) return;
   var proceed = function(){
     if(b.lines.length && (nm==='Return' || prev==='Return')){ A.bill = newBill(nm); A.lastLine = -1; }
-    else { b.mode = nm; b.lines.forEach(function(l){ var it = A.bySku[l.sku.toLowerCase()]; if(it) l.price = priceFor(it, nm); }); }
+    else { b.mode = nm; b.lines.forEach(function(l){ var it = A.bySku[l.sku.toLowerCase()]; if(it){ l.price = priceFor(it, nm); if(l.auto){ var d = itemDisc(it, nm); l.disc = d.disc; l.dt = d.dt; } } }); }
     $('#billDisc').value = A.bill.discPct; renderBill(); setStatus('Mode: '+nm, false); focusEntry();
   };
   if(b.lines.length && (nm==='Return' || prev==='Return')){
@@ -1026,7 +1152,7 @@ function renderBill(){
     h += '<tr data-i="'+i+'" class="'+(i===A.lastLine?'sel':'')+'"><td>'+(b.lines.length-i)+'</td><td>'+esc(l.sku)+'</td><td class="name" title="'+esc(l.name)+'">'+thumbHtml(A.bySku[l.sku.toLowerCase()], l.name)+esc(l.name)+'</td>'+
       '<td class="num"><input data-f="qty" type="number" step="any" value="'+l.qty+'" class="'+(l.qty<0?'neg':'')+'"></td>'+
       '<td class="num">'+n2(l.price)+'</td>'+
-      '<td class="num"><input data-f="disc" type="number" step="any" value="'+l.disc+'"></td>'+
+      '<td class="num" data-u="'+esc(discUnit(l))+'"><input data-f="disc" type="number" step="any" value="'+l.disc+'"><small class="du">'+esc(discUnit(l))+'</small></td>'+
       '<td class="num">'+l.tax+'</td><td class="num '+(a.gross<0?'neg':'')+'"><b>'+n2(a.gross)+'</b></td></tr>';
   }
   tb.innerHTML = h || '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:40px">Scan or type an item to start the bill</td></tr>';
@@ -1077,17 +1203,345 @@ function branchName(){ var b = A.branches.filter(function(x){ return x.Branch_ID
 
 
 /* =====================================================================
+   BULK IMPORT / EXPORT OF ITEMS  (Admin only)  -  Excel (.xlsx) or CSV, no libraries needed
+   ===================================================================== */
+var CRC_T = null;
+function crc32(b){
+  if(!CRC_T){ CRC_T = []; for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1); CRC_T[n] = c>>>0; } }
+  var c = 0xFFFFFFFF; for(var i=0;i<b.length;i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c>>>8);
+  return (c ^ 0xFFFFFFFF)>>>0;
+}
+function u16(n){ return [n&255,(n>>>8)&255]; }
+function u32(n){ return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]; }
+function zipStore(files){                       // files: [{name, data:Uint8Array}]  (stored, no compression)
+  var enc = new TextEncoder(), local = [], cent = [], off = 0;
+  files.forEach(function(f){
+    var nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    var lh = [0x50,0x4b,3,4].concat(u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(sz),u32(sz),u16(nm.length),u16(0));
+    local.push(new Uint8Array(lh), nm, f.data);
+    cent.push(new Uint8Array([0x50,0x4b,1,2].concat(u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(sz),u32(sz),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))), nm);
+    off += lh.length + nm.length + sz;
+  });
+  var csz = 0; cent.forEach(function(c){ csz += c.length; });
+  var end = new Uint8Array([0x50,0x4b,5,6].concat(u16(0),u16(0),u16(files.length),u16(files.length),u32(csz),u32(off),u16(0)));
+  var all = local.concat(cent, [end]), tot = 0; all.forEach(function(a){ tot += a.length; });
+  var out = new Uint8Array(tot), p = 0; all.forEach(function(a){ out.set(a, p); p += a.length; });
+  return out;
+}
+function xmlEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,''); }
+function colName(i){ var s=''; i++; while(i>0){ var m=(i-1)%26; s = String.fromCharCode(65+m)+s; i = Math.floor((i-1)/26); } return s; }
+/* rows: array of arrays. strings -> text cells, numbers -> numeric cells. textCols = column indexes kept as TEXT (SKU / barcode). */
+function sheetXml(rows, widths, textCols){
+  var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>';
+  widths.forEach(function(w,i){ x += '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"'+(textCols.indexOf(i)>=0?' style="2"':'')+'/>'; });
+  x += '</cols><sheetData>';
+  rows.forEach(function(r,ri){
+    x += '<row r="'+(ri+1)+'">';
+    r.forEach(function(v,ci){
+      if(v===null || v===undefined || v==='') return;
+      var ref = colName(ci)+(ri+1), s = ri===0 ? ' s="1"' : (textCols.indexOf(ci)>=0 ? ' s="2"' : '');
+      if(typeof v === 'number' && isFinite(v)) x += '<c r="'+ref+'"'+s+'><v>'+v+'</v></c>';
+      else x += '<c r="'+ref+'"'+s+' t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+    });
+    x += '</row>';
+  });
+  return x + '</sheetData></worksheet>';
+}
+function buildXlsx(sheets){                     // sheets: [{name, rows, widths, textCols}]
+  var enc = new TextEncoder(), NS = 'http://schemas.openxmlformats.org/', f = [];
+  var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="'+NS+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
+  sheets.forEach(function(s,i){ ct += '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; });
+  ct += '</Types>';
+  var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="'+NS+'spreadsheetml/2006/main" xmlns:r="'+NS+'officeDocument/2006/relationships"><sheets>';
+  sheets.forEach(function(s,i){ wb += '<sheet name="'+xmlEsc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'; });
+  wb += '</sheets></workbook>';
+  var rel = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+NS+'package/2006/relationships">';
+  sheets.forEach(function(s,i){ rel += '<Relationship Id="rId'+(i+1)+'" Type="'+NS+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'; });
+  rel += '<Relationship Id="rId'+(sheets.length+1)+'" Type="'+NS+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var st = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="'+NS+'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF312E81"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  f.push({name:'[Content_Types].xml', data:enc.encode(ct)});
+  f.push({name:'_rels/.rels', data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')});
+  f.push({name:'xl/workbook.xml', data:enc.encode(wb)});
+  f.push({name:'xl/_rels/workbook.xml.rels', data:enc.encode(rel)});
+  f.push({name:'xl/styles.xml', data:enc.encode(st)});
+  sheets.forEach(function(s,i){ f.push({name:'xl/worksheets/sheet'+(i+1)+'.xml', data:enc.encode(sheetXml(s.rows, s.widths, s.textCols||[]))}); });
+  return zipStore(f);
+}
+var ITEM_HEAD = ['SKU','Barcode','Item_Name','Retail_Price','Wholesale_Price','Tax_Pct','Stock_Qty','Image_URL','Active','Disc_Type','Disc_Value','Category','Unit','Cost_Price','Supplier','Batch_No','Expiry_Date','Min_Stock','Notes'];
+function templateRows(){
+  return [ITEM_HEAD,
+    ['SAMPLE001','8901234567890','Sample Basmati Rice 1kg',3.5,3.1,5,100,'https://drive.google.com/file/d/FILE_ID/view','Y','PCT',5,'Grocery','kg',2.8,'ABC Traders','B-1024','2027-06-30',20,'Sample row'],
+    ['SAMPLE002','','Sample Notebook A5',1.25,1,10,50,'','Y','AMT',0.25,'Stationery','pcs',0.9,'','','',10,'']];
+}
+var INSTR_ROWS = [['How to use this template'],
+  ['1. Go to the "Items" sheet. Delete the two SAMPLE rows (rows starting with SAMPLE are ignored anyway).'],
+  ['2. Type ONE item per row. Do not change or delete the header row (row 1).'],
+  ['3. SKU (item code) and Item_Name are required. Everything else is optional (blank = 0 / none).'],
+  ['4. SKU and Barcode columns are TEXT, so leading zeros like 0099 are kept.'],
+  ['5. Retail_Price / Wholesale_Price / Tax_Pct (0-100) / Stock_Qty must be plain numbers.'],
+  ['6. Image_URL: a Google Drive "Anyone with the link" share link, or any https:// picture link. Leave blank for no picture.'],
+  ['7. Active: Y = can be sold, N = hidden. Blank = Y.'],
+  ['7b. Disc_Type + Disc_Value = this item\'s own RETAIL discount. Disc_Type: PCT (percentage, e.g. 5 = 5%) or AMT (amount taken off EACH unit, e.g. 10 = Rs 10 off). Leave both blank for no discount. Applies to Retail bills only.'],
+  ['7c. OPTIONAL extra columns (leave blank if you do not need them): Category, Unit (pcs / kg / l ...), Cost_Price (what YOU pay), Supplier, Batch_No, Expiry_Date (write as yyyy-mm-dd, e.g. 2027-06-30; normal Excel dates and dd/mm/yyyy also work), Min_Stock (low-stock alert level), Notes.'],
+  ['7d. If your file has one of these columns, its value is saved (a blank cell clears it). If the column is not in your file at all, the old value in the system is kept.'],
+  ['8. Save the file as .xlsx (or .csv), then in the billing system click  Import  and choose this file.'],
+  ['9. If the SKU already exists in the system, that item is UPDATED (you can switch this off in the import window).']];
+function xlsxBytes(rows){ return buildXlsx([{name:'Items', rows:rows, widths:[16,18,34,14,17,10,12,48,9,11,12,16,9,12,18,12,14,11,30], textCols:[0,1,15,16]}, {name:'Instructions', rows:INSTR_ROWS, widths:[120], textCols:[]}]); }
+function saveBytes(name, bytes, mime){ download(name, bytes, mime); }
+
+/* ---------- reading files ---------- */
+async function unzipRead(buf){
+  var u = new Uint8Array(buf), dv = new DataView(buf), dec = new TextDecoder(), e = -1;
+  for(var i=u.length-22; i>=Math.max(0,u.length-70000); i--){ if(dv.getUint32(i,true)===0x06054b50){ e = i; break; } }
+  if(e<0) throw new Error('This is not an Excel (.xlsx) file.');
+  var n = dv.getUint16(e+10,true), p = dv.getUint32(e+16,true), files = {};
+  for(var k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50) break;
+    var method = dv.getUint16(p+10,true), csz = dv.getUint32(p+20,true), nl = dv.getUint16(p+28,true), el = dv.getUint16(p+30,true), cl = dv.getUint16(p+32,true), lo = dv.getUint32(p+42,true);
+    files[dec.decode(u.subarray(p+46,p+46+nl))] = {method:method, csz:csz, lo:lo};
+    p += 46+nl+el+cl;
+  }
+  return {names:Object.keys(files), text: async function(name){
+    var f = files[name]; if(!f) return null;
+    var ln = dv.getUint16(f.lo+26,true), le = dv.getUint16(f.lo+28,true), st = f.lo+30+ln+le, raw = u.subarray(st, st+f.csz), out;
+    if(f.method===0) out = raw;
+    else if(f.method===8){
+      if(typeof DecompressionStream==='undefined') throw new Error('This browser cannot open .xlsx here. Use Chrome / Edge, or save the file as .csv.');
+      out = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    } else throw new Error('Unsupported file compression.');
+    return dec.decode(out);
+  }};
+}
+function colIdx(ref){ var m = /^([A-Z]+)/.exec(ref||''); if(!m) return 0; var n=0; for(var i=0;i<m[1].length;i++) n = n*26 + (m[1].charCodeAt(i)-64); return n-1; }
+function xmlDoc(s){ var d = new DOMParser().parseFromString(s,'application/xml'); if(d.getElementsByTagName('parsererror').length) throw new Error('Damaged Excel file.'); return d; }
+function allText(node){ var s='', ts = node.getElementsByTagName('t'); for(var i=0;i<ts.length;i++){ if(ts[i].parentNode.nodeName==='rPh') continue; s += ts[i].textContent; } return s; }
+async function readXlsx(buf){
+  var z = await unzipRead(buf), shared = [];
+  var ss = await z.text('xl/sharedStrings.xml');
+  if(ss){ var sis = xmlDoc(ss).getElementsByTagName('si'); for(var i=0;i<sis.length;i++) shared.push(allText(sis[i])); }
+  var sheets = [], wbx = await z.text('xl/workbook.xml'), rels = await z.text('xl/_rels/workbook.xml.rels');
+  if(wbx && rels){
+    var tgt = {}, rs = xmlDoc(rels).getElementsByTagName('Relationship');
+    for(var a=0;a<rs.length;a++){ var t0 = rs[a].getAttribute('Target')||''; tgt[rs[a].getAttribute('Id')] = t0.replace(/^\//,'').replace(/^(?!xl\/)/,'xl/'); }
+    var shs = xmlDoc(wbx).getElementsByTagName('sheet');
+    for(var b=0;b<shs.length;b++){ var rid = shs[b].getAttribute('r:id') || shs[b].getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'); if(tgt[rid]) sheets.push({name:shs[b].getAttribute('name'), path:tgt[rid]}); }
+  }
+  if(!sheets.length) z.names.filter(function(n){ return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); }).sort().forEach(function(n){ sheets.push({name:n, path:n}); });
+  var out = [];
+  for(var s=0;s<sheets.length;s++){
+    var x = await z.text(sheets[s].path); if(!x) continue;
+    var rowsEl = xmlDoc(x).getElementsByTagName('row'), grid = [];
+    for(var r=0;r<rowsEl.length;r++){
+      var cells = rowsEl[r].getElementsByTagName('c'), arr = [], rn = Number(rowsEl[r].getAttribute('r')) || (r+1);
+      for(var c=0;c<cells.length;c++){
+        var ce = cells[c], ty = ce.getAttribute('t'), ve = ce.getElementsByTagName('v')[0], v = '';
+        if(ty==='inlineStr') v = allText(ce); else if(!ve) v = ''; else if(ty==='s') v = shared[Number(ve.textContent)] || ''; else if(ty==='b') v = ve.textContent==='1' ? 'TRUE' : 'FALSE'; else if(ty==='e') v = ''; else v = ve.textContent;
+        arr[colIdx(ce.getAttribute('r'))] = v;
+      }
+      grid.push({n:rn, c:arr});
+    }
+    out.push({name:sheets[s].name, grid:grid});
+  }
+  return out;
+}
+function parseCsv(text){
+  text = text.replace(/^\uFEFF/,'');
+  var first = text.split(/\r?\n/)[0] || '', d = ',';
+  if((first.match(/\t/g)||[]).length > (first.match(/,/g)||[]).length) d = '\t'; else if((first.match(/;/g)||[]).length > (first.match(/,/g)||[]).length) d = ';';
+  var rows = [], row = [], cur = '', q = false, n = 1;
+  for(var i=0;i<text.length;i++){
+    var ch = text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){ cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if(ch==='"') q = true;
+    else if(ch===d){ row.push(cur); cur = ''; }
+    else if(ch==='\n' || ch==='\r'){ if(ch==='\r' && text[i+1]==='\n') i++; row.push(cur); cur = ''; rows.push({n:n++, c:row}); row = []; }
+    else cur += ch;
+  }
+  if(cur!=='' || row.length){ row.push(cur); rows.push({n:n++, c:row}); }
+  return [{name:'csv', grid:rows}];
+}
+var HDR_ALIAS = {
+  sku:['sku','itemcode','code','itemno','productcode','itemid'], bar:['barcode','bar','barcodeno','ean','upc'],
+  name:['itemname','name','item','description','productname','itemdescription'],
+  retail:['retailprice','retail','price','mrp','sellingprice','retailrate'], whole:['wholesaleprice','wholesale','wholesalerate'],
+  tax:['taxpct','tax','taxpercent','taxrate','vat','gst'], stock:['stockqty','stock','qty','quantity','openingstock','opening'],
+  img:['imageurl','image','picture','photo','imagelink','picturelink','imageurl'], active:['active','status','enabled'],
+  cat:['category','group','dept','department','itemgroup','type'], unit:['unit','uom','unitofmeasure'], cost:['costprice','cost','purchaseprice','buyingprice','costrate'], sup:['supplier','vendor','suppliername'], batch:['batchno','batch','batchnumber','lotno'], exp:['expirydate','expiry','expdate','exp','expiredate','bestbefore'], minq:['minstock','reorderlevel','minqty','lowstock','reorderqty'], note:['notes','note','remarks','remark'],
+  dtype:['disctype','discounttype'], dval:['discvalue','discountvalue','discount','disc','discountpct','discpct','discamt','discountamt']
+};
+function normHdr(s){ return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,''); }
+function mapSheet(grid){
+  for(var r=0;r<grid.length && r<30;r++){
+    var cols = {}, row = grid[r].c;
+    for(var c=0;c<row.length;c++){ var h = normHdr(row[c]); if(!h) continue; for(var k in HDR_ALIAS) if(cols[k]===undefined && HDR_ALIAS[k].indexOf(h)>=0){ cols[k] = c; break; } }
+    if(cols.sku!==undefined && cols.name!==undefined) return {head:r, cols:cols};
+  }
+  return null;
+}
+function cleanNum(v, label, errs, max){
+  var s = String(v==null?'':v).trim(); s = /^-?\d+,\d{1,2}$/.test(s) ? s.replace(',','.') : s.replace(/,/g,''); if(s==='') return 0;
+  var n = Number(s); if(!isFinite(n) || (n<0 && label!=='Stock') ) { errs.push(label+' "'+v+'" is not a valid number'); return 0; }
+  if(max!=null && n>max) errs.push(label+' cannot exceed '+max); return n;
+}
+function parseDateAny(v, label, errs){
+  var s = String(v==null?'':v).trim(); if(s==='') return '';
+  var y, m, d, mm;
+  if(/^\d+(\.\d+)?$/.test(s) && Number(s) > 1000 && Number(s) < 80000){ var t = new Date(Date.UTC(1899,11,30) + Math.floor(Number(s))*86400000); y = t.getUTCFullYear(); m = t.getUTCMonth()+1; d = t.getUTCDate(); }
+  else if((mm = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s))){ y = +mm[1]; m = +mm[2]; d = +mm[3]; }
+  else if((mm = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})$/.exec(s))){ d = +mm[1]; m = +mm[2]; y = +mm[3]; if(y < 100) y += 2000; }
+  else if(/[a-z]/i.test(s)){ var t2 = new Date(s + ' 12:00:00'); if(!isNaN(t2)){ y = t2.getFullYear(); m = t2.getMonth()+1; d = t2.getDate(); } }
+  var ok = y && m>=1 && m<=12 && d>=1 && d<=31 && (function(){ var c = new Date(Date.UTC(y,m-1,d)); return c.getUTCMonth()===m-1; })();
+  if(!ok){ errs.push(label+' "'+s+'" is not a valid date (use yyyy-mm-dd)'); return ''; }
+  return y+'-'+pad(m,2)+'-'+pad(d,2);
+}
+function parseItems(sheets){
+  for(var s=0;s<sheets.length;s++){
+    var m = mapSheet(sheets[s].grid); if(!m) continue;
+    var items = [], skuSeen = {}, barSeen = {}, samples = 0, g = sheets[s].grid;
+    for(var r=m.head+1;r<g.length;r++){
+      var row = g[r].c, get = function(k){ var i = m.cols[k]; return i===undefined ? '' : String(row[i]==null?'':row[i]).trim(); };
+      if(!row.some(function(x){ return String(x==null?'':x).trim()!==''; })) continue;
+      var it = {row:g[r].n, sku:get('sku'), bar:get('bar'), name:get('name'), img:get('img'), errs:[]};
+      if(/^sample/i.test(it.sku)){ samples++; continue; }
+      if(/^\d+\.0+$/.test(it.bar)) it.bar = it.bar.replace(/\.0+$/,'');                // 123.0 -> 123
+      if(/^\d+\.0+$/.test(it.sku)) it.sku = it.sku.replace(/\.0+$/,'');
+      it.retail = cleanNum(get('retail'),'Retail price',it.errs); it.whole = cleanNum(get('whole'),'Wholesale price',it.errs);
+      it.tax = cleanNum(get('tax'),'Tax %',it.errs,100); it.stock = cleanNum(get('stock'),'Stock',it.errs);
+      var a = get('active').toUpperCase();
+      if(a==='' || /^(Y|YES|TRUE|1|ACTIVE)$/.test(a)) it.active = true; else if(/^(N|NO|FALSE|0|INACTIVE)$/.test(a)) it.active = false; else it.errs.push('Active must be Y or N');
+      if(!it.sku) it.errs.push('SKU is empty'); if(!it.name) it.errs.push('Item name is empty');
+      if(it.sku.length>40 || it.bar.length>40 || it.name.length>120) it.errs.push('Text too long');
+      if(it.img && !imgSrc(it.img)) it.errs.push('Picture link must start with https://');
+      var ks = normKey(it.sku), kb = it.bar ? normKey(it.bar) : '';
+      if(ks){ if(skuSeen[ks]) it.errs.push('Same SKU also in row '+skuSeen[ks]); else skuSeen[ks] = it.row; }
+      if(kb){ if(barSeen[kb]) it.errs.push('Same barcode also in row '+barSeen[kb]); else barSeen[kb] = it.row; }
+      if(m.cols.dtype!==undefined || m.cols.dval!==undefined){
+        var dtr = get('dtype').toUpperCase(), dvv = cleanNum(get('dval'),'Discount value',it.errs), dtn = '';
+        if(dtr!==''){ if(/^(%|P|PCT|PERCENT|PERCENTAGE)$/.test(dtr)) dtn = 'PCT'; else if(/^(AMT|A|RS|AMOUNT|VALUE|FIXED|CASH)$/.test(dtr)) dtn = 'AMT'; else it.errs.push('Disc_Type must be % or AMT'); }
+        if(dvv>0 && !dtn && dtr==='') dtn = 'PCT';
+        if(dtn==='PCT' && dvv>100) it.errs.push('Discount % cannot exceed 100');
+        if(dtn==='AMT' && it.retail>0 && dvv>it.retail) it.errs.push('Discount amount cannot exceed the retail price');
+        it.dtype = dvv>0 ? dtn : ''; it.dval = dvv>0 ? dvv : 0;
+      }
+      if(m.cols.cat!==undefined) it.cat = get('cat'); if(m.cols.unit!==undefined) it.unit = get('unit'); if(m.cols.sup!==undefined) it.sup = get('sup');
+      if(m.cols.batch!==undefined) it.batch = get('batch'); if(m.cols.note!==undefined) it.note = get('note');
+      if(m.cols.cost!==undefined){ var cs = get('cost'); it.cost = cs==='' ? '' : cleanNum(cs,'Cost price',it.errs); }
+      if(m.cols.minq!==undefined){ var mq = get('minq'); it.minq = mq==='' ? '' : cleanNum(mq,'Min stock',it.errs); }
+      if(m.cols.exp!==undefined) it.exp = parseDateAny(get('exp'),'Expiry date',it.errs);
+      if((it.cat||'').length>80 || (it.sup||'').length>80 || (it.unit||'').length>20 || (it.batch||'').length>40 || (it.note||'').length>300) it.errs.push('Text too long in the extra columns');
+      it.exists = !!(ks && A.byNorm['s:'+ks]);
+      if(kb && A.byNorm['b:'+kb] && normKey(A.byNorm['b:'+kb].sku)!==ks) it.errs.push('Barcode already used by '+A.byNorm['b:'+kb].sku);
+      items.push(it);
+    }
+    return {sheet:sheets[s].name, items:items, samples:samples};
+  }
+  return null;
+}
+async function readItemFile(file){
+  var name = file.name.toLowerCase();
+  if(/\.xlsx$|\.xlsm$/.test(name)) return parseItems(await readXlsx(await file.arrayBuffer()));
+  if(/\.csv$|\.txt$|\.tsv$/.test(name)) return parseItems(parseCsv(await file.text()));
+  if(/\.xls$/.test(name)) throw new Error('Old .xls files are not supported. In Excel use Save As → "Excel Workbook (.xlsx)" and try again.');
+  throw new Error('Please choose an .xlsx or .csv file.');
+}
+function importDlg(){
+  if(!isAdmin()) return;
+  if(!A.catalog.length && !navigator.onLine){ setStatus('Connect to the internet first.', true); return; }
+  var html = '<div class="imp">'+
+    '<div class="impStep"><b>1</b><div><b>Get the Excel template</b><div class="impBtns"><button type="button" class="b-green" id="impTpl">⬇ Download template (.xlsx)</button><button type="button" class="b-ghost" id="impExp">⬇ Export current items (.xlsx)</button><button type="button" class="b-ghost" id="impCsv">⬇ CSV template</button></div>'+
+    '<div class="hint">Fill many items in Excel in one go. Each row = one item. The first sheet "Items" is the one that is read.</div></div></div>'+
+    '<div class="impStep"><b>2</b><div><b>Choose your filled file</b><div class="impBtns"><input type="file" id="impFile" accept=".xlsx,.xlsm,.csv,.tsv,.txt"></div></div></div>'+
+    '<div id="impSum"></div>'+
+    '<div id="impOpts" class="hidden"><label><input type="checkbox" id="impUpd" checked> Update items that already exist (same SKU)</label><label><input type="checkbox" id="impStk" checked> …and also overwrite their stock quantity</label></div>'+
+    '<div class="impTbl" id="impTbl"></div></div>';
+  var closeFn = null, parsed = null, busy = false, done = false;
+  var render = function(root){
+    var upd = $('#impUpd',root).checked, nNew = 0, nUpd = 0, nSkip = 0, nErr = 0;
+    parsed.items.forEach(function(it){ if(it.errs.length) nErr++; else if(it.exists){ if(upd) nUpd++; else nSkip++; } else nNew++; });
+    var ok = nNew + nUpd;
+    $('#impSum',root).innerHTML = '<div class="impChips"><span class="c1">'+nNew+' new</span><span class="c2">'+nUpd+' to update</span>'+(nSkip?'<span class="c4">'+nSkip+' skipped (exist)</span>':'')+'<span class="c3">'+nErr+' with errors</span>'+(parsed.samples?'<span class="c4">'+parsed.samples+' sample rows ignored</span>':'')+'</div>';
+    $('#impOpts',root).classList.remove('hidden');
+    var h = '<table><thead><tr><th>Row</th><th>SKU</th><th>Item</th><th class="num">Retail</th><th class="num">Whole</th><th class="num">Tax</th><th class="num">Stock</th><th>Retail disc</th><th>Expiry</th><th>Result</th></tr></thead><tbody>';
+    parsed.items.slice(0,300).forEach(function(it){
+      var st = it.errs.length ? '<span class="pill e" title="'+esc(it.errs.join('; '))+'">✖ '+esc(it.errs[0])+'</span>' : it.exists ? (upd ? '<span class="pill u">update</span>' : '<span class="pill s">skip</span>') : '<span class="pill n">new</span>';
+      h += '<tr><td>'+it.row+'</td><td>'+esc(it.sku)+'</td><td>'+esc(it.name)+'</td><td class="num">'+it.retail+'</td><td class="num">'+it.whole+'</td><td class="num">'+it.tax+'</td><td class="num">'+it.stock+'</td><td>'+(it.dtype==='PCT'?it.dval+'%':it.dtype==='AMT'?'Rs '+it.dval+' off':(it.dtype===undefined?'(keep)':'–'))+'</td><td>'+(it.exp===undefined?'(keep)':esc(it.exp)||'–')+'</td><td>'+st+'</td></tr>';
+    });
+    $('#impTbl',root).innerHTML = h+'</tbody></table>'+(parsed.items.length>300?'<div class="hint">Showing the first 300 of '+parsed.items.length+' rows.</div>':'');
+    var btn = $('.mf button:last-child', root); btn.disabled = !ok || busy; btn.textContent = ok ? 'Import '+ok+' item'+(ok===1?'':'s') : 'Import';
+  };
+  return modal({title:'⬆ Import items from Excel', html:html, wide:true,
+    buttons:[{id:'cancel',label:'Close'},{id:'ok',label:'Import',cls:'b-green',primary:true,validate:function(root){
+      if(done) return true; if(busy || !parsed) return false;
+      var upd = $('#impUpd',root).checked, stk = $('#impStk',root).checked, list = parsed.items.filter(function(it){ return !it.errs.length && (upd || !it.exists); });
+      if(!list.length) return false;
+      busy = true; var btn = $('.mf button:last-child', root); btn.disabled = true; $('#impFile',root).disabled = true;
+      var tot = {added:0, updated:0, skipped:0, errors:[]}, i = 0, CH = 200;
+      var step = function(){
+        if(i >= list.length) return Promise.resolve();
+        var chunk = list.slice(i, i+CH).map(function(it){ return {row:it.row, sku:it.sku, bar:it.bar, name:it.name, retail:it.retail, whole:it.whole, tax:it.tax, stock:it.stock, img:it.img, active:it.active, dtype:it.dtype, dval:it.dval, cat:it.cat, unit:it.unit, cost:it.cost, sup:it.sup, batch:it.batch, exp:it.exp, minq:it.minq, note:it.note}; });
+        btn.textContent = 'Importing… '+Math.min(i+CH,list.length)+' / '+list.length;
+        return postApi({action:'items_import', items:chunk, opts:{update:upd, stock:stk}}).then(function(r){
+          if(!r.ok) throw new Error(r.error || 'Import failed');
+          tot.added += r.added; tot.updated += r.updated; tot.skipped += r.skipped; tot.errors = tot.errors.concat(r.errors||[]); i += CH; return step();
+        });
+      };
+      step().then(function(){ return refreshCatalog(true); }).then(function(){
+        busy = false; done = true; renderChips();
+        var h = '<div class="impDone"><div class="big" style="color:var(--green)">✔ Import finished</div><div class="impChips"><span class="c1">'+tot.added+' added</span><span class="c2">'+tot.updated+' updated</span>'+(tot.skipped?'<span class="c4">'+tot.skipped+' skipped</span>':'')+'<span class="c3">'+tot.errors.length+' rejected by the server</span></div>';
+        if(tot.errors.length) h += '<div class="impErr">'+tot.errors.slice(0,50).map(function(e){ return 'Row '+e.row+' ('+esc(e.sku)+'): '+esc(e.msg); }).join('<br>')+'</div>';
+        $('.mb',root).innerHTML = h+'<div class="hint">The items are now in your Google Sheet (Catalog tab) and in the billing catalog.</div></div>';
+        btn.textContent = 'Close'; btn.disabled = false; btn.className = 'b-blue'; toast('Imported: '+tot.added+' new, '+tot.updated+' updated');
+      }).catch(function(e){ busy = false; btn.disabled = false; $('#impFile',root).disabled = false; btn.textContent = 'Retry import'; setStatus('Import stopped: '+e.message+' (already imported rows are saved; you can retry safely)', true); toast('Import stopped: '+e.message); });
+      return false; }}],
+    onOpen:function(root, close){
+      closeFn = close;
+      $('#impTpl',root).onclick = function(){ saveBytes('Items_Template.xlsx', xlsxBytes(templateRows()), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
+      $('#impCsv',root).onclick = function(){ download('Items_Template.csv', '\uFEFF'+templateRows().map(function(r){ return r.map(csvCell).join(','); }).join('\r\n')+'\r\n', 'text/csv'); };
+      $('#impExp',root).onclick = function(){
+        var rows = [ITEM_HEAD].concat(A.catalog.map(function(c){ return [c.sku, c.bar, c.name, c.retail, c.whole, c.tax, c.stock, c.img||'', c.active?'Y':'N', c.dtype||'', c.dval>0?c.dval:'', c.cat||'', c.unit||'', c.cost===''||c.cost==null?'':c.cost, c.sup||'', c.batch||'', c.exp||'', c.minq===''||c.minq==null?'':c.minq, c.note||'']; }));
+        saveBytes('Items_'+ymd()+'.xlsx', xlsxBytes(rows), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      };
+      $('#impFile',root).onchange = function(){
+        var f = this.files[0]; if(!f) return;
+        $('#impSum',root).innerHTML = '<div class="hint">Reading '+esc(f.name)+'…</div>'; $('#impTbl',root).innerHTML = ''; parsed = null;
+        readItemFile(f).then(function(p){
+          if(!p) throw new Error('Could not find the header row. The first row must contain "SKU" and "Item_Name" columns - please use the template.');
+          if(!p.items.length) throw new Error('No item rows found in the file.');
+          if(p.items.length > 5000) throw new Error('Too many rows ('+p.items.length+'). Import at most 5000 items per file.');
+          parsed = p; render(root);
+        }).catch(function(e){ parsed = null; $('#impSum',root).innerHTML = '<div class="impErr">'+esc(e.message)+'</div>'; $('#impOpts',root).classList.add('hidden'); var btn = $('.mf button:last-child', root); btn.disabled = true; btn.textContent = 'Import'; });
+      };
+      $('#impUpd',root).onchange = function(){ $('#impStk',root).disabled = !this.checked; if(parsed) render(root); };
+      $('.mf button:last-child', root).disabled = true;
+    }});
+}
+
+/* =====================================================================
    ADD / EDIT ITEM  (Admin only - saved straight into the Catalog tab of the Google Sheet)
    ===================================================================== */
 function itemDlg(it){
   if(!isAdmin()) return;
-  var edit = !!it; it = it || {sku:'', bar:'', name:'', retail:'', whole:'', tax:0, stock:0, img:'', active:true};
+  var edit = !!it; it = it || {sku:'', bar:'', name:'', retail:'', whole:'', tax:0, stock:0, img:'', active:true, dtype:'', dval:0};
+  var hasMore = !!(it.cat||it.unit||(it.cost!==''&&it.cost!=null)||it.sup||it.batch||it.exp||(it.minq!==''&&it.minq!=null)||it.note);
+  var cats = {}; A.catalog.forEach(function(c){ if(c.cat) cats[c.cat] = 1; }); var sups = {}; A.catalog.forEach(function(c){ if(c.sup) sups[c.sup] = 1; });
+  var dl = function(id, o){ return '<datalist id="'+id+'">'+Object.keys(o).sort().map(function(k){ return '<option value="'+esc(k)+'">'; }).join('')+'</datalist>'; };
   var f = function(id,label,val,type,extra){ return '<div'+(extra&&extra.full?' class="full"':'')+'><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" '+(type==='number'?'step="any" min="0" inputmode="decimal" ':'')+'value="'+esc(val)+'" autocomplete="off"'+(extra&&extra.ph?' placeholder="'+extra.ph+'"':'')+'></div>'; };
   var html = '<div class="itf">'+
     f('fSku','SKU / Item code *',it.sku)+f('fBar','Barcode',it.bar)+
     f('fName','Item name *',it.name,'text',{full:true})+
     f('fRet','Retail price',it.retail,'number')+f('fWho','Wholesale price',it.whole,'number')+
     f('fTax','Tax %',it.tax,'number')+f('fStk','Stock quantity',it.stock,'number')+
+    '<div><label for="fDT">Retail discount type</label><select id="fDT" style="width:100%"><option value="">No discount</option><option value="PCT"'+(it.dtype==='PCT'?' selected':'')+'>% Percentage</option><option value="AMT"'+(it.dtype==='AMT'?' selected':'')+'>Amount off each (Rs)</option></select></div>'+
+    f('fDV','Discount value',it.dval||'','number')+
+    '<div class="full hint" style="margin-top:-4px">This discount is applied automatically to <b>Retail</b> bills only (not Wholesale / Return). It shows on the bill line as % or as the amount.</div>'+
+    '<div class="full"><details class="more"'+(hasMore?' open':'')+'><summary>More details (optional): category, cost, expiry date…</summary><div class="itf" style="margin-top:8px">'+
+      f('fCat','Category',it.cat||'','text',{ph:'e.g. Grocery'})+f('fUnit','Unit',it.unit||'','text',{ph:'pcs / kg / l'})+
+      f('fCost','Cost price (what you pay)',it.cost==null?'':it.cost,'number')+f('fMinq','Min stock (low-stock alert)',it.minq==null?'':it.minq,'number')+
+      f('fSup','Supplier',it.sup||'')+f('fBatch','Batch no',it.batch||'')+
+      f('fExp','Expiry date',it.exp||'','date')+'<div></div>'+
+      f('fNote','Notes',it.note||'','text',{full:true})+
+      (edit&&it.upd?'<div class="full hint">Last updated: '+esc(it.upd)+(it.updby?' by '+esc(it.updby):'')+'</div>':'')+
+      '</div>'+dl('dlCat',cats)+dl('dlSup',sups)+'</details></div>'+
     '<div class="full"><label for="fImg">Picture link (optional)</label><div class="prevBox"><div class="prev" id="fPrev">No picture</div>'+
       '<div style="flex:1"><input id="fImg" type="url" value="'+esc(it.img)+'" placeholder="https://drive.google.com/file/d/…/view" autocomplete="off" style="width:100%">'+
       '<div class="hint">Google Drive: upload the photo → Share → <b>Anyone with the link</b> → paste the link here. Links on your own PC (C:\\…) cannot work online.</div></div></div></div>'+
@@ -1097,9 +1551,17 @@ function itemDlg(it){
   var save = function(root){
     if(busy) return; var g = function(id){ return $('#'+id,root); }, err = function(m){ g('fErr').textContent = m||''; };
     var o = {sku:g('fSku').value.trim(), bar:g('fBar').value.trim(), name:g('fName').value.trim(), retail:g('fRet').value, whole:g('fWho').value,
-      tax:g('fTax').value, stock:g('fStk').value, img:g('fImg').value.trim(), active:g('fAct').checked, orig_sku: edit ? it.sku : ''};
+      tax:g('fTax').value, stock:g('fStk').value, img:g('fImg').value.trim(), active:g('fAct').checked, orig_sku: edit ? it.sku : '', dtype:g('fDT').value, dval:g('fDV').value,
+      cat:g('fCat').value.trim(), unit:g('fUnit').value.trim(), cost:g('fCost').value, sup:g('fSup').value.trim(), batch:g('fBatch').value.trim(), exp:g('fExp').value, minq:g('fMinq').value, note:g('fNote').value.trim()};
     if(!o.sku) return err('SKU is required.'); if(!o.name) return err('Item name is required.');
     if(o.img && !imgSrc(o.img)) return err('Picture link must start with https:// (a Google Drive share link is fine).');
+    var dv = Number(o.dval||0); if(!isFinite(dv) || dv<0) return err('Discount value must be 0 or more.');
+    if(dv>0 && !o.dtype) return err('Choose the discount type (% or Amount).');
+    if(!dv) o.dtype = '';
+    if(o.dtype==='PCT' && dv>100) return err('Discount % cannot exceed 100.');
+    if(o.dtype==='AMT' && Number(o.retail||0)>0 && dv>Number(o.retail)) return err('Discount amount cannot exceed the retail price.');
+    if(o.cost!=='' && (!isFinite(Number(o.cost)) || Number(o.cost)<0)) return err('Cost price must be 0 or more.');
+    if(o.minq!=='' && (!isFinite(Number(o.minq)) || Number(o.minq)<0)) return err('Min stock must be 0 or more.');
     if(!navigator.onLine) return err('You are offline - connect to the internet to save items.');
     busy = true; err(''); var sb = $('.mf button:last-child', root); sb.disabled = true; sb.textContent = 'Saving…';
     postApi({action:'item_save', mode: edit?'update':'add', item:o}).then(function(r){
@@ -1116,6 +1578,7 @@ function itemDlg(it){
         pv.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="'+esc(s)+'">'; $('img',pv).onerror = function(){ pv.textContent = 'Cannot load - check sharing'; }; };
       im.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(show, 400); }); show();
       if(edit) $('#fSku',root).readOnly = false;
+      $('#fCat',root).setAttribute('list','dlCat'); $('#fSup',root).setAttribute('list','dlSup');
     }});
 }
 
@@ -1202,7 +1665,7 @@ function snapshot(b, tendered, change, id, no){
     date:ymd(now), created:ymd(now)+' '+hms(now), type:b.mode==='Return'?'RETURN':'SALE', mode:b.mode,
     subtotal:t.sub, bill_disc_pct:b.discPct, discount_amt:t.disc, tax_amt:t.tax, total:t.grand,
     tendered:tendered||0, change:change||0, cashier:(A.session ? A.session.name : ''), incl:incl,
-    items:b.lines.map(function(l,i){ return {line:i+1, sku:l.sku, name:l.name, qty:l.qty, price:l.price, disc_pct:l.disc, tax_pct:l.tax, line_total:lineAmounts(l,incl).gross}; }),
+    items:b.lines.map(function(l,i){ return {line:i+1, sku:l.sku, name:l.name, qty:l.qty, price:l.price, disc_pct:effPct(l), disc_type:(l.dt==='A'?'A':'P'), disc_val:l.disc, tax_pct:l.tax, line_total:lineAmounts(l,incl).gross}; }),
     synced:false, synced_at:null
   };
 }
@@ -1250,7 +1713,7 @@ function receiptHTML(s, paper){
   var title = esc(setting('Store_Name','My Store')), addr = esc(setting('Store_Address','')), ph = esc(setting('Store_Phone','')), foot = esc(setting('Footer_Text',''));
   var isRet = s.type==='RETURN';
   if(paper==='A4'){
-    var rows = s.items.map(function(l,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(l.name)+'<div style="color:#666;font-size:11px">'+esc(l.sku)+'</div></td><td style="text-align:right">'+l.qty+'</td><td style="text-align:right">'+n2(l.price)+'</td><td style="text-align:right">'+l.disc_pct+'%</td><td style="text-align:right">'+n2(l.line_total)+'</td></tr>'; }).join('');
+    var rows = s.items.map(function(l,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(l.name)+'<div style="color:#666;font-size:11px">'+esc(l.sku)+'</div></td><td style="text-align:right">'+l.qty+'</td><td style="text-align:right">'+n2(l.price)+'</td><td style="text-align:right">'+(sdTxt(l)||'')+'</td><td style="text-align:right">'+n2(l.line_total)+'</td></tr>'; }).join('');
     return '<div style="display:flex;justify-content:space-between"><div><div style="font-size:26px;font-weight:800;color:#312e81">'+title+'</div><div>'+addr+'</div><div>'+ph+'</div><div style="margin-top:2px">Branch: '+esc(s.branch_name)+'</div></div>'+
       '<div style="text-align:right"><div style="font-size:22px;font-weight:800">'+(isRet?'CREDIT NOTE':'INVOICE')+'</div><div>No: <b>'+esc(s.bill_no)+'</b></div><div>Date: '+esc(s.created)+'</div><div>Mode: '+esc(s.mode)+'</div>'+(s.cashier?'<div>Cashier: '+esc(s.cashier)+'</div>':'')+'</div></div>'+
       '<table><thead><tr><th>#</th><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Disc</th><th style="text-align:right">Total ('+esc(sym.trim())+')</th></tr></thead><tbody>'+rows+'</tbody></table>'+
@@ -1263,7 +1726,7 @@ function receiptHTML(s, paper){
     '<div class="c">'+esc(s.branch_name)+'</div><hr>'+
     '<div>'+(isRet?'CREDIT NOTE ':'Bill ')+'<b>'+esc(s.bill_no)+'</b></div><div>'+esc(s.created)+'  ('+esc(s.mode)+')</div>'+(s.cashier?'<div>Cashier: '+esc(s.cashier)+'</div>':'')+'<hr>';
   s.items.forEach(function(l){
-    h += '<div class="it">'+esc(l.name)+'</div><div class="ln"><span>'+l.qty+' x '+n2(l.price)+(l.disc_pct?'  -'+l.disc_pct+'%':'')+'</span><span>'+n2(l.line_total)+'</span></div>';
+    h += '<div class="it">'+esc(l.name)+'</div><div class="ln"><span>'+l.qty+' x '+n2(l.price)+(sdTxt(l)?'  '+sdTxt(l):'')+'</span><span>'+n2(l.line_total)+'</span></div>';
   });
   h += '<hr><div class="ln"><span>Subtotal</span><span>'+n2(s.subtotal)+'</span></div>';
   if(s.discount_amt) h += '<div class="ln"><span>Disc '+s.bill_disc_pct+'%</span><span>-'+n2(s.discount_amt)+'</span></div>';
@@ -1374,10 +1837,10 @@ function download(name, text, mime){
 }
 function csvCell(v){ v = String(v==null?'':v); return /[",\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
 function billsCsv(list){
-  var head = ['Bill_No','Bill_ID','Date','DateTime','Type','Mode','Subtotal','BillDisc_Pct','Discount_Amt','Tax_Amt','Total','Tendered','Change','Cashier','Synced','Line','SKU','Item_Name','Qty','Unit_Price','Disc_Pct','Tax_Pct','Line_Total'];
+  var head = ['Bill_No','Bill_ID','Date','DateTime','Type','Mode','Subtotal','BillDisc_Pct','Discount_Amt','Tax_Amt','Total','Tendered','Change','Cashier','Synced','Line','SKU','Item_Name','Qty','Unit_Price','Disc_Pct','Tax_Pct','Line_Total','Disc_Type','Disc_Value'];
   var out = [head.join(',')];
   list.forEach(function(b){ b.items.forEach(function(l){
-    out.push([b.bill_no,b.bill_id,b.date,b.created,b.type,b.mode,b.subtotal,b.bill_disc_pct,b.discount_amt,b.tax_amt,b.total,b.tendered,b.change,b.cashier,b.synced?'Y':'N',l.line,l.sku,l.name,l.qty,l.price,l.disc_pct,l.tax_pct,l.line_total].map(csvCell).join(','));
+    out.push([b.bill_no,b.bill_id,b.date,b.created,b.type,b.mode,b.subtotal,b.bill_disc_pct,b.discount_amt,b.tax_amt,b.total,b.tendered,b.change,b.cashier,b.synced?'Y':'N',l.line,l.sku,l.name,l.qty,l.price,l.disc_pct,l.tax_pct,l.line_total,l.disc_type||'P',l.disc_val!=null?l.disc_val:l.disc_pct].map(csvCell).join(','));
   }); });
   return '\ufeff'+out.join('\r\n');
 }
@@ -1487,6 +1950,8 @@ function bindEvents(){
   $('#btnNew').onclick = function(){ newBillAsk(); };
   $('#btnMulti').onclick = function(){ setMulti(!A.multi); focusEntry(); };
   $('#btnAddItem').onclick = function(){ itemDlg(null); };
+  $('#btnImport').onclick = function(){ importDlg(); };
+  $('#btnAlerts').onclick = function(){ alertsDlg(); };
   $('#btnEditItem').onclick = function(){ var l = A.bill.lines[A.lastLine], it = l && A.bySku[l.sku.toLowerCase()]; if(it) itemDlg(it); };
   $('#modeSel').onchange = function(){ setMode(this.value); };
   $('#grid').addEventListener('click', function(e){
@@ -1498,9 +1963,9 @@ function bindEvents(){
     var i = Number(tr.dataset.i), v = Number(inp.value);
     if(inp.dataset.f==='qty') applyQty(i, v);
     else {
-      var mx = maxDisc();
-      if(isFinite(v) && v>=0 && v<=mx){ A.bill.lines[i].disc = v; A.lastLine = i; renderBill(); }
-      else { setStatus('Discount must be 0 - '+mx+' %.', true); renderBill(); }
+      var ln = A.bill.lines[i], mx = ln.dt==='A' ? ln.price : maxDisc();
+      if(isFinite(v) && v>=0 && v<=mx){ ln.disc = v; ln.auto = false; A.lastLine = i; renderBill(); }
+      else { setStatus('Discount must be 0 - '+mx+' '+discUnit(ln)+'.', true); renderBill(); }
     }
     focusEntry();
   });
@@ -1616,13 +2081,15 @@ function lErr(m){ $('#lErr').textContent = m || ''; }
 function showLogin(){
   $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
   $('#lUrl').value = cfg.url || ''; $('#lUser').value = lsGet('pos_lastuser','') || ''; $('#lPass').value = '';
-  $('#lNet').textContent = navigator.onLine ? '● Online' : '● Offline - only users who already logged in on this PC can login';
-  if(!cfg.url) $('#lUrl').closest('details').open = true;
+  $('#lNet').innerHTML = navigator.onLine ? '<span>Online</span>' : '<span class="off">Offline - only users who already logged in on this PC can login</span>';
+  if(!cfg.url){ var sd = $('#lSrv'); sd.classList.remove('hidden'); sd.open = true; }      // server box is shown ONLY when no server is set yet
   setTimeout(function(){ ($('#lUser').value ? $('#lPass') : $('#lUser')).focus(); }, 50);
 }
 function bindLogin(){
-  $('#lEye').onclick = function(){ var p = $('#lPass'), s = p.type==='password'; p.type = s ? 'text' : 'password'; this.textContent = s ? 'Hide' : 'Show'; };
+  var EYE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6A17 17 0 0 0 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  $('#lEye').onclick = function(){ var p = $('#lPass'), s = p.type==='password'; p.type = s ? 'text' : 'password'; this.innerHTML = s ? EYE_OFF : EYE_ON; };
   $('#lGo').onclick = doLogin;
+  $$('.lbrand h2, .lside h1').forEach(function(h){ h.addEventListener('click', function(e){ if(e.detail>=3){ var sd = $('#lSrv'); sd.classList.remove('hidden'); sd.open = true; } }); });   // hidden: triple-click the title to reach the server box
   [$('#lUser'), $('#lPass')].forEach(function(el){ el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); doLogin(); } }); });
 }
 function doLogin(){
@@ -1754,8 +2221,8 @@ function admRender(){
 }
 function admDetail(b){
   var rows = (ADM.items||[]).filter(function(l){ return l.bill_id===b.bill_id; }).sort(function(a,c){ return a.line-c.line; });
-  return '<tr class="detail"><td colspan="9"><table><thead><tr><th>#</th><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Disc %</th><th class="num">Tax %</th><th class="num">Total</th></tr></thead><tbody>'+
-    rows.map(function(l){ return '<tr><td>'+l.line+'</td><td>'+esc(l.sku)+'</td><td>'+esc(l.name)+'</td><td class="num">'+l.qty+'</td><td class="num">'+n2(l.price)+'</td><td class="num">'+l.disc_pct+'</td><td class="num">'+l.tax_pct+'</td><td class="num">'+n2(l.line_total)+'</td></tr>'; }).join('')+
+  return '<tr class="detail"><td colspan="9"><table><thead><tr><th>#</th><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Disc</th><th class="num">Tax %</th><th class="num">Total</th></tr></thead><tbody>'+
+    rows.map(function(l){ return '<tr><td>'+l.line+'</td><td>'+esc(l.sku)+'</td><td>'+esc(l.name)+'</td><td class="num">'+l.qty+'</td><td class="num">'+n2(l.price)+'</td><td class="num">'+(sdTxt(l)||'0')+'</td><td class="num">'+l.tax_pct+'</td><td class="num">'+n2(l.line_total)+'</td></tr>'; }).join('')+
     '</tbody></table><div style="margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="color:var(--muted);font-size:12px">Bill ID: '+esc(b.bill_id)+' · Subtotal '+n2(b.subtotal)+' · Bill disc '+b.bill_disc_pct+'% · Tendered '+n2(b.tendered)+' · Change '+n2(b.change)+'</span>'+
     '<button class="b-red" data-del="'+esc(b.bill_id)+'">🗑 Delete this bill</button></div></td></tr>';
 }
@@ -1771,9 +2238,9 @@ function admDelete(id){
 }
 function admCsv(){
   var by = {}; (ADM.items||[]).forEach(function(l){ (by[l.bill_id] = by[l.bill_id]||[]).push(l); });
-  var out = ['Bill_No,Bill_ID,Branch,Date,DateTime,Type,Mode,Total,Cashier,Line,SKU,Item,Qty,Price,Disc_Pct,Tax_Pct,Line_Total'];
+  var out = ['Bill_No,Bill_ID,Branch,Date,DateTime,Type,Mode,Total,Cashier,Line,SKU,Item,Qty,Price,Disc_Pct,Tax_Pct,Line_Total,Disc_Type,Disc_Value'];
   (ADM.bills||[]).forEach(function(b){ (by[b.bill_id]||[{}]).forEach(function(l){
-    out.push([b.bill_no,b.bill_id,b.branch_name,b.date,b.created,b.type,b.mode,b.total,b.cashier,l.line,l.sku,l.name,l.qty,l.price,l.disc_pct,l.tax_pct,l.line_total].map(csvCell).join(','));
+    out.push([b.bill_no,b.bill_id,b.branch_name,b.date,b.created,b.type,b.mode,b.total,b.cashier,l.line,l.sku,l.name,l.qty,l.price,l.disc_pct,l.tax_pct,l.line_total,l.disc_type||'P',l.disc_val!=null?l.disc_val:l.disc_pct].map(csvCell).join(','));
   }); });
   download('sales_'+$('#fFrom').value+'_to_'+$('#fTo').value+'.csv', '\ufeff'+out.join('\r\n'), 'text/csv');
 }
