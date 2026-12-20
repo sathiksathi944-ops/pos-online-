@@ -858,7 +858,7 @@ function ddHide(){ $('#dd').classList.add('hidden'); ddItems=[]; ddSel=-1; }
    ===================================================================== */
 function readQtyIn(){ var v = parseFloat($('#qtyIn').value); return (isFinite(v) && v>0) ? v : 1; }
 function commitEntry(it, q, pre){
-  var done = function(){ $('#qtyIn').value = 1; setSearch(false); focusEntry(); };
+  var done = function(){ $('#qtyIn').value = 1; searchOnceDone(); focusEntry(); };
   if(A.multi && pre===null){
     qtyDlg(it, q).then(function(v){ if(v) addItem(it, v); done(); });
   } else { addItem(it, q); done(); }
@@ -878,13 +878,16 @@ function onEntry(){
   if(!it){ setStatus('Not found: '+txt+(A.search?'':'   (press F4 to search by name)'), true); inp.focus(); return; }
   commitEntry(it, q, pre);
 }
-function setSearch(on){
-  A.search = !!on;
-  var en = $('#entry'); en.classList.toggle('srch', A.search); $('#btnSearch').classList.toggle('on', A.search);
+/* Search modes:  false = off | 'once' = F4 (one item, then switches itself off) | 'sticky' = Search BUTTON (stays on until clicked again,
+   or until the bill is finished / printed / a new bill starts). */
+function setSearch(mode){
+  A.search = mode || false;
+  var en = $('#entry'); en.classList.toggle('srch', !!A.search); $('#btnSearch').classList.toggle('on', A.search==='sticky');
   en.placeholder = A.search ? 'SEARCH MODE: type part of the item name / code, ↑↓ to choose, Enter to add' : 'Scan barcode / type code + Enter   (F4 = search by name · 5*code = qty 5)';
-  if(A.search){ setStatus('Search mode ON (F4). Type the item name - the list will appear.', false); en.focus(); ddUpdate(); }
+  if(A.search){ setStatus(A.search==='sticky' ? 'Search ON - stays on until you click the Search button again.' : 'Search for ONE item (F4). Type the item name.', false); en.focus(); ddUpdate(); }
   else ddHide();
 }
+function searchOnceDone(){ if(A.search==='once') setSearch(false); }
 /* ---- Single / Multiple quantity mode + the quantity popup ---- */
 function setMulti(on){
   A.multi = !!on; lsSet('pos_multi', on ? '1' : '0');
@@ -1010,6 +1013,7 @@ function newBillAsk(){
   askConfirm('New bill','Discard the current bill and start a new one?').then(function(y){ if(y){ resetBill(); setStatus('New bill.', false); } else focusEntry(); });
 }
 function resetBill(){
+  setSearch(false);                                   // bill finished / new bill: search switches itself off
   var m = A.bill ? A.bill.mode : 'Retail';
   A.bill = newBill(m); A.lastLine = -1; $('#modeSel').value = m; $('#billDisc').value = 0; renderBill(); focusEntry();
 }
@@ -1270,6 +1274,7 @@ function receiptHTML(s, paper){
   return h;
 }
 function printBill(s){
+  setSearch(false);
   var paper = cfg.paper || '80', r = $('#receipt');
   r.className = paper==='A4' ? 'pA4' : (paper==='58' ? 'p58' : 'p80');
   r.innerHTML = receiptHTML(s, paper);
@@ -1461,11 +1466,11 @@ function bindEvents(){
     if(e.key==='Enter'){ e.preventDefault(); onEntry(); }
     else if(e.key==='ArrowDown'){ e.preventDefault(); ddMove(1); }
     else if(e.key==='ArrowUp'){ e.preventDefault(); ddMove(-1); }
-    else if(e.key==='Escape'){ en.value=''; ddHide(); if(A.search) setSearch(false); }
+    else if(e.key==='Escape'){ en.value=''; ddHide(); searchOnceDone(); }
   });
   en.addEventListener('blur', function(e){
     var rt = e.relatedTarget; if(rt && rt.id==='btnSearch') return;
-    if(A.search) setSearch(false);                         // clicked somewhere else -> search switches itself off
+    searchOnceDone();                                      // F4 one-shot is dropped when you click away; the Search BUTTON stays on
     setTimeout(ddHide, 150);
   });
   $('#btnSearch').addEventListener('mousedown', function(e){ e.preventDefault(); });   // keep focus in the box
@@ -1478,7 +1483,7 @@ function bindEvents(){
   });
   $('#btnAdd').onclick = onEntry;
   $('#mTender').onclick = function(){ $('#bTender').click(); };
-  $('#btnSearch').onclick = function(){ setSearch(!A.search); };
+  $('#btnSearch').onclick = function(){ setSearch(A.search==='sticky' ? false : 'sticky'); };
   $('#btnNew').onclick = function(){ newBillAsk(); };
   $('#btnMulti').onclick = function(){ setMulti(!A.multi); focusEntry(); };
   $('#btnAddItem').onclick = function(){ itemDlg(null); };
@@ -1531,7 +1536,7 @@ function bindEvents(){
     if($('.mback') || $('#app').classList.contains('hidden')) return;
     var k = e.key;
     if(k==='F2'){ e.preventDefault(); newBillAsk(); } else if(k==='F3'){ e.preventDefault(); editQty(); }
-    else if(k==='F4'){ e.preventDefault(); setSearch(!A.search); } else if(k==='F9'){ e.preventDefault(); holdBill(); } else if(k==='F6'){ e.preventDefault(); recallDlg(); }
+    else if(k==='F4'){ e.preventDefault(); if(A.search==='sticky') $('#entry').focus(); else setSearch(A.search==='once' ? false : 'once'); } else if(k==='F9'){ e.preventDefault(); holdBill(); } else if(k==='F6'){ e.preventDefault(); recallDlg(); }
     else if(k==='F7'){ e.preventDefault(); discountDlg(); } else if(k==='F8'){ e.preventDefault(); printLast(); }
     else if(k==='Enter' && (e.ctrlKey||e.metaKey)){ e.preventDefault(); tender(); }
   });
