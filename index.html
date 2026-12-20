@@ -439,6 +439,54 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 @media (prefers-reduced-motion:reduce){.lwrap *,.lwrap{animation:none!important;transition-duration:.01s!important}}
 </style>
 
+<style id="itemPageStyle">
+.mback.ipage{padding:0;align-items:stretch;justify-content:stretch;background:#eef2ff;z-index:110;animation:ipin .28s ease both}
+@keyframes ipin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ip{display:flex;flex-direction:column;width:100%;height:100%;min-height:0}
+.ip-bar{flex:none;display:flex;align-items:center;gap:14px;padding:10px 18px;background:linear-gradient(135deg,#312e81,#4338ca);color:#fff;box-shadow:0 4px 14px rgba(30,27,75,.35)}
+.ip-back{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;border:0;cursor:pointer}
+.ip-back:hover{background:rgba(255,255,255,.28)}.ip-back svg{width:17px;height:17px}
+.ip-t{flex:1;min-width:0}.ip-t b{display:block;font-size:19px}.ip-t span{display:block;font-size:12.5px;color:#c7d2fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ip-bt{display:flex;gap:8px}.ip-bt button{padding:9px 20px;font-size:15px;border-radius:10px}
+.ip-body{flex:1;overflow:auto;padding:16px 18px 24px}
+.ip-body>.err{max-width:1180px;margin:0 auto 10px}.ip-body>.err:empty{display:none}
+.ip-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px;align-items:start}
+.ip-col{display:grid;gap:14px;min-width:0}
+.ip-c{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px 16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.ip-c h3{margin:0 0 12px;font-size:15px;color:var(--navy);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ip-c h3 small{font-weight:500;font-size:12px;color:var(--muted)}
+.ip-i{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none}.ip-i svg{width:16px;height:16px}
+.ip-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.ip-g.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.ip-g.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ip-f.span2{grid-column:span 2}.ip-f.span3{grid-column:span 3}
+.ip-f label{display:block;font-size:12px;font-weight:700;color:var(--slate);margin:0 0 3px}
+.ip-f input:not([type=checkbox]),.ip-f textarea{width:100%;font-size:14.5px;padding:7px 10px;height:36px;border:1.5px solid #e2e8f0;border-radius:9px;background:#f8fafc;box-sizing:border-box;font-family:inherit}
+.ip-f textarea{height:auto;resize:vertical}
+.ip-f input:focus,.ip-f textarea:focus{outline:0;background:#fff;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.16)}
+.ip-f input:disabled{opacity:.5}
+.ip-h{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.ip-m{margin-top:10px;padding:8px 12px;border-radius:9px;background:#f1f5f9;color:#475569;font-size:13px}.ip-m.ok{background:#ecfdf5;color:#047857}.ip-m.bad{background:#fef2f2;color:#b91c1c}
+.ip-seg{display:flex;border:1.5px solid #e2e8f0;border-radius:9px;overflow:hidden;height:36px}
+.ip-seg button{flex:1;border:0;background:#f8fafc;color:#475569;font-weight:700;font-size:13px;padding:0 6px;cursor:pointer;border-radius:0}
+.ip-seg button+button{border-left:1.5px solid #e2e8f0}.ip-seg button.on{background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff}
+.ip-pv{height:200px;border-radius:12px;background:#f1f5f9;border:2px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:13px;overflow:hidden;margin-bottom:10px;text-align:center}
+.ip-pv img{width:100%;height:100%;object-fit:contain;background:#fff}
+.ip-sw{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;font-size:14.5px}.ip-sw small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.ip-sw input{position:absolute;opacity:0;width:0;height:0}
+.ip-sw .tr{flex:none;width:46px;height:26px;border-radius:99px;background:#cbd5e1;position:relative;transition:background .2s}
+.ip-sw .tr:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.ip-sw input:checked+.tr{background:#16a34a}.ip-sw input:checked+.tr:after{transform:translateX(20px)}
+.ip-sw input:focus-visible+.tr{box-shadow:0 0 0 3px rgba(99,102,241,.35)}
+.ip-foot{display:none}
+@media (max-width:900px){
+  .ip-grid{grid-template-columns:1fr}
+  .ip-g.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.ip-g.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.ip-f.span3{grid-column:span 2}
+  .ip-bar{padding:8px 12px;gap:8px}.ip-t b{font-size:16px}.ip-bt{display:none}
+  .ip-body{padding:12px 12px 14px}
+  .ip-foot{display:flex;gap:10px;padding:10px 12px;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+  .ip-foot button{flex:1;padding:13px;font-size:16px;border-radius:11px}.ip-foot .b-ghost{flex:.6}
+  .ip-pv{height:150px}
+}
+</style>
 <style id="pageStyle">@page{size:auto;margin:0}</style>
 </head>
 <body>
@@ -1580,38 +1628,71 @@ function importDlg(){
 function itemDlg(it){
   if(!isAdmin()) return;
   var edit = !!it; it = it || {sku:'', bar:'', name:'', retail:'', whole:'', tax:0, stock:0, img:'', active:true, dtype:'', dval:0};
-  var hasMore = !!(it.cat||it.unit||(it.cost!==''&&it.cost!=null)||it.sup||it.batch||it.exp||(it.minq!==''&&it.minq!=null)||it.note);
-  var cats = {}; A.catalog.forEach(function(c){ if(c.cat) cats[c.cat] = 1; }); var sups = {}; A.catalog.forEach(function(c){ if(c.sup) sups[c.sup] = 1; });
-  var dl = function(id, o){ return '<datalist id="'+id+'">'+Object.keys(o).sort().map(function(k){ return '<option value="'+esc(k)+'">'; }).join('')+'</datalist>'; };
-  var f = function(id,label,val,type,extra){ return '<div'+(extra&&extra.full?' class="full"':'')+'><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" '+(type==='number'?'step="any" min="0" inputmode="decimal" ':'')+'value="'+esc(val)+'" autocomplete="off"'+(extra&&extra.ph?' placeholder="'+extra.ph+'"':'')+'></div>'; };
-  var html = '<div class="itf">'+
-    f('fSku','SKU / Item code *',it.sku)+f('fBar','Barcode',it.bar)+
-    f('fName','Item name *',it.name,'text',{full:true})+
-    f('fRet','Retail price',it.retail,'number')+f('fWho','Wholesale price',it.whole,'number')+
-    f('fTax','Tax %',it.tax,'number')+f('fStk','Stock quantity',it.stock,'number')+
-    '<div><label for="fDT">Retail discount type</label><select id="fDT" style="width:100%"><option value="">No discount</option><option value="PCT"'+(it.dtype==='PCT'?' selected':'')+'>% Percentage</option><option value="AMT"'+(it.dtype==='AMT'?' selected':'')+'>Amount off each (Rs)</option></select></div>'+
-    f('fDV','Discount value',it.dval||'','number')+
-    '<div class="full hint" style="margin-top:-4px">This discount is applied automatically to <b>Retail</b> bills only (not Wholesale / Return). It shows on the bill line as % or as the amount.</div>'+
-    '<div class="full"><details class="more"'+(hasMore?' open':'')+'><summary>More details (optional): category, cost, expiry date…</summary><div class="itf" style="margin-top:8px">'+
-      f('fCat','Category',it.cat||'','text',{ph:'e.g. Grocery'})+f('fUnit','Unit',it.unit||'','text',{ph:'pcs / kg / l'})+
-      f('fCost','Cost price (what you pay)',it.cost==null?'':it.cost,'number')+f('fMinq','Min stock (low-stock alert)',it.minq==null?'':it.minq,'number')+
-      f('fSup','Supplier',it.sup||'')+f('fBatch','Batch no',it.batch||'')+
-      f('fExp','Expiry date',it.exp||'','date')+'<div></div>'+
-      f('fNote','Notes',it.note||'','text',{full:true})+
-      (edit&&it.upd?'<div class="full hint">Last updated: '+esc(it.upd)+(it.updby?' by '+esc(it.updby):'')+'</div>':'')+
-      '</div>'+dl('dlCat',cats)+dl('dlSup',sups)+'</details></div>'+
-    '<div class="full"><label for="fImg">Picture link (optional)</label><div class="prevBox"><div class="prev" id="fPrev">No picture</div>'+
-      '<div style="flex:1"><input id="fImg" type="url" value="'+esc(it.img)+'" placeholder="https://drive.google.com/file/d/…/view" autocomplete="off" style="width:100%">'+
-      '<div class="hint">Google Drive: upload the photo → Share → <b>Anyone with the link</b> → paste the link here. Links on your own PC (C:\\…) cannot work online.</div></div></div></div>'+
-    '<div class="full"><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="fAct" '+(it.active!==false?'checked':'')+'> Active (can be sold)</label></div>'+
-    '<div class="err" id="fErr"></div></div>';
-  var closeFn = null, busy = false;
-  var save = function(root){
-    if(busy) return; var g = function(id){ return $('#'+id,root); }, err = function(m){ g('fErr').textContent = m||''; };
+  var cats = {}, sups = {}; A.catalog.forEach(function(c){ if(c.cat) cats[c.cat] = 1; if(c.sup) sups[c.sup] = 1; });
+  var dl = function(id, arr){ return '<datalist id="'+id+'">'+arr.map(function(k){ return '<option value="'+esc(k)+'">'; }).join('')+'</datalist>'; };
+  var v = function(x){ return x==null ? '' : esc(x); };
+  var fld = function(id,label,val,type,o){ o = o||{};
+    return '<div class="ip-f'+(o.span?' span'+o.span:'')+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" '+(type==='number'?'step="any" min="0" inputmode="decimal" ':'')+'value="'+v(val)+'" autocomplete="off"'+(o.ph?' placeholder="'+o.ph+'"':'')+(o.list?' list="'+o.list+'"':'')+'>'+(o.hint?'<div class="ip-h">'+o.hint+'</div>':'')+'</div>'; };
+  var ico = function(c, d){ return '<span class="ip-i" style="background:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg></span>'; };
+  var html =
+  '<div class="ip-bar"><button type="button" class="ip-back" id="ipBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>'+
+    '<div class="ip-t"><b>'+(edit?'Edit item':'Add new item')+'</b><span>'+(edit?esc(it.name):'Saved straight into your Google Sheet')+'</span></div>'+
+    '<div class="ip-bt"><button type="button" class="b-ghost" id="ipCancel">Cancel</button><button type="button" class="b-green" id="ipSave">'+(edit?'Save changes':'Add item')+'</button></div></div>'+
+  '<div class="ip-body"><div class="err" id="fErr"></div><div class="ip-grid"><div class="ip-col">'+
+    '<section class="ip-c"><h3>'+ico('#4f46e5','<path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/>')+'Basic information</h3><div class="ip-g">'+
+      fld('fSku','SKU / Item code *',it.sku)+fld('fBar','Barcode',it.bar,'text',{ph:'Scan or type'})+
+      fld('fName','Item name *',it.name,'text',{span:2})+
+      fld('fCat','Category',it.cat||'','text',{ph:'e.g. Grocery',list:'dlCat'})+fld('fUnit','Unit',it.unit||'','text',{ph:'pcs / kg / l',list:'dlUnit'})+
+    '</div></section>'+
+    '<section class="ip-c"><h3>'+ico('#16a34a','<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2M12 6.5V8m0 8v1.5"/>')+'Pricing</h3><div class="ip-g g4">'+
+      fld('fRet','Retail price',it.retail,'number')+fld('fWho','Wholesale price',it.whole,'number')+
+      fld('fCost','Cost price',it.cost==null?'':it.cost,'number',{hint:'what you pay'})+fld('fTax','Tax %',it.tax,'number')+
+    '</div><div class="ip-m" id="ipMargin"></div></section>'+
+    '<section class="ip-c"><h3>'+ico('#ea580c','<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>')+'Retail discount <small>applied automatically on Retail bills only</small></h3><div class="ip-g g2">'+
+      '<div class="ip-f"><label>Discount type</label><div class="ip-seg" id="ipSeg"><button type="button" data-v="">None</button><button type="button" data-v="PCT">% Off</button><button type="button" data-v="AMT">Rs Off</button></div><input type="hidden" id="fDT" value="'+v(it.dtype)+'"></div>'+
+      fld('fDV','Discount value',it.dval||'','number',{hint:'<span id="ipDU"></span>'})+
+    '</div><div class="ip-m" id="ipDprev"></div></section>'+
+    '<section class="ip-c"><h3>'+ico('#0d9488','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>')+'Stock, expiry &amp; supplier</h3><div class="ip-g g3">'+
+      fld('fStk','Stock quantity',it.stock,'number')+fld('fMinq','Min stock',it.minq==null?'':it.minq,'number',{hint:'low-stock alert level'})+
+      fld('fBatch','Batch no',it.batch||'')+
+      fld('fExp','Expiry date',it.exp||'','date',{hint:'<span id="ipExpS"></span>'})+fld('fSup','Supplier',it.sup||'','text',{span:2,list:'dlSup'})+
+      '<div class="ip-f span3"><label for="fNote">Notes</label><textarea id="fNote" rows="2" maxlength="300" placeholder="Anything to remember about this item">'+v(it.note)+'</textarea></div>'+
+    '</div></section>'+
+  '</div><div class="ip-col">'+
+    '<section class="ip-c"><h3>'+ico('#7c3aed','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>')+'Picture</h3>'+
+      '<div class="ip-pv" id="fPrev">No picture</div>'+
+      '<div class="ip-f"><label for="fImg">Picture link (optional)</label><input id="fImg" type="url" value="'+v(it.img)+'" placeholder="https://drive.google.com/file/d/…/view" autocomplete="off"><div class="ip-h">Google Drive: upload → Share → <b>Anyone with the link</b> → paste here. Links on your own PC (C:\\…) cannot work online.</div></div></section>'+
+    '<section class="ip-c"><h3>'+ico('#0ea5e9','<path d="M5 12l5 5 9-10"/>')+'Status</h3>'+
+      '<label class="ip-sw"><input type="checkbox" id="fAct" '+(it.active!==false?'checked':'')+'><span class="tr"></span><span>Active <small>can be sold in bills</small></span></label>'+
+      (edit&&it.upd?'<div class="ip-h" style="margin-top:12px">Last updated: <b>'+esc(it.upd)+'</b>'+(it.updby?' by <b>'+esc(it.updby)+'</b>':'')+'</div>':'')+'</section>'+
+  '</div></div></div>'+dl('dlCat',Object.keys(cats).sort())+dl('dlSup',Object.keys(sups).sort())+dl('dlUnit',['pcs','kg','g','l','ml','pack','box','dozen','m'])+
+  '<div class="ip-foot"><button type="button" class="b-ghost" id="ipCancel2">Cancel</button><button type="button" class="b-green" id="ipSave2">'+(edit?'Save changes':'Add item')+'</button></div>';
+
+  var back = document.createElement('div'); back.className = 'mback ipage'; back.innerHTML = '<div class="ip">'+html+'</div>';
+  var root = back.firstChild, g = function(id){ return $('#'+id, root); }, busy = false, dirty = false;
+  var err = function(m){ g('fErr').textContent = m||''; if(m){ g('fErr').scrollIntoView({block:'nearest'}); } };
+  var close = function(){ document.removeEventListener('keydown', onKey, true); back.remove(); setTimeout(focusEntry, 30); };
+  var tryClose = function(){ if(busy) return; if(dirty && !confirm('Discard your changes?')) return; close(); };
+  var num = function(id){ var x = Number(g(id).value); return isFinite(x) ? x : 0; };
+  var money = function(x){ return (Math.round(x*100)/100).toFixed(2); };
+  var refresh = function(){
+    var r = num('fRet'), c = g('fCost').value==='' ? null : num('fCost'), m = g('ipMargin');
+    if(c!=null && r>0){ var pr = r - c, pc = pr / r * 100; m.className = 'ip-m '+(pr<0?'bad':'ok'); m.innerHTML = 'Profit per unit <b>'+money(pr)+'</b> &nbsp;·&nbsp; Margin <b>'+(Math.round(pc*10)/10)+'%</b>'+(pr<0?' &nbsp;⚠ selling below cost':''); }
+    else { m.className = 'ip-m'; m.innerHTML = 'Enter retail and cost price to see your profit margin.'; }
+    var t = g('fDT').value, dv = num('fDV'), du = g('ipDU'), dp = g('ipDprev');
+    $$('#ipSeg button', root).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===t); });
+    g('fDV').disabled = !t; du.textContent = t==='PCT' ? 'percent off (0 - 100)' : t==='AMT' ? 'Rs off each unit' : 'choose a type first';
+    if(t && dv>0 && r>0){ var d = t==='PCT' ? r*dv/100 : dv; dp.className = 'ip-m ok'; dp.innerHTML = 'Retail bill: '+money(r)+' → customer pays <b>'+money(Math.max(0,r-d))+'</b> per unit &nbsp;(shows as <b>'+(t==='PCT'?dv+'%':'Rs '+dv)+'</b> on the bill line)'; }
+    else { dp.className = 'ip-m'; dp.innerHTML = t ? 'Enter the discount value.' : 'No discount on this item.'; }
+    var ex = g('fExp').value, es = g('ipExpS'); es.textContent = ''; es.style.color = '';
+    if(ex){ var xi = expInfo({exp:ex}); if(xi){ es.textContent = xi.days<0 ? '⚠ EXPIRED '+(-xi.days)+' days ago' : xi.days===0 ? '⚠ expires today' : 'expires in '+xi.days+' days'; es.style.color = xi.days<0 ? '#dc2626' : xi.days<=(Number(setting('Expiry_Warn_Days',30))||30) ? '#d97706' : '#16a34a'; } }
+  };
+  var save = function(){
+    if(busy) return;
     var o = {sku:g('fSku').value.trim(), bar:g('fBar').value.trim(), name:g('fName').value.trim(), retail:g('fRet').value, whole:g('fWho').value,
       tax:g('fTax').value, stock:g('fStk').value, img:g('fImg').value.trim(), active:g('fAct').checked, orig_sku: edit ? it.sku : '', dtype:g('fDT').value, dval:g('fDV').value,
       cat:g('fCat').value.trim(), unit:g('fUnit').value.trim(), cost:g('fCost').value, sup:g('fSup').value.trim(), batch:g('fBatch').value.trim(), exp:g('fExp').value, minq:g('fMinq').value, note:g('fNote').value.trim()};
-    if(!o.sku) return err('SKU is required.'); if(!o.name) return err('Item name is required.');
+    if(!o.sku){ g('fSku').focus(); return err('SKU is required.'); } if(!o.name){ g('fName').focus(); return err('Item name is required.'); }
     if(o.img && !imgSrc(o.img)) return err('Picture link must start with https:// (a Google Drive share link is fine).');
     var dv = Number(o.dval||0); if(!isFinite(dv) || dv<0) return err('Discount value must be 0 or more.');
     if(dv>0 && !o.dtype) return err('Choose the discount type (% or Amount).');
@@ -1621,23 +1702,29 @@ function itemDlg(it){
     if(o.cost!=='' && (!isFinite(Number(o.cost)) || Number(o.cost)<0)) return err('Cost price must be 0 or more.');
     if(o.minq!=='' && (!isFinite(Number(o.minq)) || Number(o.minq)<0)) return err('Min stock must be 0 or more.');
     if(!navigator.onLine) return err('You are offline - connect to the internet to save items.');
-    busy = true; err(''); var sb = $('.mf button:last-child', root); sb.disabled = true; sb.textContent = 'Saving…';
+    busy = true; err(''); var sbs = [g('ipSave'), g('ipSave2')]; sbs.forEach(function(b){ b.disabled = true; b.textContent = 'Saving…'; });
     postApi({action:'item_save', mode: edit?'update':'add', item:o}).then(function(r){
       if(!r.ok) throw new Error(r.error || 'Save failed');
-      return refreshCatalog(true).then(function(){ closeFn('ok'); toast((edit?'Item updated: ':'Item added: ')+o.name); renderChips();
+      return refreshCatalog(true).then(function(){ busy = false; close(); toast((edit?'Item updated: ':'Item added: ')+o.name); renderChips();
         var n = A.bySku[o.sku.toLowerCase()]; if(n && !edit){ setStatus('Added to Google Sheet: '+n.name+' ('+n.sku+')', false); } });
-    }).catch(function(e){ busy = false; sb.disabled = false; sb.textContent = edit?'Save changes':'Add item'; err(e.message); });
+    }).catch(function(e){ busy = false; sbs.forEach(function(b){ b.disabled = false; b.textContent = edit?'Save changes':'Add item'; }); err(e.message); });
   };
-  return modal({title: edit ? 'Edit item' : '＋ Add new item', html:html, wide:true,
-    buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:edit?'Save changes':'Add item',cls:'b-green',primary:true,validate:function(root){ save(root); return false; }}],
-    onOpen:function(root, close){
-      closeFn = close; var im = $('#fImg',root), pv = $('#fPrev',root), tm;
-      var show = function(){ var s = imgSrc(im.value); if(!im.value.trim()){ pv.textContent = 'No picture'; return; } if(!s){ pv.textContent = 'Invalid link'; return; }
-        pv.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="'+esc(s)+'">'; $('img',pv).onerror = function(){ pv.textContent = 'Cannot load - check sharing'; }; };
-      im.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(show, 400); }); show();
-      if(edit) $('#fSku',root).readOnly = false;
-      $('#fCat',root).setAttribute('list','dlCat'); $('#fSup',root).setAttribute('list','dlSup');
-    }});
+  var onKey = function(e){
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); tryClose(); }
+    else if((e.ctrlKey||e.metaKey) && (e.key==='Enter' || e.key.toLowerCase()==='s')){ e.preventDefault(); e.stopPropagation(); save(); }
+    else if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type!=='checkbox'){            // Enter = next field
+      e.preventDefault(); var all = $$('input:not([type=hidden]):not(:disabled), textarea', root), i = all.indexOf(e.target); if(i>=0 && i<all.length-1){ all[i+1].focus(); if(all[i+1].select) all[i+1].select(); }
+    }
+  };
+  document.body.appendChild(back); document.addEventListener('keydown', onKey, true);
+  root.addEventListener('input', function(){ dirty = true; refresh(); }); root.addEventListener('change', function(){ dirty = true; refresh(); });
+  $$('#ipSeg button', root).forEach(function(b){ b.onclick = function(){ g('fDT').value = b.getAttribute('data-v'); dirty = true; if(!g('fDT').value) g('fDV').value = ''; refresh(); if(g('fDT').value) g('fDV').focus(); }; });
+  g('ipBack').onclick = g('ipCancel').onclick = g('ipCancel2').onclick = tryClose; g('ipSave').onclick = g('ipSave2').onclick = save;
+  var im = g('fImg'), pv = g('fPrev'), tm;
+  var show = function(){ var u = imgSrc(im.value); if(!im.value.trim()){ pv.textContent = 'No picture'; return; } if(!u){ pv.textContent = 'Invalid link'; return; }
+    pv.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="'+esc(u)+'">'; $('img',pv).onerror = function(){ pv.textContent = 'Cannot load - check sharing'; }; };
+  im.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(show, 400); }); show(); refresh();
+  g('fSku').focus();
 }
 
 /* =====================================================================
