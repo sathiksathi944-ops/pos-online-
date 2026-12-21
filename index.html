@@ -668,7 +668,6 @@ section>.ip-m{margin-top:7px;border-radius:8px;padding:5px 10px}
 .ip-c .ip-m{background:rgba(255,255,255,.75)}.ip-c .ip-m.ok{background:#dcfce7}.ip-c .ip-m.bad{background:#fee2e2}
 .ip-c.cY textarea{resize:none;height:96px;width:100%;padding:8px 10px;font:inherit;border:1px solid #d6d3d1;border-radius:8px;box-sizing:border-box}
 </style>
-<style id="itemToolStyle">.ip-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.ip-tools input{flex:1;min-width:150px}.ip-tools button{min-height:40px}.ip-auto{display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:10px}.ip-auto input{width:18px;height:18px}.ip-offer:not(:empty){background:#fef3c7;color:#92400e;padding:8px 12px;border-radius:10px;font-weight:700;margin-bottom:10px}</style>
 <style id="reportStyle">
 .badge.pCASH{background:#dcfce7;color:#166534}.badge.pCARD{background:#dbeafe;color:#1e40af}.badge.pOTHER{background:#fef3c7;color:#92400e}
 .repBar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
@@ -2002,9 +2001,9 @@ function importDlg(){
 /* =====================================================================
    ADD / EDIT ITEM  (Admin only - saved straight into the Catalog tab of the Google Sheet)
    ===================================================================== */
-function itemDlg(it, preset){
+function itemDlg(it){
   if(!isAdmin()) return;
-  var edit = !!it && !preset; it = preset || it || {sku:'', bar:'', name:'', retail:'', whole:'', tax:0, stock:0, img:'', active:true, dtype:'', dval:0};
+  var edit = !!it; it = it || {sku:'', bar:'', name:'', retail:'', whole:'', tax:0, stock:0, img:'', active:true, dtype:'', dval:0};
   var cats = {}, sups = {}; A.catalog.forEach(function(c){ if(c.cat) cats[c.cat] = 1; if(c.sup) sups[c.sup] = 1; });
   var dl = function(id, arr){ return '<datalist id="'+id+'">'+arr.map(function(k){ return '<option value="'+esc(k)+'">'; }).join('')+'</datalist>'; };
   var v = function(x){ return x==null ? '' : esc(x); };
@@ -2015,11 +2014,7 @@ function itemDlg(it, preset){
   '<div class="ip-bar"><button type="button" class="ip-back" id="ipBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>'+
     '<div class="ip-t"><b>'+(edit?'Edit item':'Add new item')+'</b><span>'+(edit?esc(it.name):'Saved straight into your Google Sheet')+'</span></div>'+
     '<div class="ip-bt"><button type="button" class="b-ghost" id="ipCancel">Cancel</button><button type="button" class="b-green" id="ipSave">'+(edit?'Save changes':'Add item')+'</button></div></div>'+
-  '<div class="ip-body"><div class="ip-tools"><input id="xQ" placeholder="SKU / Barcode"><button type="button" class="b-blue" id="xFind">Find / Load</button>'+
-    (edit?'<button type="button" class="b-teal" id="xDup">Duplicate</button><button type="button" class="b-orange" id="xArc">'+(it.active!==false?'Archive':'Re-activate')+'</button><button type="button" class="b-red" id="xDel">Delete</button>':'')+
-    '<button type="button" class="b-ghost" id="xClr">Clear / Reset</button></div>'+
-    (edit?'':'<label class="ip-auto"><input type="checkbox" id="xAuto" checked> Auto SKU number (untick to type)</label>')+
-    '<div class="ip-offer" id="xOffer"></div><div class="err" id="fErr"></div><div class="ip-grid"><div class="ip-col">'+
+  '<div class="ip-body"><div class="err" id="fErr"></div><div class="ip-grid"><div class="ip-col">'+
     '<section class="ip-c cI"><h3>'+ico('#4f46e5','<path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/>')+'Basic information</h3>'+
       '<div class="ip-g" style="grid-template-columns:1fr 1.7fr">'+fld('fSku','SKU / Item code *',it.sku)+fld('fBar','Barcode',it.bar,'text',{ph:'Scan or type'})+'</div>'+
       '<div class="ip-g" style="grid-template-columns:1fr">'+fld('fName','Item name *',it.name)+'</div>'+
@@ -2030,7 +2025,7 @@ function itemDlg(it, preset){
     '</section>'+
     '<section class="ip-c cT"><h3>'+ico('#0d9488','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>')+'Stock &amp; expiry</h3>'+
       '<div class="ip-g g3">'+fld('fStk','Stock qty',it.stock,'number')+fld('fMinq','Min stock',it.minq==null?'':it.minq,'number',{ph:'alert at'})+fld('fExp','Expiry date <span id="ipExpS" class="ip-du"></span>',it.exp||'','date')+'</div>'+
-      '<div class="ip-g" style="grid-template-columns:1fr 1.5fr">'+fld('fBatch','Batch no',it.batch||'')+fld('fSup','Supplier',it.sup||'','text',{list:'dlSup',ph:'Choose or type'})+'</div><button type="button" class="b-ghost" id="xSup">+ Add supplier</button>'+
+      '<div class="ip-g" style="grid-template-columns:1fr 1.5fr">'+fld('fBatch','Batch no',it.batch||'')+fld('fSup','Supplier',it.sup||'','text',{list:'dlSup'})+'</div>'+
     '</section>'+
   '</div><div class="ip-col">'+
     '<section class="ip-c cO"><h3>'+ico('#ea580c','<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>')+'Retail discount<small>Retail bills only</small></h3>'+
@@ -2039,7 +2034,7 @@ function itemDlg(it, preset){
       '<div class="ip-m" id="ipDprev"></div>'+
     '</section>'+
     '<section class="ip-c cP"><h3>'+ico('#7c3aed','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>')+'Picture &amp; status</h3>'+
-      '<div class="ip-pic"><div class="ip-pv" id="fPrev">No picture</div><div class="ip-f" style="flex:1;min-width:0"><label for="fImg">Picture link (optional)</label><input id="fImg" type="url" value="'+v(it.img)+'" placeholder="https://drive.google.com/…" autocomplete="off"><div class="ip-h">Upload a photo, or paste a link</div><div class="ip-tools"><button type="button" class="b-blue" id="xUp">Upload Photo</button><button type="button" class="b-ghost" id="xRm">Remove Photo</button><input type="file" id="xFile" accept="image/*" hidden></div></div></div>'+
+      '<div class="ip-pic"><div class="ip-pv" id="fPrev">No picture</div><div class="ip-f" style="flex:1;min-width:0"><label for="fImg">Picture link (optional)</label><input id="fImg" type="url" value="'+v(it.img)+'" placeholder="https://drive.google.com/…" autocomplete="off"><div class="ip-h">Drive: Share → <b>Anyone with the link</b></div></div></div>'+
       '<div class="ip-st"><label class="ip-sw"><input type="checkbox" id="fAct" '+(it.active!==false?'checked':'')+'><span class="tr"></span><span>Active <small>can be sold</small></span></label>'+(edit&&it.upd?'<div class="ip-h">Updated <b>'+esc(it.upd)+'</b>'+(it.updby?' by <b>'+esc(it.updby)+'</b>':'')+'</div>':'')+'</div>'+
     '</section>'+
     '<section class="ip-c cY"><h3>'+ico('#64748b','<path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/>')+'Notes</h3>'+
@@ -2072,13 +2067,6 @@ function itemDlg(it, preset){
     var o = {sku:g('fSku').value.trim(), bar:g('fBar').value.trim(), name:g('fName').value.trim(), retail:g('fRet').value, whole:g('fWho').value,
       tax:g('fTax').value, stock:g('fStk').value, img:g('fImg').value.trim(), active:g('fAct').checked, orig_sku: edit ? it.sku : '', dtype:g('fDT').value, dval:g('fDV').value,
       cat:g('fCat').value.trim(), unit:g('fUnit').value.trim(), cost:g('fCost').value, sup:g('fSup').value.trim(), batch:g('fBatch').value.trim(), exp:g('fExp').value, minq:g('fMinq').value, note:g('fNote').value.trim()};
-    if(edit){ o.upd_seen = it.upd||''; o.keepStock = String(o.stock)===String(it.stock); }
-    else if(g('xAuto').checked) o.auto = true;
-    if(!edit){
-      var hit = (!o.auto && A.bySku[o.sku.toLowerCase()]) || (o.bar && A.catalog.filter(function(c){ return c.bar===o.bar; })[0]);
-      if(hit){ if(confirm('This SKU / barcode already exists: '+hit.name+'\nOpen it to update?')){ close(); itemDlg(hit); } return; }
-    }
-    if(edit && offer && (Number(o.retail)!==Number(it.retail) || Number(o.whole)!==Number(it.whole)) && !confirm('An offer is running on this item. Change the base price anyway?')) return;
     if(!o.sku){ g('fSku').focus(); return err('SKU is required.'); } if(!o.name){ g('fName').focus(); return err('Item name is required.'); }
     if(o.img && !imgSrc(o.img)) return err('Picture link must start with https:// (a Google Drive share link is fine).');
     var dv = Number(o.dval||0); if(!isFinite(dv) || dv<0) return err('Discount value must be 0 or more.');
@@ -2097,7 +2085,6 @@ function itemDlg(it, preset){
     }).catch(function(e){ busy = false; sbs.forEach(function(b){ b.disabled = false; b.textContent = edit?'Save changes':'Add item'; }); err(e.message); });
   };
   var onKey = function(e){
-    if(document.querySelectorAll('.mback').length>1) return;
     if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); tryClose(); }
     else if((e.ctrlKey||e.metaKey) && (e.key==='Enter' || e.key.toLowerCase()==='s')){ e.preventDefault(); e.stopPropagation(); save(); }
     else if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type!=='checkbox'){            // Enter = next field
@@ -2112,61 +2099,7 @@ function itemDlg(it, preset){
   var show = function(){ var u = imgSrc(im.value); if(!im.value.trim()){ pv.textContent = 'No picture'; return; } if(!u){ pv.textContent = 'Invalid link'; return; }
     pv.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="'+esc(u)+'">'; $('img',pv).onerror = function(){ pv.textContent = 'Cannot load - check sharing'; }; };
   im.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(show, 400); }); show(); refresh();
-  var offer = edit && (A.offers||[]).filter(function(f){ return offStatus(f)==='live' && offMatch(f, it); })[0];
-  if(offer) g('xOffer').textContent = '🔒 Base price protected · offer: '+offer.name;
-  var leave = function(next){ if(busy || (dirty && !confirm('Discard your changes?'))) return; close(); next(); };
-  var find = function(){
-    var q = g('xQ').value.trim().toLowerCase(); if(!q) return;
-    var f = A.bySku[q] || A.catalog.filter(function(c){ return String(c.bar).toLowerCase()===q; })[0];
-    if(!f) return err('Item not found: '+q);
-    leave(function(){ itemDlg(f); });
-  };
-  g('xFind').onclick = find;
-  g('xQ').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); find(); } }, true);
-  g('xClr').onclick = function(){ leave(function(){ itemDlg(null); }); };
-  if(edit){
-    g('xDup').onclick = function(){ leave(function(){ var c = {}; for(var k in it) c[k] = it[k]; c.sku = ''; c.bar = ''; c.stock = 0; c.upd = ''; itemDlg(null, c); }); };
-    g('xArc').onclick = function(){ if(!confirm(it.active!==false ? 'Archive this item? Old bills stay safe.' : 'Make this item active again?')) return; g('fAct').checked = it.active===false; save(); };
-    g('xDel').onclick = function(){
-      modal({title:'Delete permanently', html:'<p>'+esc(it.name)+' will be removed. Archive is safer.</p><label>Admin password</label><input type="password" id="xPw">',
-        buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Delete',cls:'b-red'}]}).then(function(m){
-        if(m.id!=='ok') return;
-        postApi({action:'item_delete', sku:it.sku, pass:$('#xPw', m.root).value}).then(function(r){
-          if(!r.ok) return err(r.error);
-          close(); toast('Item deleted'); return refreshCatalog(true).then(renderChips);
-        }).catch(function(e){ err(e.message); });
-      });
-    };
-  } else {
-    var auto = g('xAuto');
-    var next = function(){
-      var G = {}, best = null;
-      A.catalog.forEach(function(c){ var m = /^(.*?)(\d{1,12})$/.exec(c.sku); if(!m) return; var p = G[m[1]] || (G[m[1]] = {p:m[1], c:0, max:0, w:0}); p.c++; if(+m[2]>=p.max){ p.max = +m[2]; p.w = m[2].length; } });
-      for(var k in G) if(!best || G[k].c>best.c) best = G[k];
-      return best ? best.p+pad(best.max+1, best.w) : 'SKU001';
-    };
-    var sync = function(){ g('fSku').readOnly = auto.checked; g('fSku').value = auto.checked ? next() : ''; if(!auto.checked) g('fSku').focus(); };
-    auto.onchange = sync; sync();
-  }
-  g('xSup').onclick = function(){ g('fSup').value = ''; g('fSup').placeholder = 'Type new supplier name'; g('fSup').focus(); };
-  g('xRm').onclick = function(){ g('fImg').value = ''; dirty = true; show(); };
-  g('xUp').onclick = function(){ g('xFile').click(); };
-  g('xFile').onchange = function(){
-    var file = this.files[0]; if(!file) return;
-    var img = new Image(), url = URL.createObjectURL(file), btn = g('xUp');
-    img.onload = function(){
-      var k = Math.min(1, 800/Math.max(img.width, img.height)), c = document.createElement('canvas');
-      c.width = img.width*k; c.height = img.height*k;
-      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
-      btn.disabled = true; btn.textContent = 'Uploading…';
-      postApi({action:'photo_upload', data:c.toDataURL('image/jpeg', 0.82).split(',')[1]}).then(function(r){
-        if(!r.ok) throw new Error(r.error); g('fImg').value = r.url; dirty = true; show();
-      }).catch(function(e){ err('Upload failed: '+e.message); }).then(function(){ btn.disabled = false; btn.textContent = 'Upload Photo'; });
-    };
-    img.onerror = function(){ err('That file is not a picture.'); };
-    img.src = url;
-  };
-  g(edit?'fName':g('xAuto').checked?'fName':'fSku').focus();
+  g('fSku').focus();
 }
 
 /* =====================================================================
