@@ -339,6 +339,9 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
 #btnAlerts{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 4px 12px rgba(217,119,6,.45);padding:8px 14px;border-radius:99px}
 #btnAlerts .bd{background:#ef4444;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;font-weight:800}
 #btnAlerts .bd:empty{display:none}
+#btnAlerts svg{width:18px;height:18px}
+#btnAlerts.ring svg{animation:bring 1.6s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes bring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}20%{transform:rotate(-14deg)}30%{transform:rotate(10deg)}40%{transform:rotate(-8deg)}50%{transform:rotate(4deg)}}
 details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--blue,#2563eb);padding:4px 0}
 .alT{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}.alT th,.alT td{padding:5px 8px;border-bottom:1px solid #e5e7eb;text-align:left}.alT tr.alR{cursor:pointer}.alT tr.alR:hover{background:#f1f5f9}.alH{font-weight:800;margin:10px 0 4px}.alH.r{color:#dc2626}.alH.o{color:#d97706}
 .imp .impStep{display:flex;gap:12px;margin-bottom:12px} .imp .impStep>b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
@@ -350,7 +353,7 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .impTbl{max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:10px} .impTbl table{font-size:12.5px} .impTbl td,.impTbl th{padding:5px 8px;white-space:nowrap}
 .pill{padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;color:#fff} .pill.n{background:#16a34a}.pill.u{background:#2563eb}.pill.s{background:#64748b}.pill.e{background:#dc2626;white-space:normal}
 .impErr{background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px 12px;font-weight:600;font-size:13px;margin:6px 0}
-@media (max-width:700px){#btnImport{order:8;font-size:0;gap:0;padding:8px 12px;min-height:38px}#btnImport svg{width:20px;height:20px}#btnAlerts{order:8;font-size:0;gap:2px;padding:8px 12px;min-height:38px}#btnAlerts:before{content:'⚠';font-size:16px}#btnAlerts .bd{font-size:10px}}
+@media (max-width:700px){#btnImport{order:8;font-size:0;gap:0;padding:8px 12px;min-height:38px}#btnImport svg{width:20px;height:20px}#btnAlerts{order:8;font-size:0;gap:2px;padding:8px 12px;min-height:38px}#btnAlerts svg{width:20px;height:20px}#btnAlerts .bd{font-size:10px}}
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -517,6 +520,34 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
   .ip-foot button{flex:1;padding:13px;font-size:16px;border-radius:11px}.ip-foot .b-ghost{flex:.6}
   .ip-pv{height:150px}
 }
+
+/* ---- compact: whole page fits the screen ---- */
+.ip-body{padding:10px 14px 12px}
+.ip-bar{padding:7px 14px}.ip-t b{font-size:17px}.ip-t span{font-size:11.5px}.ip-back{padding:6px 11px}.ip-bt button{padding:7px 18px;font-size:14px}
+.ip-grid{max-width:1060px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+.ip-col{gap:10px}
+.ip-c{padding:9px 12px 11px;border-radius:12px}
+.ip-c h3{margin:0 0 7px;font-size:13px;gap:7px}.ip-c h3 small{margin-left:auto;font-size:11px}
+.ip-i{width:22px;height:22px;border-radius:7px}.ip-i svg{width:13px;height:13px}
+.ip-g{gap:7px 10px;margin-bottom:7px}.ip-g:last-child{margin-bottom:0}
+.ip-g.g3{grid-template-columns:1fr 1fr 1.25fr}.ip-g.g4{grid-template-columns:1.2fr 1fr 1fr .8fr}
+.ip-f label{font-size:11.5px;margin-bottom:2px}
+.ip-f input:not([type=checkbox]),.ip-f textarea{height:32px;font-size:13.5px;padding:5px 9px;border-radius:8px}
+.ip-du{font-weight:600;font-size:10.5px;color:var(--muted)}
+.ip-h{font-size:10.5px;margin-top:2px}
+.ip-m{margin:0;padding:3px 10px;font-size:12px;border-radius:99px}
+.ip-c h3 .ip-m{margin-left:auto;font-weight:600}
+section>.ip-m{margin-top:7px;border-radius:8px;padding:5px 10px}
+.ip-seg{height:32px}.ip-seg button{font-size:12.5px}
+.ip-pic{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.ip-pv{flex:none;width:78px;height:78px;margin:0;font-size:11px;border-width:1.5px}
+.ip-st{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ip-sw{font-size:13.5px}.ip-sw .tr{width:40px;height:22px}.ip-sw .tr:after{width:16px;height:16px}.ip-sw input:checked+.tr:after{transform:translateX(18px)}
+@media (max-height:640px){.ip-body{padding:6px 12px}.ip-grid,.ip-col{gap:7px}.ip-c{padding:7px 11px 9px}.ip-c h3{margin-bottom:5px}.ip-g{margin-bottom:5px}.ip-pv{width:64px;height:64px}}
+@media (max-width:900px){
+  .ip-grid{grid-template-columns:1fr}.ip-g.g4{grid-template-columns:1fr 1fr}.ip-g.g3{grid-template-columns:1fr 1fr}
+  .ip-pv{width:70px;height:70px}
+}
 </style>
 <style id="pageStyle">@page{size:auto;margin:0}</style>
 </head>
@@ -580,13 +611,13 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
     <span class="spacer"></span>
     <button id="btnAddItem" class="adminOnly" title="Add a new item to the catalog (saved in Google Sheet)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add Item</button>
     <button id="btnImport" class="adminOnly" title="Import many items from an Excel sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Import</button>
-    <button id="btnAlerts" class="adminOnly" title="Expired / expiring items and low stock">⚠ Alerts<span class="bd" id="alBd"></span></button>
+    <button id="btnAlerts" title="Expired / expiring items and low stock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alerts<span class="bd" id="alBd"></span></button>
     <div id="nav">
       <button data-v="bill" class="active">Billing</button>
       <button data-v="hist">History</button>
       <button data-v="dash" class="adminOnly">Dashboard</button>
-      <button data-v="users" class="adminOnly">Users</button>
-      <button data-v="backup">Backup</button>
+      <button data-v="users" class="adminOnly">Users &amp; Branches</button>
+      <button data-v="backup" class="adminOnly">Backup</button>
       <button data-v="set">Settings</button>
     </div>
     <button class="b-ghost" id="btnFs" title="Full screen on/off (F11)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -621,7 +652,7 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
           <button id="bQtyP" class="b-ghost">+ Qty</button>
           <button id="bQtyE" class="b-ghost">Edit Qty <small>F3</small></button>
           <button id="bRem" class="b-red">Remove</button>
-          <button id="bDisc" class="b-orange">Discount <small>F7</small></button>
+          <button id="bDisc" class="b-orange adminOnly">Discount <small>F7</small></button>
           <button id="bHold" class="b-purple">Hold <small>F9</small></button>
           <button id="bRecall" class="b-purple">Recall <small id="heldCnt"></small><small>F6</small></button>
           <button id="bNew" class="b-ghost">New <small>F2</small></button>
@@ -746,6 +777,14 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
     </div>
     <div class="card" style="padding:0;overflow:auto">
       <table><thead><tr><th>Username</th><th>Display name</th><th>Role</th><th>Branch</th><th>Status</th><th></th></tr></thead><tbody id="uBody"></tbody></table>
+    </div>
+    <div class="toolbar" style="margin-top:18px">
+      <button class="b-blue" id="bAdd">+ Add branch</button>
+      <b style="color:var(--navy)">Branches</b>
+      <span style="color:var(--muted)">Each branch has its own PC / bills. Disable a branch to stop its cashiers from logging in.</span>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table><thead><tr><th>Branch ID</th><th>Name</th><th>Address</th><th>Phone</th><th>Cashiers</th><th>Status</th><th></th></tr></thead><tbody id="bBody"></tbody></table>
     </div>
   </div>
 
@@ -972,10 +1011,10 @@ function alertLists(days){
 function updAlertBadge(){
   var b = $('#alBd'); if(!b) return;
   var L = alertLists(Number(setting('Expiry_Warn_Days',30))||30), n = L.ex.length + L.soon.length + L.low.length;
-  b.textContent = n ? (n>99?'99+':n) : '';
+  b.textContent = n ? (n>99?'99+':n) : ''; $('#btnAlerts').classList.toggle('ring', n>0);
+  if(!A.alertShown && A.session && A.catalog.length && !$('#app').classList.contains('hidden')){ A.alertShown = true; if((L.ex.length + L.soon.length) > 0) setTimeout(function(){ if(!$('.mback')) alertsDlg(); }, 700); }     // shown once after every login
 }
 function alertsDlg(){
-  if(!isAdmin()) return;
   var days = Number(setting('Expiry_Warn_Days',30))||30;
   var html = '<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:13px">Show items expiring within <input id="alDays" type="number" min="1" max="365" value="'+days+'" style="width:70px"> days</div><div id="alBody"></div>';
   return modal({title:'⚠ Expiry & stock alerts', html:html, wide:true, buttons:[{id:'cancel',label:'Close'}], onOpen:function(root, close){
@@ -987,8 +1026,8 @@ function alertsDlg(){
         '<div class="alH r">Expired ('+L.ex.length+')</div>'+tbl(L.ex.map(function(o){ return row(o,'<td>'+esc(o.c.exp)+'</td><td>'+(-o.d)+' days ago</td><td>'+stockOf(o.c.sku)+'</td>'); }), ['Item','Expiry','Expired','In stock'])+
         '<div class="alH o">Expiring within '+d+' days ('+L.soon.length+')</div>'+tbl(L.soon.map(function(o){ return row(o,'<td>'+esc(o.c.exp)+'</td><td>'+o.d+' days left</td><td>'+stockOf(o.c.sku)+'</td>'); }), ['Item','Expiry','Left','In stock'])+
         '<div class="alH o">Low stock ('+L.low.length+')</div>'+tbl(L.low.map(function(o){ return row(o,'<td>'+stockOf(o.c.sku)+'</td><td>'+o.c.minq+'</td>'); }), ['Item','In stock','Min level'])+
-        '<div class="hint">Tap a row to edit that item. Set Expiry date / Min stock in Add/Edit Item → "More details", or in the Excel import.</div>';
-      Array.prototype.forEach.call(root.querySelectorAll('tr.alR'), function(tr){ tr.onclick = function(){ var it = A.bySku[tr.getAttribute('data-sku').toLowerCase()]; if(it){ close('x'); setTimeout(function(){ itemDlg(it); }, 50); } }; });
+        '<div class="hint">'+(isAdmin() ? 'Tap a row to edit that item. Set Expiry date / Min stock in Add/Edit Item, or in the Excel import.' : 'Please check these items before selling. Tell the admin about expired items.')+'</div>';
+      Array.prototype.forEach.call(root.querySelectorAll('tr.alR'), function(tr){ tr.style.cursor = isAdmin() ? 'pointer' : 'default'; tr.onclick = function(){ if(!isAdmin()) return; var it = A.bySku[tr.getAttribute('data-sku').toLowerCase()]; if(it){ close('x'); setTimeout(function(){ itemDlg(it); }, 50); } }; });
     };
     $('#alDays',root).oninput = draw; draw();
   }});
@@ -1252,6 +1291,7 @@ function removeLine(i, confirm){
   askConfirm('Remove item','Remove this line?\n'+A.bill.lines[i].name,'Remove','Keep').then(function(y){ if(y) go(); else focusEntry(); });
 }
 function discountDlg(){
+  if(!isAdmin()){ setStatus('Only the admin can change discounts.', true); return; }
   var b = A.bill; if(!b.lines.length){ setStatus('Add an item first.', true); return; }
   var i = selLine(), mx = maxDisc(), L0 = b.lines[i];
   var lim = function(w){ return w==='line' && L0.dt==='A' ? L0.price : mx; }, unit = function(w){ return w==='line' ? discUnit(L0) : '%'; };
@@ -1303,7 +1343,7 @@ function renderBill(){
     h += '<tr data-i="'+i+'" class="'+(i===A.lastLine?'sel':'')+'"><td>'+(b.lines.length-i)+'</td><td>'+esc(l.sku)+'</td><td class="name" title="'+esc(l.name)+'">'+thumbHtml(A.bySku[l.sku.toLowerCase()], l.name)+esc(l.name)+'</td>'+
       '<td class="num"><input data-f="qty" type="number" step="any" value="'+l.qty+'" class="'+(l.qty<0?'neg':'')+'"></td>'+
       '<td class="num">'+n2(l.price)+'</td>'+
-      '<td class="num" data-u="'+esc(discUnit(l))+'"><input data-f="disc" type="number" step="any" value="'+l.disc+'"><small class="du">'+esc(discUnit(l))+'</small></td>'+
+      '<td class="num" data-u="'+esc(discUnit(l))+'"><input data-f="disc" type="number" step="any" value="'+l.disc+'"'+(isAdmin()?'':' readonly tabindex="-1" title="Only the admin can change discounts"')+'><small class="du">'+esc(discUnit(l))+'</small></td>'+
       '<td class="num">'+l.tax+'</td><td class="num '+(a.gross<0?'neg':'')+'"><b>'+n2(a.gross)+'</b></td></tr>';
   }
   tb.innerHTML = h || '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:40px">Scan or type an item to start the bill</td></tr>';
@@ -1345,6 +1385,7 @@ function renderBranchSel(){
   s.value = A.branchId; renderUser();
 }
 function renderUser(){
+  $('#billDisc').readOnly = !isAdmin();
   var u = A.session; if(!u){ $('#userChip').innerHTML = ''; return; }
   var ini = (String(u.name||u.user||'?').trim()[0]||'?').toUpperCase();
   $('#userChip').className = 'uchip'+(u.role==='ADMIN'?'':' cash');
@@ -1684,32 +1725,31 @@ function itemDlg(it){
     '<div class="ip-t"><b>'+(edit?'Edit item':'Add new item')+'</b><span>'+(edit?esc(it.name):'Saved straight into your Google Sheet')+'</span></div>'+
     '<div class="ip-bt"><button type="button" class="b-ghost" id="ipCancel">Cancel</button><button type="button" class="b-green" id="ipSave">'+(edit?'Save changes':'Add item')+'</button></div></div>'+
   '<div class="ip-body"><div class="err" id="fErr"></div><div class="ip-grid"><div class="ip-col">'+
-    '<section class="ip-c"><h3>'+ico('#4f46e5','<path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/>')+'Basic information</h3><div class="ip-g">'+
-      fld('fSku','SKU / Item code *',it.sku)+fld('fBar','Barcode',it.bar,'text',{ph:'Scan or type'})+
-      fld('fName','Item name *',it.name,'text',{span:2})+
-      fld('fCat','Category',it.cat||'','text',{ph:'e.g. Grocery',list:'dlCat'})+fld('fUnit','Unit',it.unit||'','text',{ph:'pcs / kg / l',list:'dlUnit'})+
-    '</div></section>'+
-    '<section class="ip-c"><h3>'+ico('#16a34a','<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2M12 6.5V8m0 8v1.5"/>')+'Pricing</h3><div class="ip-g g4">'+
-      fld('fRet','Retail price',it.retail,'number')+fld('fWho','Wholesale price',it.whole,'number')+
-      fld('fCost','Cost price',it.cost==null?'':it.cost,'number',{hint:'what you pay'})+fld('fTax','Tax %',it.tax,'number')+
-    '</div><div class="ip-m" id="ipMargin"></div></section>'+
-    '<section class="ip-c"><h3>'+ico('#ea580c','<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>')+'Retail discount <small>applied automatically on Retail bills only</small></h3><div class="ip-g g2">'+
-      '<div class="ip-f"><label>Discount type</label><div class="ip-seg" id="ipSeg"><button type="button" data-v="">None</button><button type="button" data-v="PCT">% Off</button><button type="button" data-v="AMT">Rs Off</button></div><input type="hidden" id="fDT" value="'+v(it.dtype)+'"></div>'+
-      fld('fDV','Discount value',it.dval||'','number',{hint:'<span id="ipDU"></span>'})+
-    '</div><div class="ip-m" id="ipDprev"></div></section>'+
-    '<section class="ip-c"><h3>'+ico('#0d9488','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>')+'Stock, expiry &amp; supplier</h3><div class="ip-g g3">'+
-      fld('fStk','Stock quantity',it.stock,'number')+fld('fMinq','Min stock',it.minq==null?'':it.minq,'number',{hint:'low-stock alert level'})+
-      fld('fBatch','Batch no',it.batch||'')+
-      fld('fExp','Expiry date',it.exp||'','date',{hint:'<span id="ipExpS"></span>'})+fld('fSup','Supplier',it.sup||'','text',{span:2,list:'dlSup'})+
-      '<div class="ip-f span3"><label for="fNote">Notes</label><textarea id="fNote" rows="2" maxlength="300" placeholder="Anything to remember about this item">'+v(it.note)+'</textarea></div>'+
-    '</div></section>'+
+    '<section class="ip-c"><h3>'+ico('#4f46e5','<path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/>')+'Basic information</h3>'+
+      '<div class="ip-g" style="grid-template-columns:1fr 1.7fr">'+fld('fSku','SKU / Item code *',it.sku)+fld('fBar','Barcode',it.bar,'text',{ph:'Scan or type'})+'</div>'+
+      '<div class="ip-g" style="grid-template-columns:1fr">'+fld('fName','Item name *',it.name)+'</div>'+
+      '<div class="ip-g" style="grid-template-columns:1.6fr 1fr">'+fld('fCat','Category',it.cat||'','text',{ph:'e.g. Grocery',list:'dlCat'})+fld('fUnit','Unit',it.unit||'','text',{ph:'pcs / kg',list:'dlUnit'})+'</div>'+
+    '</section>'+
+    '<section class="ip-c"><h3>'+ico('#16a34a','<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2M12 6.5V8m0 8v1.5"/>')+'Pricing<span class="ip-m" id="ipMargin"></span></h3>'+
+      '<div class="ip-g g4">'+fld('fRet','Retail price',it.retail,'number')+fld('fWho','Wholesale',it.whole,'number')+fld('fCost','Cost price',it.cost==null?'':it.cost,'number')+fld('fTax','Tax %',it.tax,'number')+'</div>'+
+    '</section>'+
+    '<section class="ip-c"><h3>'+ico('#64748b','<path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/>')+'Notes</h3>'+
+      '<div class="ip-g" style="grid-template-columns:1fr"><div class="ip-f"><input id="fNote" type="text" maxlength="300" value="'+v(it.note)+'" placeholder="Anything to remember about this item" autocomplete="off"></div></div>'+
+    '</section>'+
   '</div><div class="ip-col">'+
-    '<section class="ip-c"><h3>'+ico('#7c3aed','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>')+'Picture</h3>'+
-      '<div class="ip-pv" id="fPrev">No picture</div>'+
-      '<div class="ip-f"><label for="fImg">Picture link (optional)</label><input id="fImg" type="url" value="'+v(it.img)+'" placeholder="https://drive.google.com/file/d/…/view" autocomplete="off"><div class="ip-h">Google Drive: upload → Share → <b>Anyone with the link</b> → paste here. Links on your own PC (C:\\…) cannot work online.</div></div></section>'+
-    '<section class="ip-c"><h3>'+ico('#0ea5e9','<path d="M5 12l5 5 9-10"/>')+'Status</h3>'+
-      '<label class="ip-sw"><input type="checkbox" id="fAct" '+(it.active!==false?'checked':'')+'><span class="tr"></span><span>Active <small>can be sold in bills</small></span></label>'+
-      (edit&&it.upd?'<div class="ip-h" style="margin-top:12px">Last updated: <b>'+esc(it.upd)+'</b>'+(it.updby?' by <b>'+esc(it.updby)+'</b>':'')+'</div>':'')+'</section>'+
+    '<section class="ip-c"><h3>'+ico('#0d9488','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>')+'Stock &amp; expiry</h3>'+
+      '<div class="ip-g g3">'+fld('fStk','Stock qty',it.stock,'number')+fld('fMinq','Min stock',it.minq==null?'':it.minq,'number',{ph:'alert at'})+fld('fExp','Expiry date <span id="ipExpS" class="ip-du"></span>',it.exp||'','date')+'</div>'+
+      '<div class="ip-g" style="grid-template-columns:1fr 1.5fr">'+fld('fBatch','Batch no',it.batch||'')+fld('fSup','Supplier',it.sup||'','text',{list:'dlSup'})+'</div>'+
+    '</section>'+
+    '<section class="ip-c"><h3>'+ico('#ea580c','<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>')+'Retail discount<small>Retail bills only</small></h3>'+
+      '<div class="ip-g" style="grid-template-columns:1.5fr 1fr"><div class="ip-f"><label>Type</label><div class="ip-seg" id="ipSeg"><button type="button" data-v="">None</button><button type="button" data-v="PCT">% Off</button><button type="button" data-v="AMT">Rs Off</button></div><input type="hidden" id="fDT" value="'+v(it.dtype)+'"></div>'+
+      fld('fDV','Value <span id="ipDU" class="ip-du"></span>',it.dval||'','number')+'</div>'+
+      '<div class="ip-m" id="ipDprev"></div>'+
+    '</section>'+
+    '<section class="ip-c"><h3>'+ico('#7c3aed','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>')+'Picture &amp; status</h3>'+
+      '<div class="ip-pic"><div class="ip-pv" id="fPrev">No picture</div><div class="ip-f" style="flex:1;min-width:0"><label for="fImg">Picture link (optional)</label><input id="fImg" type="url" value="'+v(it.img)+'" placeholder="https://drive.google.com/…" autocomplete="off"><div class="ip-h">Drive: Share → <b>Anyone with the link</b></div></div></div>'+
+      '<div class="ip-st"><label class="ip-sw"><input type="checkbox" id="fAct" '+(it.active!==false?'checked':'')+'><span class="tr"></span><span>Active <small>can be sold</small></span></label>'+(edit&&it.upd?'<div class="ip-h">Updated <b>'+esc(it.upd)+'</b>'+(it.updby?' by <b>'+esc(it.updby)+'</b>':'')+'</div>':'')+'</div>'+
+    '</section>'+
   '</div></div></div>'+dl('dlCat',Object.keys(cats).sort())+dl('dlSup',Object.keys(sups).sort())+dl('dlUnit',['pcs','kg','g','l','ml','pack','box','dozen','m'])+
   '<div class="ip-foot"><button type="button" class="b-ghost" id="ipCancel2">Cancel</button><button type="button" class="b-green" id="ipSave2">'+(edit?'Save changes':'Add item')+'</button></div>';
 
@@ -1722,12 +1762,12 @@ function itemDlg(it){
   var money = function(x){ return (Math.round(x*100)/100).toFixed(2); };
   var refresh = function(){
     var r = num('fRet'), c = g('fCost').value==='' ? null : num('fCost'), m = g('ipMargin');
-    if(c!=null && r>0){ var pr = r - c, pc = pr / r * 100; m.className = 'ip-m '+(pr<0?'bad':'ok'); m.innerHTML = 'Profit per unit <b>'+money(pr)+'</b> &nbsp;·&nbsp; Margin <b>'+(Math.round(pc*10)/10)+'%</b>'+(pr<0?' &nbsp;⚠ selling below cost':''); }
-    else { m.className = 'ip-m'; m.innerHTML = 'Enter retail and cost price to see your profit margin.'; }
+    if(c!=null && r>0){ var pr = r - c, pc = pr / r * 100; m.className = 'ip-m '+(pr<0?'bad':'ok'); m.innerHTML = 'Profit <b>'+money(pr)+'</b> · Margin <b>'+(Math.round(pc*10)/10)+'%</b>'+(pr<0?' ⚠ below cost':''); }
+    else { m.className = 'ip-m'; m.innerHTML = 'Margin: enter retail &amp; cost'; }
     var t = g('fDT').value, dv = num('fDV'), du = g('ipDU'), dp = g('ipDprev');
     $$('#ipSeg button', root).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===t); });
-    g('fDV').disabled = !t; du.textContent = t==='PCT' ? 'percent off (0 - 100)' : t==='AMT' ? 'Rs off each unit' : 'choose a type first';
-    if(t && dv>0 && r>0){ var d = t==='PCT' ? r*dv/100 : dv; dp.className = 'ip-m ok'; dp.innerHTML = 'Retail bill: '+money(r)+' → customer pays <b>'+money(Math.max(0,r-d))+'</b> per unit &nbsp;(shows as <b>'+(t==='PCT'?dv+'%':'Rs '+dv)+'</b> on the bill line)'; }
+    g('fDV').disabled = !t; du.textContent = t==='PCT' ? '(0-100 %)' : t==='AMT' ? '(Rs each)' : '';
+    if(t && dv>0 && r>0){ var d = t==='PCT' ? r*dv/100 : dv; dp.className = 'ip-m ok'; dp.innerHTML = money(r)+' → customer pays <b>'+money(Math.max(0,r-d))+'</b> each (bill shows <b>'+(t==='PCT'?dv+'%':'Rs '+dv)+'</b>)'; }
     else { dp.className = 'ip-m'; dp.innerHTML = t ? 'Enter the discount value.' : 'No discount on this item.'; }
     var ex = g('fExp').value, es = g('ipExpS'); es.textContent = ''; es.style.color = '';
     if(ex){ var xi = expInfo({exp:ex}); if(xi){ es.textContent = xi.days<0 ? '⚠ EXPIRED '+(-xi.days)+' days ago' : xi.days===0 ? '⚠ expires today' : 'expires in '+xi.days+' days'; es.style.color = xi.days<0 ? '#dc2626' : xi.days<=(Number(setting('Expiry_Warn_Days',30))||30) ? '#d97706' : '#16a34a'; } }
@@ -2069,6 +2109,7 @@ function renderBackupInfo(){
   });
 }
 function renderBanner(){
+  if(!isAdmin()){ $('#banner').classList.add('hidden'); return; }
   kvGet('lastBackup').then(function(d){
     var today = ymd(), has = A.bills.some(function(b){ return b.date===today; }), bn = $('#banner');
     if(has && d!==today){
@@ -2105,7 +2146,7 @@ function testConnection(){
    NAVIGATION + EVENTS
    ===================================================================== */
 function showView(v){
-  if((v==='dash' || v==='users') && !isAdmin()) v = 'bill';
+  if((v==='dash' || v==='users' || v==='backup') && !isAdmin()) v = 'bill';
   ['bill','hist','backup','set','dash','users'].forEach(function(n){ $('#v-'+n).classList.toggle('hidden', n!==v); });
   $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v); });
   $('#mBar').classList.toggle('hidden', v!=='bill'); document.body.classList.toggle('onbill', v==='bill');
@@ -2152,6 +2193,7 @@ function bindEvents(){
     var inp = e.target, tr = inp.closest('tr[data-i]'); if(!tr || inp.tagName!=='INPUT') return;
     var i = Number(tr.dataset.i), v = Number(inp.value);
     if(inp.dataset.f==='qty') applyQty(i, v);
+    else if(!isAdmin()){ setStatus('Only the admin can change discounts.', true); renderBill(); }
     else {
       var ln = A.bill.lines[i], mx = ln.dt==='A' ? ln.price : maxDisc();
       if(isFinite(v) && v>=0 && v<=mx){ ln.disc = v; ln.auto = false; A.lastLine = i; renderBill(); }
@@ -2160,6 +2202,7 @@ function bindEvents(){
     focusEntry();
   });
   $('#billDisc').onchange = function(){
+    if(!isAdmin()){ setStatus('Only the admin can change discounts.', true); renderBill(); return; }
     var v = Number(this.value), mx = maxDisc();
     if(isFinite(v) && v>=0 && v<=mx) A.bill.discPct = v; else setStatus('Bill discount must be 0 - '+mx+' %.', true);
     this.value = A.bill.discPct; renderBill(); focusEntry();
@@ -2207,7 +2250,7 @@ function loadBranchData(){
   }).then(function(r){
     A.bills = r[0]; A.held = r[1];
     A.lastBill = A.bills.slice().sort(function(a,b){ return a.created < b.created ? 1 : -1; })[0] || null;
-    A.catalog = []; A.settings = {}; A.catTs = null; A.stock = {};
+    A.catalog = []; A.settings = {}; A.catTs = null; A.stock = {}; A.alertShown = false;
     return loadCachedCatalog();
   }).then(function(hasCat){
     renderBranchSel(); renderChips(); renderBill(); renderBanner();
@@ -2451,7 +2494,7 @@ function admBind(){
     var tr = e.target.closest('tr.bill'); if(!tr) return; var id = tr.dataset.id;
     if(admExp[id]) delete admExp[id]; else admExp[id] = 1; admRender();
   });
-  $('#uAdd').onclick = function(){ userDlg(null); }; $('#uRefresh').onclick = usersLoad;
+  $('#bAdd').onclick = function(){ branchDlg(null); }; $('#uAdd').onclick = function(){ userDlg(null); }; $('#uRefresh').onclick = usersLoad;
 }
 
 /* ---------------- users (admin) ---------------- */
@@ -2460,7 +2503,7 @@ function usersLoad(){
   if(!isAdmin()) return;
   postApi({action:'users_list'}).then(function(r){
     if(!r.ok) throw new Error(r.error || 'failed');
-    USERS = r.users; USR_BR = r.branches || []; usersRender();
+    USERS = r.users; USR_BR = r.branches || []; usersRender(); branchRender();
   }).catch(function(e){ setStatus('Users: '+e.message, true); });
 }
 function usersRender(){
@@ -2472,6 +2515,59 @@ function usersRender(){
   }).join('') || '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No users</td></tr>';
   $$('#uBody button[data-e]').forEach(function(b){ b.onclick = function(){ userDlg(USERS[Number(b.dataset.e)]); }; });
   $$('#uBody button[data-d]').forEach(function(b){ b.onclick = function(){ userDelete(USERS[Number(b.dataset.d)]); }; });
+}
+/* ---------------- branches (admin) ---------------- */
+function branchRender(){
+  var cnt = {}; USERS.forEach(function(u){ if(u.role!=='ADMIN') cnt[String(u.branch).toLowerCase()] = (cnt[String(u.branch).toLowerCase()]||0)+1; });
+  $('#bBody').innerHTML = USR_BR.map(function(b, i){
+    var n = cnt[b.Branch_ID.toLowerCase()]||0;
+    return '<tr><td><b>'+esc(b.Branch_ID)+'</b></td><td>'+esc(b.Branch_Name)+'</td><td>'+esc(b.Address||'')+'</td><td>'+esc(b.Phone||'')+'</td><td>'+n+'</td>'+
+      '<td>'+(b.Active?'<span class="badge ok">active</span>':'<span class="badge no">disabled</span>')+'</td>'+
+      '<td><button class="b-ghost" data-be="'+i+'">Edit</button> <button class="b-red" data-bd="'+i+'">Delete</button></td></tr>';
+  }).join('') || '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">No branches</td></tr>';
+  $$('#bBody button[data-be]').forEach(function(b){ b.onclick = function(){ branchDlg(USR_BR[Number(b.dataset.be)]); }; });
+  $$('#bBody button[data-bd]').forEach(function(b){ b.onclick = function(){ branchDelete(USR_BR[Number(b.dataset.bd)]); }; });
+}
+function branchesChanged(list){
+  USR_BR = list; A.branches = list.slice(); renderBranchSel(); admBranches(list.filter(function(b){ return b.Active; })); branchRender();
+  if(!A.branches.some(function(b){ return b.Branch_ID===A.branchId; }) && A.branches[0]){ A.branchId = A.branches[0].Branch_ID; renderBranchSel(); }
+}
+function branchDlg(b){
+  var isNew = !b, next = 'B1';
+  if(isNew){ var mx = 0; USR_BR.forEach(function(x){ var m = /^B(\d+)$/i.exec(x.Branch_ID); if(m) mx = Math.max(mx, Number(m[1])); }); next = 'B'+(mx+1); }
+  modal({title: isNew ? 'Add new branch' : 'Edit branch: '+b.Branch_Name, html:
+    '<div class="form" style="grid-template-columns:130px 1fr">'+
+    '<label>Branch ID</label><input id="fbId" value="'+esc(isNew?next:b.Branch_ID)+'" '+(isNew?'':'disabled')+' autocapitalize="characters" maxlength="12">'+
+    '<label>Branch name</label><input id="fbName" value="'+esc(isNew?'Branch '+next.replace(/^B/i,''):b.Branch_Name)+'" maxlength="60">'+
+    '<label>Address</label><input id="fbAddr" value="'+esc(isNew?'':b.Address||'')+'" maxlength="160">'+
+    '<label>Phone</label><input id="fbPh" value="'+esc(isNew?'':b.Phone||'')+'" maxlength="40">'+
+    '<label>Status</label><select id="fbAct"><option value="Y">Active</option><option value="N">Disabled</option></select></div>'+
+    '<div class="hint" style="margin-top:8px">'+(isNew?'The Branch ID (like B4) is used inside bills and cannot be changed later. After saving, add a cashier for this branch in the Users list above.':'The Branch ID cannot be changed.')+'</div>'+
+    '<div id="fbErr" style="color:var(--red);font-weight:600;margin-top:8px;min-height:20px"></div>',
+    buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:isNew?'Create branch':'Save',cls:'b-green',primary:true,validate:function(root){
+      var q = function(id){ return $('#'+id, root); }, err = '', id = q('fbId').value.trim();
+      if(!/^[A-Za-z0-9_-]{1,12}$/.test(id)) err = 'Branch ID: 1-12 letters / numbers (example B4)';
+      else if(!q('fbName').value.trim()) err = 'Branch name is required';
+      else if(isNew && USR_BR.some(function(x){ return x.Branch_ID.toLowerCase()===id.toLowerCase(); })) err = 'Branch ID '+id+' already exists';
+      q('fbErr').textContent = err; if(err) return false;
+    }}],
+    onOpen:function(root){ if(!isNew) $('#fbAct',root).value = b.Active ? 'Y' : 'N'; (isNew ? $('#fbName',root) : $('#fbName',root)).focus(); $('#fbName',root).select(); }
+  }).then(function(r){
+    if(r.id!=='ok') return; var q = function(id){ return $('#'+id, r.root); };
+    postApi({action:'branch_save', mode:isNew?'add':'update', b:{id:q('fbId').value.trim(), name:q('fbName').value.trim(), address:q('fbAddr').value.trim(), phone:q('fbPh').value.trim(), active:q('fbAct').value}}).then(function(res){
+      if(!res.ok) throw new Error(res.error || 'failed');
+      branchesChanged(res.branches); toast(isNew ? 'Branch created' : 'Branch saved');
+    }).catch(function(e){ setStatus('Branch save failed: '+e.message, true); toast('Failed: '+e.message); });
+  });
+}
+function branchDelete(b){
+  askConfirm('Delete branch','Delete branch "'+b.Branch_Name+'" ('+b.Branch_ID+')?\nOnly possible if it has no users and no bills. Otherwise use Edit → Disabled.','Delete','Keep').then(function(y){
+    if(!y) return;
+    postApi({action:'branch_delete', id:b.Branch_ID}).then(function(r){
+      if(!r.ok) throw new Error(r.error || 'failed');
+      branchesChanged(r.branches); toast('Branch deleted');
+    }).catch(function(e){ setStatus('Delete failed: '+e.message, true); toast(e.message); });
+  });
 }
 function userDlg(u){
   var isNew = !u, brs = (USR_BR.length ? USR_BR : A.branches);
