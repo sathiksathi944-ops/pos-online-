@@ -301,7 +301,7 @@ tr.bill{cursor:pointer} tr.bill:hover{background:#fef9e7} tr.detail td{backgroun
 /* ===== DESKTOP / LAPTOP: whole billing screen fits the window, nothing scrolls away ===== */
 @media (min-width:701px){
   html,body{height:100%;overflow:hidden}
-  #app:not(.hidden){display:flex;flex-direction:column;height:100vh;height:100dvh}
+  #app:not(.hidden){display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
   #top{padding:6px 12px;gap:8px;flex:none} #top h1 small{display:none} #top h1{font-size:17px}
   .appicon.sm{width:30px;height:30px}
   #banner{flex:none;padding:5px 14px} #status{flex:none;padding:4px 14px;min-height:0;font-size:13px}
@@ -1051,6 +1051,14 @@ function info(title, msg){ return modal({title:title, html:'<div style="font-siz
 function inFs(){ return !!(document.fullscreenElement); }
 function goFs(){ try{ var r = document.documentElement.requestFullscreen; if(r && !inFs()) r.call(document.documentElement).catch(function(){}); }catch(e){} }
 document.addEventListener('fullscreenchange',function(){ document.body.classList.toggle('isfs', !!document.fullscreenElement); });
+/* keep the app above the Windows taskbar (it can overlay the bottom of a full-screen page) */
+function fitApp(){
+  var app = document.getElementById('app'); if(!app) return;
+  if(window.innerWidth <= 700){ app.style.height=''; return; }
+  var h = Math.min(window.innerHeight, (screen.availHeight||window.innerHeight)); app.style.height = h+'px';
+}
+window.addEventListener('resize', fitApp); document.addEventListener('fullscreenchange', function(){ setTimeout(fitApp,150); setTimeout(fitApp,600); });
+setTimeout(fitApp,0);
 function toggleFs(){ if(inFs()){ lsSet('pos_fs','0'); document.exitFullscreen(); } else { lsSet('pos_fs','1'); goFs(); } }
 function initFs(){
   if(!document.documentElement.requestFullscreen) return;
