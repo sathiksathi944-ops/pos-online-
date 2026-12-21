@@ -354,6 +354,65 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .pill{padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;color:#fff} .pill.n{background:#16a34a}.pill.u{background:#2563eb}.pill.s{background:#64748b}.pill.e{background:#dc2626;white-space:normal}
 .impErr{background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px 12px;font-weight:600;font-size:13px;margin:6px 0}
 @media (max-width:700px){#btnImport{order:8;font-size:0;gap:0;padding:8px 12px;min-height:38px}#btnImport svg{width:20px;height:20px}#btnAlerts{order:8;font-size:0;gap:2px;padding:8px 12px;min-height:38px}#btnAlerts svg{width:20px;height:20px}#btnAlerts .bd{font-size:10px}}
+
+/* ---- single-line menu bar ---- */
+@media (min-width:701px){
+  #top{flex-wrap:nowrap;gap:8px;padding:7px 14px;white-space:nowrap}
+  #top h1 span{display:none} #top h1{margin:0 4px 0 0}
+  #top .appicon.sm{width:38px;height:38px}
+  #nav{gap:4px;background:rgba(255,255,255,.09);padding:4px;border-radius:99px;margin-left:4px}
+  #nav button{border:0;padding:7px 14px;font-size:13.5px;color:#e0e7ff}
+  #nav button:hover{background:rgba(255,255,255,.15)}
+  #nav button.active{background:#fff;color:#312e81;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  #btnSync{padding:7px 12px;border-radius:99px;font-size:13px}
+  #branchSel{width:auto;min-width:58px;padding:6px 8px;border-radius:99px;text-align:center}
+  #btnImport{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+  #btnAlerts{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+  #btnImport,#btnAlerts{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;position:relative}
+  #btnImport svg,#btnAlerts svg{width:18px;height:18px}
+  #btnLogout{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,.9);padding:8px 12px;border-radius:99px}
+  #btnLogout svg{width:17px;height:17px}
+}
+@media (min-width:701px) and (max-width:1500px){
+  #btnAddItem .tx,#btnImport .tx,#btnAlerts .tx,#btnLogout .tx{display:none}
+  #btnAddItem,#btnImport,#btnAlerts,#btnLogout{padding:8px 10px}
+  #catChip{display:none}
+}
+@media (min-width:701px) and (max-width:1100px){ #pendChip{display:none} #nav button{padding:7px 10px} }
+@media (max-width:700px){ #btnLogout .tx{display:none} #btnLogout{padding:6px 10px} #btnLogout svg{width:18px;height:18px} #btnAddItem .tx,#btnImport .tx,#btnAlerts .tx{display:none} #nav button[data-v=set]::before{content:"\2699\FE0F"} }
+.stabs{display:flex;gap:6px;margin:0 0 12px;padding:5px;background:#eef2ff;border-radius:99px;width:max-content;max-width:100%;overflow-x:auto}
+.stabs button{display:inline-flex;align-items:center;gap:7px;background:transparent;color:#4338ca;border-radius:99px;padding:8px 16px}
+.stabs button svg{width:17px;height:17px}
+.stabs button.on{background:#4f46e5;color:#fff;box-shadow:0 3px 10px rgba(79,70,229,.35)}
+
+/* ---- tender dialog ---- */
+.tdHead{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#059669,#16a34a 60%,#22c55e);color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 8px 20px rgba(5,150,105,.35)}
+.tdHead.ret{background:linear-gradient(135deg,#be123c,#e11d48)}
+.tdHead small{display:block;font-size:11.5px;font-weight:700;letter-spacing:1px;opacity:.85}
+.tdHead b{font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.tdIc{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center}.tdIc svg{width:26px;height:26px}
+.tdLbl{margin:14px 0 6px;font-size:12px;font-weight:800;color:#64748b;letter-spacing:.6px;text-transform:uppercase}
+.paySel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.paySel button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px 8px;border-radius:14px;border:2px solid #e2e8f0;background:#f8fafc;color:#475569;font-weight:800;font-size:15px;position:relative;transition:.15s}
+.paySel button svg{width:30px;height:30px}
+.paySel button span{line-height:1}
+.paySel button small{font-size:10.5px;font-weight:700;opacity:.55;background:rgba(100,116,139,.15);padding:1px 7px;border-radius:99px}
+.paySel button:hover{border-color:#a5b4fc;background:#eef2ff}
+.paySel button.on{color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.25)}
+.paySel button.on small{background:rgba(255,255,255,.25);opacity:1}
+.paySel button.on::after{content:"\2713";position:absolute;top:6px;right:8px;font-size:13px}
+.paySel button.on[data-p=CASH]{background:linear-gradient(135deg,#16a34a,#059669);border-color:#059669}
+.paySel button.on[data-p=CARD]{background:linear-gradient(135deg,#4f46e5,#2563eb);border-color:#2563eb}
+.paySel button.on[data-p=OTHER]{background:linear-gradient(135deg,#f59e0b,#ea580c);border-color:#ea580c}
+.tdAmt{display:flex;align-items:center;border:2px solid #c7d2fe;border-radius:14px;background:#fff;overflow:hidden}
+.tdAmt:focus-within{border-color:#4f46e5;box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+.tdAmt span{padding:0 16px;font-size:20px;font-weight:800;color:#4f46e5;background:#eef2ff;align-self:stretch;display:grid;place-items:center}
+.tdAmt input{flex:1;border:0!important;outline:0!important;font-size:30px;font-weight:800;text-align:right;padding:10px 14px;width:100%;font-variant-numeric:tabular-nums;background:transparent}
+.quick button{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:99px;padding:7px 16px;font-weight:700}
+.quick button:hover{background:#4f46e5;color:#fff}
+.tdChg{display:flex;align-items:center;justify-content:space-between;background:#fff7ed;border:2px dashed #fdba74;border-radius:14px;padding:10px 16px;margin-top:4px}
+.tdChg span{font-weight:800;color:#9a3412;text-transform:uppercase;font-size:12.5px;letter-spacing:.5px}
+.tdChg b{font-size:28px;color:#ea580c;font-variant-numeric:tabular-nums}
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -564,12 +623,6 @@ section>.ip-m{margin-top:7px;border-radius:8px;padding:5px 10px}
 .ip-c.cY textarea{resize:none;height:96px;width:100%;padding:8px 10px;font:inherit;border:1px solid #d6d3d1;border-radius:8px;box-sizing:border-box}
 </style>
 <style id="reportStyle">
-.paySel{display:flex;gap:8px;margin:6px 0 4px}
-.paySel button{flex:1;padding:11px 6px;font-size:16px;font-weight:800;border-radius:11px;border:2px solid #e2e8f0;background:#f8fafc;color:#475569;cursor:pointer}
-.paySel button small{display:block;font-weight:600;font-size:10.5px;opacity:.7}
-.paySel button.on[data-p=CASH]{background:linear-gradient(135deg,#16a34a,#059669);border-color:#059669;color:#fff}
-.paySel button.on[data-p=CARD]{background:linear-gradient(135deg,#4f46e5,#2563eb);border-color:#2563eb;color:#fff}
-.paySel button.on[data-p=OTHER]{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#d97706;color:#fff}
 .badge.pCASH{background:#dcfce7;color:#166534}.badge.pCARD{background:#dbeafe;color:#1e40af}.badge.pOTHER{background:#fef3c7;color:#92400e}
 .repBar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .repBar label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--slate);gap:3px}
@@ -634,27 +687,25 @@ td.pm{white-space:nowrap}
 <div id="app" class="hidden">
   <div id="top">
     <h1><img class="appicon sm" alt=""><span>Branch Billing<small>Multi-branch POS</small></span></h1>
-    <select id="branchSel" class="adminOnly" title="Branch of this PC"></select>
     <span class="uchip" id="userChip"></span>
     <span class="chip"><span class="dot" id="netDot"></span><span id="netTxt">…</span></span>
     <span class="chip" id="catChip">Catalog: –</span>
     <span class="chip" id="pendChip">Pending: 0</span>
-    <button class="b-green" id="btnSync">⟳ Sync Now</button>
-    <span class="spacer"></span>
-    <button id="btnAddItem" class="adminOnly" title="Add a new item to the catalog (saved in Google Sheet)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add Item</button>
-    <button id="btnImport" class="adminOnly" title="Import many items from an Excel sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Import</button>
-    <button id="btnAlerts" title="Expired / expiring items and low stock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alerts<span class="bd" id="alBd"></span></button>
+    <button class="b-green" id="btnSync" title="Sync now">⟳ Sync</button>
     <div id="nav">
       <button data-v="bill" class="active">Billing</button>
       <button data-v="hist">History</button>
       <button data-v="rep">My Report</button>
       <button data-v="dash" class="adminOnly">Dashboard</button>
-      <button data-v="users" class="adminOnly">Users &amp; Branches</button>
-      <button data-v="backup" class="adminOnly">Backup</button>
       <button data-v="set">Settings</button>
     </div>
-    <button class="b-ghost" id="btnFs" title="Full screen on/off (F11)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-    <button class="b-ghost" id="btnLogout" style="padding:7px 12px">Logout</button>
+    <span class="spacer"></span>
+    <button id="btnAddItem" class="adminOnly" title="Add a new item to the catalog (saved in Google Sheet)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="tx">Add Item</span></button>
+    <button id="btnImport" class="adminOnly" title="Import many items from an Excel sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span class="tx">Import</span></button>
+    <button id="btnAlerts" title="Expired / expiring items and low stock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="tx">Alerts</span><span class="bd" id="alBd"></span></button>
+    <select id="branchSel" class="adminOnly" title="Branch of this PC"></select>
+    <button class="b-ghost hidden" id="btnFs" title="Full screen on/off (F11)"></button>
+    <button id="btnLogout" title="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg><span class="tx">Logout</span></button>
   </div>
   <div id="mBar" class="hidden"><div><small id="mLbl">Total</small><b id="mTot">0.00</b></div><button class="b-green" id="mTender" type="button">TENDER</button></div>
   <div id="banner" class="hidden"></div>
@@ -760,7 +811,8 @@ td.pm{white-space:nowrap}
 
   <!-- ================= BACKUP ================= -->
   <div class="view hidden" id="v-backup">
-    <div class="card" style="max-width:760px">
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button></div>
+        <div class="card" style="max-width:760px">
       <h3 style="margin-top:0">Data safety</h3>
       <p>All bills of this branch live in this browser. Take a backup every day. (Synced bills are also safe in Google Sheet.)</p>
       <div class="btnRow">
@@ -776,7 +828,8 @@ td.pm{white-space:nowrap}
 
   <!-- ================= SETTINGS ================= -->
   <div class="view hidden" id="v-set">
-    <div class="card">
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button></div>
+        <div class="card">
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><input class="adminOnly" id="sUrl" placeholder="https://script.google.com/macros/s/.../exec">
         <label>Receipt paper</label>
@@ -827,7 +880,8 @@ td.pm{white-space:nowrap}
 
   <!-- ================= USERS (admin) ================= -->
   <div class="view hidden" id="v-users">
-    <div class="toolbar">
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button></div>
+        <div class="toolbar">
       <button class="b-green" id="uAdd">+ Add user</button>
       <button class="b-ghost" id="uRefresh">⟳ Refresh</button>
       <span style="color:var(--muted)">Admin = everything &nbsp;·&nbsp; Cashier = billing for his own branch only</span>
@@ -1438,7 +1492,7 @@ function renderChips(){
 }
 function renderBranchSel(){
   var s = $('#branchSel'); s.innerHTML = A.branches.filter(function(b){ return b.Active!==false || b.Branch_ID===A.branchId; })
-    .map(function(b){ return '<option value="'+esc(b.Branch_ID)+'">'+esc(b.Branch_Name)+'</option>'; }).join('');
+    .map(function(b){ return '<option value="'+esc(b.Branch_ID)+'" title="'+esc(b.Branch_Name)+'">'+esc(b.Branch_ID)+'</option>'; }).join('');
   s.value = A.branchId; renderUser();
 }
 function renderUser(){
@@ -1922,7 +1976,7 @@ function tender(){
   var t = calcTotals(b), isRet = b.mode==='Return';
   if(isRet){
     var rp = 'CASH';
-    modal({title:'Return', html:'<div style="color:var(--muted);font-weight:600">REFUND / CREDIT</div><div class="big">'+money(Math.abs(t.grand))+'</div><div style="margin-top:10px;font-weight:600">Refund method</div>'+'<div class="paySel" id="paySel"><button type="button" data-p="CASH">Cash<small>F1</small></button><button type="button" data-p="CARD">Card<small>F2</small></button><button type="button" data-p="OTHER">Other<small>F3</small></button></div>'+'',
+    modal({title:'Return', html:'<div class="tdHead ret"><div><small>REFUND / CREDIT</small><b>'+money(Math.abs(t.grand))+'</b></div></div><div class="tdLbl">Refund method</div>'+payBtns(),
       buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Refund',cls:'b-green',primary:true}],
       onOpen:function(root){ payInit(root, 'CASH', function(m){ rp = m; }); }
     }).then(function(r){ if(r.id==='ok') commit(t.grand, 0, rp); else focusEntry(); });
@@ -1932,11 +1986,11 @@ function tender(){
     .filter(function(v,i,a){ return v>=gt && a.indexOf(v)===i; }).slice(0,5);
   var payMode = 'CASH';
   modal({title:'Tender', html:
-    '<div style="color:var(--muted);font-weight:600">TOTAL DUE</div><div class="big">'+money(gt)+'</div>'+
-    '<div style="margin-top:8px;font-weight:600">Payment method</div>'+'<div class="paySel" id="paySel"><button type="button" data-p="CASH">Cash<small>F1</small></button><button type="button" data-p="CARD">Card<small>F2</small></button><button type="button" data-p="OTHER">Other<small>F3</small></button></div>'+
-    '<div id="cashPart"><div style="margin-top:10px;font-weight:600">Amount tendered</div><input class="big2" id="tAmt" type="number" step="any" value="'+gt.toFixed(2)+'">'+
+    '<div class="tdHead"><div><small>TOTAL DUE</small><b>'+money(gt)+'</b></div><div class="tdIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.5-1.6L13 21l-2-1.6L9 21l-2.5-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div></div>'+
+    '<div class="tdLbl">Payment method</div>'+payBtns()+
+    '<div id="cashPart"><div class="tdLbl">Amount tendered</div><div class="tdAmt"><span>Rs</span><input class="big2" id="tAmt" type="number" step="any" value="'+gt.toFixed(2)+'"></div>'+
     '<div class="quick">'+quick.map(function(v){ return '<button data-q="'+v+'">'+(v===gt?'Exact':n2(v))+'</button>'; }).join('')+'</div>'+
-    '<div style="font-weight:600">Change: <span class="big" id="tChg" style="font-size:24px">'+money(0)+'</span></div></div>',
+    '<div class="tdChg"><span>Change to give</span><b id="tChg">'+money(0)+'</b></div></div>',
     buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save bill',cls:'b-green',primary:true,validate:function(root){
       var v = parseFloat($('#tAmt',root).value); if(!(v >= gt-0.005 && v>=0)){ $('#tAmt',root).style.outline='2px solid red'; beep(); return false; }
     }}],
@@ -1953,6 +2007,13 @@ function tender(){
   });
 }
 var PAYN = {CASH:'Cash', CARD:'Card', OTHER:'Other'};
+var PAYI = {
+  CASH:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.7"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>',
+  CARD:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>',
+  OTHER:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.5 8.5l2 2 3.5-3.5"/></svg>'
+};
+function payBtns(){ return '<div class="paySel" id="paySel">'+[['CASH','Cash','F1'],['CARD','Card','F2'],['OTHER','Other','F3']].map(function(x){ return '<button type="button" data-p="'+x[0]+'">'+PAYI[x[0]]+'<span>'+x[1]+'</span><small>'+x[2]+'</small></button>'; }).join('')+'</div>'; }
+
 function payInit(root, def, cb){
   var cur = def, set = function(m){ cur = m; $$('#paySel button', root).forEach(function(b){ b.classList.toggle('on', b.dataset.p===m); }); cb(m); };
   $$('#paySel button', root).forEach(function(b){ b.onclick = function(){ set(b.dataset.p); }; });
@@ -2087,7 +2148,7 @@ function syncNow(manual){
     if(/login|expired|disabled/i.test(e.message)) setStatus('Login expired or user disabled - Logout and login again (internet needed). Bills are safe, still pending.', true);
     else if(manual) setStatus('Sync failed: '+e.message+' (bills are safe, still pending)', true);
   }).then(function(){
-    A.syncing = false; $('#btnSync').disabled = false; $('#btnSync').textContent = '⟳ Sync Now';
+    A.syncing = false; $('#btnSync').disabled = false; $('#btnSync').textContent = '⟳ Sync';
     recomputeStock(); renderChips(); if(!$('#v-hist').classList.contains('hidden')) renderHistory();
   });
 }
@@ -2220,12 +2281,14 @@ function testConnection(){
 function showView(v){
   if((v==='dash' || v==='users' || v==='backup') && !isAdmin()) v = 'bill';
   ['bill','hist','rep','backup','set','dash','users'].forEach(function(n){ $('#v-'+n).classList.toggle('hidden', n!==v); });
-  $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v); });
+  $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v || (b.dataset.v==='set' && (v==='users'||v==='backup'))); });
+  $$('.stabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.s===v); });
   $('#mBar').classList.toggle('hidden', v!=='bill'); document.body.classList.toggle('onbill', v==='bill');
   if(v==='dash') admLoad(); if(v==='users') usersLoad(); if(v==='hist') renderHistory(); if(v==='rep') repInit(); if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
 }
 function bindEvents(){
   $$('#nav button').forEach(function(b){ b.onclick = function(){ showView(b.dataset.v); }; });
+  $$('.stabs button').forEach(function(b){ b.onclick = function(){ showView(b.dataset.s); }; });
   var en = $('#entry');
   en.addEventListener('input', ddUpdate);
   en.addEventListener('keydown', function(e){
