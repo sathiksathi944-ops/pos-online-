@@ -413,6 +413,13 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .tdChg{display:flex;align-items:center;justify-content:space-between;background:#fff7ed;border:2px dashed #fdba74;border-radius:14px;padding:10px 16px;margin-top:4px}
 .tdChg span{font-weight:800;color:#9a3412;text-transform:uppercase;font-size:12.5px;letter-spacing:.5px}
 .tdChg b{font-size:28px;color:#ea580c;font-variant-numeric:tabular-nums}
+
+@media (min-width:701px){
+  #btnFs{display:inline-flex!important;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+  #btnFs svg{width:19px;height:19px} #btnFs .fsOut{display:none} body.isfs #btnFs .fsIn{display:none} body.isfs #btnFs .fsOut{display:block}
+  #btnAddItem svg{width:20px;height:20px} #btnImport svg{width:20px;height:20px}
+  #btnLogout svg{stroke:#fff}
+}
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -700,12 +707,12 @@ td.pm{white-space:nowrap}
       <button data-v="set">Settings</button>
     </div>
     <span class="spacer"></span>
-    <button id="btnAddItem" class="adminOnly" title="Add a new item to the catalog (saved in Google Sheet)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="tx">Add Item</span></button>
-    <button id="btnImport" class="adminOnly" title="Import many items from an Excel sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span class="tx">Import</span></button>
+    <button id="btnAddItem" class="adminOnly" title="Add a new item to the catalog (saved in Google Sheet)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3.9v8.6L12 19.2l-7.5-3.9V6.7z" /><path d="M4.5 6.7L12 10.6l7.5-3.9M12 10.6v8.6"/><circle cx="18.5" cy="18.5" r="4.2" fill="#16a34a" stroke="#fff"/><path d="M18.5 16.4v4.2M16.4 18.5h4.2"/></svg><span class="tx">Add Item</span></button>
+    <button id="btnImport" class="adminOnly" title="Import many items from an Excel sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7a2 2 0 0 0-2 2v14.4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 2.8V8h5"/><path d="M12 18v-6M9.2 14.6L12 11.8l2.8 2.8"/></svg><span class="tx">Import</span></button>
     <button id="btnAlerts" title="Expired / expiring items and low stock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="tx">Alerts</span><span class="bd" id="alBd"></span></button>
     <select id="branchSel" class="adminOnly" title="Branch of this PC"></select>
-    <button class="b-ghost hidden" id="btnFs" title="Full screen on/off (F11)"></button>
-    <button id="btnLogout" title="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg><span class="tx">Logout</span></button>
+    <button id="btnFs" title="Full screen on/off (F11)"><svg class="fsIn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg><svg class="fsOut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v4a1 1 0 0 1-1 1H4M15 4v4a1 1 0 0 0 1 1h4M9 20v-4a1 1 0 0 0-1-1H4M15 20v-4a1 1 0 0 1 1-1h4"/></svg></button>
+    <button id="btnLogout" title="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h3.5"/><path d="M16 7.5l4.5 4.5-4.5 4.5M20.5 12H9.5"/></svg><span class="tx">Logout</span></button>
   </div>
   <div id="mBar" class="hidden"><div><small id="mLbl">Total</small><b id="mTot">0.00</b></div><button class="b-green" id="mTender" type="button">TENDER</button></div>
   <div id="banner" class="hidden"></div>
@@ -1043,6 +1050,7 @@ function info(title, msg){ return modal({title:title, html:'<div style="font-siz
 /* ---- full screen: ON by default (browsers need one click/key first); button toggles, Esc/F11 exits ---- */
 function inFs(){ return !!(document.fullscreenElement); }
 function goFs(){ try{ var r = document.documentElement.requestFullscreen; if(r && !inFs()) r.call(document.documentElement).catch(function(){}); }catch(e){} }
+document.addEventListener('fullscreenchange',function(){ document.body.classList.toggle('isfs', !!document.fullscreenElement); });
 function toggleFs(){ if(inFs()){ lsSet('pos_fs','0'); document.exitFullscreen(); } else { lsSet('pos_fs','1'); goFs(); } }
 function initFs(){
   if(!document.documentElement.requestFullscreen) return;
