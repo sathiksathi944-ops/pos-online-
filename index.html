@@ -380,8 +380,8 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .lside .lgrow{flex:1;min-height:22px}
 #lStart{align-self:stretch;display:flex;align-items:center;gap:12px;background:#fff;color:#1e3a8a;border-radius:99px;padding:9px 20px 9px 10px;font-size:17px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.3);animation:lpulse 2.2s ease-in-out infinite;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0}
 #lStart:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
-#lStart .run{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#2563eb);display:flex;align-items:center;justify-content:center;overflow:hidden}
-#lStart .run svg{width:30px;height:30px;color:#fff}
+#lStart .run{flex:none;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#2563eb);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#lStart .run svg{width:38px;height:38px;color:#fff}
 #lStart .go{margin-left:auto;display:inline-flex;gap:0}
 #lStart .go svg{width:20px;height:20px;color:#4f46e5;animation:lchev 1.2s ease-in-out infinite}
 #lStart .go svg:nth-child(2){animation-delay:.18s;margin-left:-9px}#lStart .go svg:nth-child(3){animation-delay:.36s;margin-left:-9px}
@@ -416,25 +416,56 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 @media (max-width:900px){
   .lwrap{width:min(410px,100%);display:grid}
   .lwrap>*{grid-area:1/1}
+  .lwrap .lcard{grid-area:1/1}
   .lside{padding:34px 24px 24px;transition:transform .55s cubic-bezier(.7,0,.3,1),opacity .4s}
   .lside .appicon{width:68px;height:68px}.lside h1{font-size:27px}
   #login.open .lside{transform:translateX(-105%);opacity:0;pointer-events:none}
   .lwrap .lcard{width:100%;padding:30px 22px 22px;transform:translateX(105%);opacity:1}
   .lwrap .lcard .lbrand{margin-bottom:4px}
 }
-/* PC: blue panel opens up like a door and the form slides out of it */
+/* PC: one big gate card; the login form slides in over the receipt scene */
+.lright{display:contents}.lscene{display:none}
 @media (min-width:901px){
-  .lwrap{display:flex;width:520px;min-height:580px;transition:width .75s cubic-bezier(.65,0,.25,1)}
-  #login.open .lwrap{width:min(940px,100%)}
-  .lside{flex:none;width:520px;padding:48px 44px 38px}
-  .lside .appicon{animation-duration:3.2s}
+  .lwrap{display:flex;width:min(940px,100%);height:min(580px,calc(100vh - 28px));min-height:480px;background:linear-gradient(150deg,#4338ca 0,#3730a3 45%,#1e3a8a 100%)}
+  .lwrap:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-150px;top:-170px;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%)}
+  .lwrap:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;bottom:-160px;background:radial-gradient(circle,rgba(56,189,248,.38),transparent 70%)}
+  .lside{flex:none;width:520px;padding:34px 44px 32px;background:none}
+  .lside:before,.lside:after{display:none}
+  .lside li span{color:#dbe4ff}.lside .sub{color:#dbe4ff}
   #login.open .lside #lStart{opacity:0;pointer-events:none;height:0;padding:0;margin:0;overflow:hidden;animation:none}
   #lStart{transition:opacity .3s,height .3s,padding .3s,transform .2s,box-shadow .2s}
-  .lwrap .lcard{width:420px;flex:none;padding:46px 40px 30px;display:flex;flex-direction:column;justify-content:center;transform:translateX(80px)}
+  .lright{display:block;position:relative;flex:none;width:420px;overflow:hidden;z-index:1}
+  .lscene{display:flex;flex-direction:column;align-items:center;position:absolute;inset:0;padding-top:46px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s}
+  #login.open .lscene{transform:translateX(-40px) scale(.96);opacity:0}
+  .lwrap .lcard{position:absolute;inset:0;width:auto;padding:46px 40px 30px;display:flex;flex-direction:column;justify-content:center;transform:translateX(102%);border-radius:0;box-shadow:-18px 0 50px rgba(15,23,42,.25)}
+  #login.open .lwrap .lcard{transform:none}
   .lwrap .lbrand{text-align:left;margin-bottom:6px}
   .lwrap .lbrand #lIcon{display:none}
   .lwrap .lbrand h2{font-size:28px}
   .lwrap .lfoot{display:none}
+  /* receipt printer scene */
+  .sc-printer{position:relative;z-index:2;width:268px;height:58px;border-radius:18px 18px 10px 10px;background:linear-gradient(#f1f5f9,#94a3b8);box-shadow:0 14px 26px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.12)}
+  .sc-printer:before{content:"";position:absolute;left:18px;right:18px;bottom:9px;height:8px;border-radius:5px;background:#0f172a;box-shadow:inset 0 2px 3px #000}
+  .sc-printer i{position:absolute;right:20px;top:12px;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:lled 1.2s steps(2) infinite}
+  @keyframes lled{50%{opacity:.25}}
+  .sc-pw{position:relative;z-index:1;margin-top:-7px;padding:0 0 12px;animation:rcp 10s steps(30,end) infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.3))}
+  @keyframes rcp{0%{clip-path:inset(0 0 100% 0);opacity:1}42%{clip-path:inset(0 0 0 0);opacity:1}93%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+  .sc-paper{position:relative;width:216px;background:#fff;color:#1e293b;padding:14px 14px 12px;font:600 11.5px/1.35 ui-monospace,Consolas,monospace}
+  .sc-paper:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/12px 8px,linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/12px 8px}
+  .rc-h{text-align:center;border-bottom:1.5px dashed #cbd5e1;padding-bottom:7px;margin-bottom:7px}.rc-h b{display:block;font-size:14px;letter-spacing:2px;color:#312e81}.rc-h span{font-size:10px;color:#64748b;font-weight:500}
+  .rc-l{display:flex;justify-content:space-between;gap:6px;padding:2px 0}.rc-l em{font-style:normal}.rc-l u{text-decoration:none;color:#ea580c;font-size:10px}
+  .rc-t{display:flex;justify-content:space-between;border-top:1.5px dashed #cbd5e1;margin-top:6px;padding-top:6px;font-size:14px;color:#0f172a}.rc-t b{color:#16a34a}
+  .rc-bar{height:26px;margin:10px 0 4px;background:repeating-linear-gradient(90deg,#0f172a 0 2px,#fff 2px 4px,#0f172a 4px 5px,#fff 5px 8px,#0f172a 8px 11px,#fff 11px 12px)}
+  .rc-ty{text-align:center;font-size:10px;color:#64748b;font-weight:500}
+  .sc-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .sc-chip i{width:24px;height:24px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center}.sc-chip i.o{background:#f59e0b}.sc-chip i svg{width:14px;height:14px}
+  .sc-chip.c1{right:14px;bottom:70px;animation:lfloat 3.6s ease-in-out infinite}
+  .sc-chip.c2{left:14px;bottom:26px;animation:lfloat 4.2s ease-in-out infinite -1.4s}
+}
+@media (min-width:901px) and (max-height:660px){
+  .lside{padding:22px 44px 22px}.lside .appicon{width:54px;height:54px;border-radius:15px}.lside h1{margin:12px 0 3px;font-size:27px}.lside .sub{display:none}.lside ul{gap:9px}.lside li i{width:34px;height:34px}.lside .lgrow{min-height:12px}
+  #lStart .run{width:40px;height:40px}#lStart{font-size:16px;padding:7px 18px 7px 8px}
+  .lscene{padding-top:30px}
 }
 @media (prefers-reduced-motion:reduce){.lwrap *,.lwrap{animation:none!important;transition-duration:.01s!important}}
 </style>
@@ -505,6 +536,20 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
     <div class="lgrow"></div>
     <button type="button" id="lStart"><span class="run"><svg class="rn" viewBox="0 0 32 32" aria-hidden="true"><circle cx="19" cy="5.5" r="3"/><line x1="16" y1="10" x2="14" y2="17"/><g class="shB"><line x1="16" y1="11" x2="16" y2="15"/><g class="elB"><line x1="16" y1="15" x2="16" y2="19"/></g></g><g class="hipB"><line x1="14" y1="17" x2="14" y2="22"/><g class="kneeB"><line x1="14" y1="22" x2="14" y2="27"/></g></g><g class="hipA"><line x1="14" y1="17" x2="14" y2="22"/><g class="kneeA"><line x1="14" y1="22" x2="14" y2="27"/></g></g><g class="shA"><line x1="16" y1="11" x2="16" y2="15"/><g class="elA"><line x1="16" y1="15" x2="16" y2="19"/></g></g></svg></span><span>Start billing</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
   </aside>
+  <div class="lright"><div class="lscene" aria-hidden="true">
+    <div class="sc-printer"><i></i></div>
+    <div class="sc-pw"><div class="sc-paper">
+      <div class="rc-h"><b>BRANCH 1</b><span>Bill #1042 · 10:24 AM</span></div>
+      <div class="rc-l"><span>Basmati Rice 1kg</span><em>3.50</em></div>
+      <div class="rc-l"><span>Fresh Milk 1L</span><em>2.00</em></div>
+      <div class="rc-l"><span>Notebook A5 <u>-10%</u></span><em>1.13</em></div>
+      <div class="rc-l"><span>Sugar 2kg</span><em>4.20</em></div>
+      <div class="rc-t"><span>TOTAL</span><b>10.83</b></div>
+      <div class="rc-bar"></div><div class="rc-ty">Thank you! Visit again</div>
+    </div></div>
+    <div class="sc-chip c1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Synced to Google Sheet</div>
+    <div class="sc-chip c2"><i class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></i>Works offline</div>
+  </div>
   <div class="lcard">
     <button type="button" class="lback" id="lBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
     <div class="lbrand"><img class="appicon" id="lIcon" alt=""><h2>Welcome back</h2><p>Sign in to start billing</p></div>
@@ -519,7 +564,7 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
     <div id="lNet" style="margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center"></div>
     <details id="lSrv" class="hidden"><summary>Server setup</summary><input id="lUrl" placeholder="https://script.google.com/macros/s/.../exec"></details>
     <div class="lfoot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Secure login</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5H7z"/><path d="M12 12v5M9.5 14.5L12 12l2.5 2.5"/></svg>Sheets sync</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Offline ready</span></div>
-  </div>
+  </div></div>
  </div>
 </div>
 
