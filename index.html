@@ -548,6 +548,20 @@ section>.ip-m{margin-top:7px;border-radius:8px;padding:5px 10px}
   .ip-grid{grid-template-columns:1fr}.ip-g.g4{grid-template-columns:1fr 1fr}.ip-g.g3{grid-template-columns:1fr 1fr}
   .ip-pv{width:70px;height:70px}
 }
+
+/* ---- colourful section cards ---- */
+.ip-c{border-left:6px solid;box-shadow:0 3px 10px rgba(15,23,42,.08)}
+.ip-c.cI{background:#eef2ff;border-color:#4f46e5}.ip-c.cI h3{color:#3730a3}
+.ip-c.cG{background:#ecfdf5;border-color:#16a34a}.ip-c.cG h3{color:#166534}
+.ip-c.cT{background:#f0fdfa;border-color:#0d9488}.ip-c.cT h3{color:#115e59}
+.ip-c.cO{background:#fff7ed;border-color:#ea580c}.ip-c.cO h3{color:#9a3412}
+.ip-c.cP{background:#f5f3ff;border-color:#7c3aed}.ip-c.cP h3{color:#5b21b6}
+.ip-c.cY{background:#fefce8;border-color:#ca8a04}.ip-c.cY h3{color:#854d0e}
+.ip-c .ip-f input:not([type=checkbox]),.ip-c .ip-f textarea{background:#fff}
+.ip-c .ip-seg button{background:#fff}.ip-c .ip-seg button.on{background:linear-gradient(135deg,#ea580c,#d97706)}
+.ip-c .ip-pv{background:#fff}
+.ip-c .ip-m{background:rgba(255,255,255,.75)}.ip-c .ip-m.ok{background:#dcfce7}.ip-c .ip-m.bad{background:#fee2e2}
+.ip-c.cY textarea{resize:none;height:96px;width:100%;padding:8px 10px;font:inherit;border:1px solid #d6d3d1;border-radius:8px;box-sizing:border-box}
 </style>
 <style id="reportStyle">
 .paySel{display:flex;gap:8px;margin:6px 0 4px}
@@ -1768,30 +1782,30 @@ function itemDlg(it){
     '<div class="ip-t"><b>'+(edit?'Edit item':'Add new item')+'</b><span>'+(edit?esc(it.name):'Saved straight into your Google Sheet')+'</span></div>'+
     '<div class="ip-bt"><button type="button" class="b-ghost" id="ipCancel">Cancel</button><button type="button" class="b-green" id="ipSave">'+(edit?'Save changes':'Add item')+'</button></div></div>'+
   '<div class="ip-body"><div class="err" id="fErr"></div><div class="ip-grid"><div class="ip-col">'+
-    '<section class="ip-c"><h3>'+ico('#4f46e5','<path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/>')+'Basic information</h3>'+
+    '<section class="ip-c cI"><h3>'+ico('#4f46e5','<path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/>')+'Basic information</h3>'+
       '<div class="ip-g" style="grid-template-columns:1fr 1.7fr">'+fld('fSku','SKU / Item code *',it.sku)+fld('fBar','Barcode',it.bar,'text',{ph:'Scan or type'})+'</div>'+
       '<div class="ip-g" style="grid-template-columns:1fr">'+fld('fName','Item name *',it.name)+'</div>'+
       '<div class="ip-g" style="grid-template-columns:1.6fr 1fr">'+fld('fCat','Category',it.cat||'','text',{ph:'e.g. Grocery',list:'dlCat'})+fld('fUnit','Unit',it.unit||'','text',{ph:'pcs / kg',list:'dlUnit'})+'</div>'+
     '</section>'+
-    '<section class="ip-c"><h3>'+ico('#16a34a','<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2M12 6.5V8m0 8v1.5"/>')+'Pricing<span class="ip-m" id="ipMargin"></span></h3>'+
+    '<section class="ip-c cG"><h3>'+ico('#16a34a','<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2M12 6.5V8m0 8v1.5"/>')+'Pricing<span class="ip-m" id="ipMargin"></span></h3>'+
       '<div class="ip-g g4">'+fld('fRet','Retail price',it.retail,'number')+fld('fWho','Wholesale',it.whole,'number')+fld('fCost','Cost price',it.cost==null?'':it.cost,'number')+fld('fTax','Tax %',it.tax,'number')+'</div>'+
     '</section>'+
-    '<section class="ip-c"><h3>'+ico('#64748b','<path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/>')+'Notes</h3>'+
-      '<div class="ip-g" style="grid-template-columns:1fr"><div class="ip-f"><input id="fNote" type="text" maxlength="300" value="'+v(it.note)+'" placeholder="Anything to remember about this item" autocomplete="off"></div></div>'+
-    '</section>'+
-  '</div><div class="ip-col">'+
-    '<section class="ip-c"><h3>'+ico('#0d9488','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>')+'Stock &amp; expiry</h3>'+
+    '<section class="ip-c cT"><h3>'+ico('#0d9488','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>')+'Stock &amp; expiry</h3>'+
       '<div class="ip-g g3">'+fld('fStk','Stock qty',it.stock,'number')+fld('fMinq','Min stock',it.minq==null?'':it.minq,'number',{ph:'alert at'})+fld('fExp','Expiry date <span id="ipExpS" class="ip-du"></span>',it.exp||'','date')+'</div>'+
       '<div class="ip-g" style="grid-template-columns:1fr 1.5fr">'+fld('fBatch','Batch no',it.batch||'')+fld('fSup','Supplier',it.sup||'','text',{list:'dlSup'})+'</div>'+
     '</section>'+
-    '<section class="ip-c"><h3>'+ico('#ea580c','<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>')+'Retail discount<small>Retail bills only</small></h3>'+
+  '</div><div class="ip-col">'+
+    '<section class="ip-c cO"><h3>'+ico('#ea580c','<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>')+'Retail discount<small>Retail bills only</small></h3>'+
       '<div class="ip-g" style="grid-template-columns:1.5fr 1fr"><div class="ip-f"><label>Type</label><div class="ip-seg" id="ipSeg"><button type="button" data-v="">None</button><button type="button" data-v="PCT">% Off</button><button type="button" data-v="AMT">Rs Off</button></div><input type="hidden" id="fDT" value="'+v(it.dtype)+'"></div>'+
       fld('fDV','Value <span id="ipDU" class="ip-du"></span>',it.dval||'','number')+'</div>'+
       '<div class="ip-m" id="ipDprev"></div>'+
     '</section>'+
-    '<section class="ip-c"><h3>'+ico('#7c3aed','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>')+'Picture &amp; status</h3>'+
+    '<section class="ip-c cP"><h3>'+ico('#7c3aed','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>')+'Picture &amp; status</h3>'+
       '<div class="ip-pic"><div class="ip-pv" id="fPrev">No picture</div><div class="ip-f" style="flex:1;min-width:0"><label for="fImg">Picture link (optional)</label><input id="fImg" type="url" value="'+v(it.img)+'" placeholder="https://drive.google.com/…" autocomplete="off"><div class="ip-h">Drive: Share → <b>Anyone with the link</b></div></div></div>'+
       '<div class="ip-st"><label class="ip-sw"><input type="checkbox" id="fAct" '+(it.active!==false?'checked':'')+'><span class="tr"></span><span>Active <small>can be sold</small></span></label>'+(edit&&it.upd?'<div class="ip-h">Updated <b>'+esc(it.upd)+'</b>'+(it.updby?' by <b>'+esc(it.updby)+'</b>':'')+'</div>':'')+'</div>'+
+    '</section>'+
+    '<section class="ip-c cY"><h3>'+ico('#64748b','<path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/>')+'Notes</h3>'+
+      '<div class="ip-g" style="grid-template-columns:1fr"><div class="ip-f"><textarea id="fNote" rows="3" maxlength="300" placeholder="Anything to remember about this item">'+v(it.note)+'</textarea></div></div>'+
     '</section>'+
   '</div></div></div>'+dl('dlCat',Object.keys(cats).sort())+dl('dlSup',Object.keys(sups).sort())+dl('dlUnit',['pcs','kg','g','l','ml','pack','box','dozen','m'])+
   '<div class="ip-foot"><button type="button" class="b-ghost" id="ipCancel2">Cancel</button><button type="button" class="b-green" id="ipSave2">'+(edit?'Save changes':'Add item')+'</button></div>';
