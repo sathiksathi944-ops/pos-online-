@@ -433,6 +433,14 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
   body.rows-l #grid .thumb{width:40px;height:40px}
   body.rows-l #grid input{padding:8px 8px;font-size:16px;width:84px}
 }
+
+@media (min-width:701px){
+  body.rows-n #grid td{padding:5px 9px;font-size:14.5px;line-height:1.25}
+  body.rows-n #grid td.name{font-size:15px}
+  body.rows-n #grid .thumb{width:26px;height:26px;border-radius:7px;margin-right:8px}
+  body.rows-n #grid input{padding:3px 6px;width:68px;font-size:14px}
+  body.rows-n .gridWrap th{padding:6px 9px;font-size:12.5px}
+}
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -857,7 +865,7 @@ td.pm{white-space:nowrap}
         <label>Print after tender</label>
         <select id="sAuto"><option value="ask">Ask me</option><option value="auto">Print automatically</option><option value="no">Never</option></select>
         <label>Bill list size</label>
-        <select id="sRow"><option value="c">Compact – most items visible</option><option value="n">Normal</option><option value="l">Large – easy to read</option></select>
+        <select id="sRow"><option value="c">Compact – most items visible</option><option value="n">Normal (recommended)</option><option value="l">Large – easy to read</option></select>
         <label>Auto-sync every</label>
         <select id="sInt"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="180">3 minutes</option><option value="0">Manual only</option></select>
         <div></div><div class="btnRow" style="margin:0">
