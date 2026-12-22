@@ -41,7 +41,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 #nav{display:flex;gap:6px}
 #nav button{background:transparent;border:1px solid rgba(255,255,255,.35);padding:7px 12px}
 #nav button.active{background:#fff;color:var(--navy)}
-#banner{background:#fff7ed;border-bottom:1px solid #fdba74;color:#9a3412;padding:8px 14px;display:flex;gap:12px;align-items:center}
+#banner,#bkBanner{background:#fff7ed;border-bottom:1px solid #fdba74;color:#9a3412;padding:8px 14px;display:flex;gap:12px;align-items:center}
 #status{padding:7px 14px;font-weight:600;background:#e0e7ff;color:var(--navy);min-height:32px}
 #status.err{background:#fee2e2;color:var(--red)}
 
@@ -467,7 +467,11 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .ip-load input::placeholder{color:#c7d2fe}.ip-load input:focus{background:#fff;color:#1e1b4b;outline:0;border-color:#fff}.ip-load input:focus::placeholder{color:#94a3b8}
 .ip-dd{display:none;position:absolute;top:calc(100% + 6px);right:0;width:max(100%,340px);background:#fff;color:#1e1b4b;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.35);overflow:hidden;z-index:50}
 .ip-ddi{padding:8px 13px;cursor:pointer;display:flex;flex-direction:column}.ip-ddi small{color:#64748b}.ip-ddi.on,.ip-ddi:hover{background:#eef2ff}.ip-ddn{padding:12px;color:#64748b}
-.ip-bi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:10px;width:100%;max-width:1060px;margin:0 auto}.ip-bl{display:flex;align-items:center;justify-content:flex-end;min-width:0}.ip-lt{position:absolute;left:14px;top:0;bottom:0;display:flex;align-items:center;gap:12px;max-width:calc((100% - 1060px)/2 + 190px)}.ip-bar{position:relative;min-height:62px}.urlLock{display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;border:1px solid #c7d2fe;background:linear-gradient(135deg,#ffffff,#eef2ff);border-radius:14px;padding:10px 12px;color:#312e81;box-shadow:0 2px 8px rgba(79,70,229,.12);transition:.15s}.urlLock:hover{box-shadow:0 4px 14px rgba(79,70,229,.28);transform:translateY(-1px)}
+.ip-bi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:10px;width:100%;max-width:1060px;margin:0 auto}.ip-bl{display:flex;align-items:center;justify-content:flex-end;min-width:0}.ip-lt{position:absolute;left:14px;top:0;bottom:0;display:flex;align-items:center;gap:12px;max-width:calc((100% - 1060px)/2 + 190px)}.ip-bar{position:relative;min-height:62px}.bkCard{margin-bottom:14px}.bkHd{display:flex;gap:12px;align-items:center;margin-bottom:10px}.bkHd h3{margin:0;font-size:16px}.bkHd small{color:var(--muted);display:block;margin-top:2px}.bkIco{flex:none;width:42px;height:42px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.2)}.bkIco svg{width:22px;height:22px}
+.bkBody{margin:6px 0 12px;display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px;align-items:center}.bkBody .k{color:var(--muted);font-weight:700}.bkBody .full{grid-column:1/-1}
+.bkPill{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:800;font-size:12px}.bkOn{background:#dcfce7;color:#166534}.bkOff{background:#fee2e2;color:#b91c1c}.bkWarn{background:#fef3c7;color:#92400e}
+.bkNote{grid-column:1/-1;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:9px 12px;color:#9a3412;font-size:13px;line-height:1.5}.bkNote code{background:#ffedd5;padding:1px 5px;border-radius:5px}
+.urlLock{display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;border:1px solid #c7d2fe;background:linear-gradient(135deg,#ffffff,#eef2ff);border-radius:14px;padding:10px 12px;color:#312e81;box-shadow:0 2px 8px rgba(79,70,229,.12);transition:.15s}.urlLock:hover{box-shadow:0 4px 14px rgba(79,70,229,.28);transform:translateY(-1px)}
 .urlLock .ul-i{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(67,56,202,.4)}.urlLock .ul-i svg{width:22px;height:22px}
 .urlLock .ul-t{flex:1;min-width:0}.urlLock b{display:flex;align-items:center;gap:8px;font-size:14px}.urlLock em{font-style:normal;font-size:10px;letter-spacing:.8px;background:#fee2e2;color:#b91c1c;border-radius:99px;padding:2px 8px}.urlLock small{display:block;color:#94a3b8;font-size:13px;letter-spacing:2px;margin-top:2px;overflow:hidden;white-space:nowrap}
 .urlLock .ul-b{flex:none;background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;font-weight:800;font-size:13px;padding:8px 18px;border-radius:10px}
@@ -783,6 +787,7 @@ td.pm{white-space:nowrap}
   </div>
   <div id="mBar" class="hidden"><div><small id="mLbl">Total</small><b id="mTot">0.00</b></div><button class="b-green" id="mTender" type="button">TENDER</button></div>
   <div id="banner" class="hidden"></div>
+  <div id="bkBanner" class="hidden"></div>
   <div id="status">Ready.</div>
 
   <!-- ================= BILLING ================= -->
@@ -887,6 +892,16 @@ td.pm{white-space:nowrap}
   <!-- ================= BACKUP ================= -->
   <div class="view hidden" id="v-backup">
     <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button></div>
+        <div class="card bkCard adminOnly" id="bkSrvCard" style="max-width:760px">
+      <div class="bkHd"><span class="bkIco" style="background:linear-gradient(135deg,#4285f4,#1a56c4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5H7z"/></svg></span><div><h3>Automatic backup &mdash; Google Drive</h3><small>Daily copy of the whole Google Sheet. Month over &rarr; one monthly copy is kept, that month's daily copies are removed.</small></div></div>
+      <div id="bkSrv" class="bkBody">Loading&hellip;</div>
+      <div class="btnRow"><button class="b-green" id="bkSrvOn">Turn ON / repair schedule</button><button class="b-blue" id="bkSrvNow">Back up now</button><button class="b-orange" id="bkSrvRef">Refresh</button></div>
+    </div>
+    <div class="card bkCard" id="bkLocCard" style="max-width:760px">
+      <div class="bkHd"><span class="bkIco" style="background:linear-gradient(135deg,#10b981,#047857)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></span><div><h3>Automatic backup &mdash; folder on this PC</h3><small>Daily file saved into the folder you choose (Daily / Monthly sub-folders). Kept forever.</small></div></div>
+      <div id="bkLoc" class="bkBody">&hellip;</div>
+      <div class="btnRow"><button class="b-green" id="bkLocPick">Choose folder</button><button class="b-blue" id="bkLocNow">Back up now</button></div>
+    </div>
         <div class="card" style="max-width:760px">
       <h3 style="margin-top:0">Data safety</h3>
       <p>All bills of this branch live in this browser. Take a backup every day. (Synced bills are also safe in Google Sheet.)</p>
@@ -2544,7 +2559,7 @@ function billsCsv(list){
 }
 function backupJson(){
   return Promise.all([kvGet('billSeq'), kvGet('holdSeq'), heldAll()]).then(function(r){
-    var data = {app:'branch-billing', version:1, branch:A.branchId, exported:ymd()+' '+hms(), billSeq:r[0]||0, holdSeq:r[1]||0, bills:A.bills, held:r[2]};
+    var data = {app:'branch-billing', version:1, branch:A.branchId, exported:ymd()+' '+hms(), billSeq:r[0]||0, holdSeq:r[1]||0, bills:A.bills, held:r[2], catalog:A.catalog||[]};
     download('backup_'+A.branchId+'_'+ymd()+'.json', JSON.stringify(data), 'application/json');
     return kvSet('lastBackup', ymd()).then(function(){ renderBackupInfo(); renderBanner(); toast('Backup downloaded'); });
   });
@@ -2571,7 +2586,121 @@ function restoreJson(file){
   };
   rd.readAsText(file);
 }
+/* =====================================================================
+   AUTOMATIC BACKUP
+   - Google Drive : done by the Apps Script (daily trigger). Here: status + "Back up now" + safety check once a day.
+   - This PC      : a folder chosen once (Chrome/Edge). One file per day -> Daily/, one per month -> Monthly/.
+   ===================================================================== */
+var BKA = {srv:null, loc:null, timer:null, dir:''};
+var FSA = !!window.showDirectoryPicker;
+function bkIdb(){ return new Promise(function(res, rej){ var q = indexedDB.open('pos_backup_dir', 1); q.onupgradeneeded = function(){ q.result.createObjectStore('h'); }; q.onsuccess = function(){ res(q.result); }; q.onerror = function(){ rej(q.error); }; }); }
+function bkHGet(){ return bkIdb().then(function(db){ return new Promise(function(res){ var r = db.transaction('h').objectStore('h').get('dir'); r.onsuccess = function(){ res(r.result||null); }; r.onerror = function(){ res(null); }; }); }).catch(function(){ return null; }); }
+function bkHSet(h){ return bkIdb().then(function(db){ return new Promise(function(res, rej){ var t = db.transaction('h','readwrite'); t.objectStore('h').put(h, 'dir'); t.oncomplete = res; t.onerror = function(){ rej(t.error); }; }); }); }
+function bkPerm(h, ask){
+  var o = {mode:'readwrite'};
+  return Promise.resolve(h.queryPermission ? h.queryPermission(o) : 'granted').then(function(p){
+    if(p==='granted') return true; if(!ask) return false;
+    return h.requestPermission(o).then(function(p2){ return p2==='granted'; });
+  }).catch(function(){ return false; });
+}
+async function bkNames(dir){ var out = []; for await (var e of dir.entries()) out.push(e[0]); return out; }
+async function bkWrite(dir, name, text){ var fh = await dir.getFileHandle(name, {create:true}), w = await fh.createWritable(); await w.write(text); await w.close(); }
+async function bkReadText(dir, name){ var fh = await dir.getFileHandle(name); return (await fh.getFile()).text(); }
+function bkPrevYm(ym){ var y = +ym.slice(0,4), m = +ym.slice(5,7) - 1; if(m<1){ m = 12; y--; } return y+'-'+pad(m,2); }
+function bkSnapshot(){
+  return Promise.all([kvGet('billSeq'), kvGet('holdSeq'), heldAll()]).then(function(r){
+    return JSON.stringify({app:'branch-billing', version:1, branch:A.branchId, exported:ymd()+' '+hms(), billSeq:r[0]||0, holdSeq:r[1]||0, bills:A.bills, held:r[2], catalog:A.catalog||[]});
+  });
+}
+/* one run: today's daily file; on a new month also the monthly file of the month that ended. Never deletes anything. */
+async function localBackup(force, ask){
+  if(!FSA) return {st:'nosupport'};
+  var h = await bkHGet(); if(!h) return {st:'nofolder'};
+  BKA.dir = h.name || '';
+  if(!(await bkPerm(h, ask))) return {st:'needperm'};
+  var br = A.branchId, today = ymd(), ym = today.slice(0,7), prev = bkPrevYm(ym);
+  var d = await h.getDirectoryHandle('Daily', {create:true}), m = await h.getDirectoryHandle('Monthly', {create:true});
+  var pd = 'POS_'+br+'_Daily_', pm = 'POS_'+br+'_Monthly_', dn = pd+today+'.json', out = {st:'ok', daily:'exists', monthly:[], at:ymd()+' '+hms()};
+  var names = await bkNames(d);
+  if(force || names.indexOf(dn)<0){ await bkWrite(d, dn, await bkSnapshot()); out.daily = names.indexOf(dn)<0 ? 'created' : 'replaced'; names = await bkNames(d); }
+  var mnames = await bkNames(m), months = {};
+  names.forEach(function(n){ if(n.indexOf(pd)===0){ var k = n.slice(pd.length, pd.length+7); if(/^\d{4}-\d{2}$/.test(k) && k<ym) (months[k] = months[k]||[]).push(n); } });
+  var ks = Object.keys(months).sort();
+  for(var i=0;i<ks.length;i++){
+    var k = ks[i], mn = pm+k+'.json'; if(mnames.indexOf(mn)>=0) continue;
+    var txt = (k===prev) ? await bkSnapshot() : await bkReadText(d, months[k].sort().pop());
+    await bkWrite(m, mn, txt); out.monthly.push(mn);
+  }
+  await kvSet('lastBackup', today); await kvSet('lastLocalBackup', out);
+  return out;
+}
+function bkAutoRun(force, ask){
+  if(!A.session || !A.db) return Promise.resolve(null);
+  return localBackup(force, ask).then(function(r){ BKA.loc = r; bkBanner(); bkRenderLoc(); renderBanner(); return r; })
+    .catch(function(e){ BKA.loc = {st:'err', msg:e.message}; bkBanner(); bkRenderLoc(); return BKA.loc; });
+}
+function bkBanner(){
+  var b = $('#bkBanner'), st = BKA.loc && BKA.loc.st;
+  if(st==='needperm'){ b.innerHTML = '<b>&#9888; Backup folder needs permission.</b><button class="b-orange" id="bkAllow">Allow &amp; back up now</button>'; b.classList.remove('hidden'); $('#bkAllow').onclick = function(){ bkAutoRun(false, true); }; }
+  else if(st==='err'){ b.innerHTML = '<b>&#9888; PC folder backup failed:</b> '+esc(BKA.loc.msg||'')+' <button class="b-orange" id="bkAllow">Retry</button>'; b.classList.remove('hidden'); $('#bkAllow').onclick = function(){ bkAutoRun(true, true); }; }
+  else b.classList.add('hidden');
+}
+function bkRenderLoc(){
+  var el = $('#bkLoc'); if(!el) return;
+  var r = BKA.loc, st = r && r.st, rows = '';
+  if(!FSA){ el.innerHTML = '<div class="bkNote full">This browser cannot save into a folder automatically. Open the app in <b>Chrome or Edge on the PC</b>. (You can still use the manual buttons below.)</div>'; $('#bkLocPick').disabled = $('#bkLocNow').disabled = true; return; }
+  kvGet('lastLocalBackup').then(function(last){
+    var pill = !BKA.dir && st!=='ok' ? '<span class="bkPill bkOff">No folder chosen</span>' : st==='needperm' ? '<span class="bkPill bkWarn">Needs permission</span>' : st==='err' ? '<span class="bkPill bkOff">Failed</span>' : '<span class="bkPill bkOn">ON</span>';
+    rows += '<span class="k">Status</span><span>'+pill+'</span>';
+    rows += '<span class="k">Folder</span><span><b>'+esc(BKA.dir||'(not chosen)')+'</b></span>';
+    rows += '<span class="k">Last backup</span><span>'+(last ? esc(last.at)+' &nbsp;<small>(today\'s file: '+esc(last.daily)+')</small>' : 'never')+'</span>';
+    rows += '<span class="k">This branch</span><span>'+esc(A.branchId||'')+' &middot; files are named POS_'+esc(A.branchId||'')+'_Daily_&hellip;.json</span>';
+    if(st==='err') rows += '<div class="bkNote">'+esc(r.msg||'')+'</div>';
+    if(st==='needperm') rows += '<div class="bkNote">Chrome asks again once after the browser is restarted. Press <b>Back up now</b> and choose <b>Allow</b> (or "Allow on every visit").</div>';
+    el.innerHTML = rows;
+  });
+}
+function bkPick(){
+  if(!FSA) return;
+  window.showDirectoryPicker({mode:'readwrite', id:'posbackup'}).then(function(h){ return bkHSet(h).then(function(){ BKA.dir = h.name; return bkAutoRun(true, true); }).then(function(r){ if(r && r.st==='ok') toast('Backup folder set: '+BKA.dir+' - first backup saved'); }); })
+    .catch(function(e){ if(e && e.name!=='AbortError') info('Folder not set', e.message); });
+}
+/* ---- Google Drive side ---- */
+function bkSrvCall(act){
+  if(!navigator.onLine) return Promise.resolve(null);
+  return postApi({action:act}).then(function(r){ BKA.srv = r; bkRenderSrv(); return r; }).catch(function(e){ BKA.srv = {ok:false, error:e.message}; bkRenderSrv(); return null; });
+}
+function bkRenderSrv(){
+  var el = $('#bkSrv'); if(!el) return; var r = BKA.srv;
+  if(!r){ el.innerHTML = 'Loading&hellip;'; return; }
+  if(!r.ok && r.error==='AUTH'){
+    el.innerHTML = '<div class="bkNote full"><b>One-time permission needed (once only).</b><br>1) Open your Google Sheet &rarr; Extensions &rarr; Apps Script.<br>2) At the top choose the function <code>setupBackup</code> and press <b>Run</b>.<br>3) Click <b>Review permissions &rarr; Allow</b> (Google Drive access).<br>4) Come back here and press <b>Refresh</b>.</div>'; return;
+  }
+  if(!r.ok){ el.innerHTML = '<div class="bkNote full">'+esc(r.error||'Could not read backup status')+'</div>'; return; }
+  var h = '<span class="k">Schedule</span><span>'+(r.trigger ? '<span class="bkPill bkOn">ON &middot; every night ~1 AM</span>' : '<span class="bkPill bkOff">OFF</span> &nbsp;press "Turn ON"')+'</span>';
+  h += '<span class="k">Last daily copy</span><span>'+(r.daily_last ? '<b>'+esc(r.daily_last)+'</b> &nbsp;<small>('+r.daily_count+' daily copies kept)</small>' : 'none yet')+'</span>';
+  h += '<span class="k">Monthly copies</span><span>'+(r.monthly_count ? r.monthly.map(function(m){ return '<span class="bkPill bkOn" style="margin-right:4px">'+esc(m)+'</span>'; }).join('') : 'none yet (the first one is made when a month ends)')+'</span>';
+  h += '<span class="k">Last run</span><span>'+esc(r.last_run||'-')+'</span>';
+  h += '<span class="k">Drive folder</span><span><a href="'+esc(r.folder_url)+'" target="_blank" rel="noopener">Open "POS Backups" in Google Drive</a></span>';
+  if(r.err) h += '<div class="bkNote"><b>Last error:</b> '+esc(r.err)+'</div>';
+  el.innerHTML = h;
+}
+function bkSrvDay(){ if(!isAdmin()) return; var d = ymd(); if(lsGet('pos_bk_day','')===d) return; bkSrvCall('backup_check').then(function(r){ if(r && r.ok) lsSet('pos_bk_day', d); }); }
+function bkStart(){
+  clearInterval(BKA.timer); BKA.loc = null;
+  setTimeout(function(){ bkAutoRun(false, false); }, 3000);
+  setTimeout(bkSrvDay, 9000);
+  BKA.timer = setInterval(function(){ bkAutoRun(false, false); bkSrvDay(); }, 20*60*1000);
+}
+function bkWire(){
+  $('#bkLocPick').onclick = bkPick;
+  $('#bkLocNow').onclick = function(){ bkAutoRun(true, true).then(function(r){ if(r && r.st==='ok') toast('Backup saved to '+BKA.dir); else if(r && r.st==='nofolder') bkPick(); }); };
+  $('#bkSrvOn').onclick = function(){ this.disabled = true; var b = this; bkSrvCall('backup_install').then(function(r){ b.disabled = false; if(r && r.ok) toast('Auto backup ON'); }); };
+  $('#bkSrvNow').onclick = function(){ this.disabled = true; var b = this; setStatus('Backing up the Google Sheet to Drive…', false); bkSrvCall('backup_now').then(function(r){ b.disabled = false; setStatus('', false); if(r && r.ok) toast('Google Sheet backup done'); }); };
+  $('#bkSrvRef').onclick = function(){ bkSrvCall('backup_status'); };
+}
 function renderBackupInfo(){
+  bkRenderLoc(); if(isAdmin()){ if(!BKA.srv) bkRenderSrv(); bkSrvCall('backup_status'); }
   kvGet('lastBackup').then(function(d){
     $('#bkInfo').textContent = 'Bills on this PC: '+A.bills.length+'   ·   Pending sync: '+A.bills.filter(function(b){ return !b.synced; }).length+'   ·   Last backup: '+(d||'never');
   });
@@ -2714,6 +2843,7 @@ function bindEvents(){
   $('#bkCsvToday').onclick = function(){ download('bills_'+A.branchId+'_'+ymd()+'.csv', billsCsv(A.bills.filter(function(b){ return b.date===ymd(); })), 'text/csv'); };
   $('#bkCsvAll').onclick = function(){ download('bills_'+A.branchId+'_all.csv', billsCsv(A.bills), 'text/csv'); };
   $('#bkRestore').onclick = function(){ $('#bkFile').click(); };
+  bkWire();
   $('#bkFile').onchange = function(){ if(this.files[0]) restoreJson(this.files[0]); this.value=''; };
   // settings
   $('#sSave').onclick = saveSettingsForm; $('#sTest').onclick = testConnection;
@@ -2755,7 +2885,7 @@ function switchBranch(id){
   function go(){
     A.draftReady = false; if(A.db) A.db.close();
     A.branchId = id; lsSet('pos_branch', id); A.bill = newBill('Retail'); A.lastLine = -1; $('#modeSel').value = 'Retail';
-    loadBranchData().then(function(){ refreshCatalog(true).then(renderChips); toast('Branch: '+branchName()); focusEntry(); });
+    loadBranchData().then(function(){ refreshCatalog(true).then(renderChips); toast('Branch: '+branchName()); focusEntry(); BKA.loc = null; setTimeout(function(){ bkAutoRun(false, false); }, 2500); });
   }
 }
 /* =====================================================================
@@ -2865,6 +2995,7 @@ function enterApp(s){
     if(A.restoredNo){ var rn = A.restoredNo; A.restoredNo = null; setStatus('Your unfinished bill was saved to Hold as '+rn+'. Press Recall (F6) to continue it.', false); toast('Unfinished bill saved to Hold: '+rn); }
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
     refreshCatalog(true).then(function(){ renderChips(); renderBill(); });
+    bkStart();
     if(A.bills.some(function(b){ return !b.synced; })) scheduleSync(4000);
   }).catch(function(e){ setStatus('Storage error: '+e.message+'  (use Chrome/Edge, not private mode)', true); });
 }
@@ -2873,7 +3004,7 @@ function logout(force){
     holdBill().then(function(){ logout(true); });
     return;
   }
-  clearInterval(A.autoTimer); clearInterval(A.catTimer); clearInterval(A.chipTimer); clearTimeout(A.syncTimer); clearInterval(admTimer);
+  clearInterval(BKA.timer); clearInterval(A.autoTimer); clearInterval(A.catTimer); clearInterval(A.chipTimer); clearTimeout(A.syncTimer); clearInterval(admTimer);
   if(A.db){ A.db.close(); A.db = null; }
   A.draftReady = false; lsSet('pos_session', ''); A.session = null; A.bills = []; A.held = [];
   A.bill = newBill('Retail'); $('#fAuto').checked = false;
