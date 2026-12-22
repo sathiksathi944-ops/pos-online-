@@ -94,7 +94,7 @@ td{padding:6px 8px;border-bottom:1px solid #eef2f7}
 .help{color:var(--muted);font-size:12.5px;grid-column:2}
 
 /* ---- modal ---- */
-.mback{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:14px}
+.mback{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:120;padding:14px}
 .modal{background:#fff;border-radius:14px;width:min(520px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 25px 60px rgba(0,0,0,.4)}
 .modal.wide{width:min(820px,100%)}
 .mh{padding:14px 18px;font-size:17px;font-weight:800;border-bottom:1px solid var(--line);background:var(--navy);color:#fff;border-radius:14px 14px 0 0}
@@ -459,6 +459,29 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .foCnt{margin-top:8px;font-size:13px;color:#166534}.foCnt span{color:#475569}
 #foSeg{display:inline-flex}
 @media (max-width:700px){.ofg{grid-template-columns:1fr}.ofm{min-width:0}}
+
+/* ---- add-item page: load bar + action buttons ---- */
+.ip-load{position:relative;flex:1 1 260px;min-width:180px;max-width:430px;display:flex;align-items:center}
+.ip-load>svg{position:absolute;left:11px;width:17px;height:17px;color:#c7d2fe;pointer-events:none}
+.ip-load input{width:100%;padding:9px 12px 9px 34px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font-size:14px}
+.ip-load input::placeholder{color:#c7d2fe}.ip-load input:focus{background:#fff;color:#1e1b4b;outline:0;border-color:#fff}.ip-load input:focus::placeholder{color:#94a3b8}
+.ip-dd{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;color:#1e1b4b;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.35);overflow:hidden;z-index:50}
+.ip-ddi{padding:8px 13px;cursor:pointer;display:flex;flex-direction:column}.ip-ddi small{color:#64748b}.ip-ddi.on,.ip-ddi:hover{background:#eef2ff}.ip-ddn{padding:12px;color:#64748b}
+.ip-bt{display:flex;gap:8px;margin-left:auto}
+.ip-bt .ipb{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:11px;padding:9px 15px;font-weight:800;font-size:14px;color:#fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:.12s}
+.ipb svg{width:18px;height:18px}.ipb:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+.ipb:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.ipb-add{background:linear-gradient(135deg,#16a34a,#059669)}.ipb-upd{background:linear-gradient(135deg,#2563eb,#4f46e5)}
+.ipb-clr{background:linear-gradient(135deg,#64748b,#475569)}.ipb-del{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.ipb-all{background:linear-gradient(135deg,#7f1d1d,#450a0a);border:1px solid rgba(255,255,255,.25)}
+@media (max-width:1280px){.ipb-clr span,.ipb-del span{display:none}.ip-bt .ipb{padding:9px 11px}}
+@media (max-width:1050px){.ipb-all span{display:none}.ip-t span{display:none}}
+@media (max-width:700px){.ip-bar{flex-wrap:wrap}.ip-bt{display:flex;margin-left:0;width:100%;justify-content:space-between}.ip-load{order:5;flex:1 1 100%;max-width:none}.ipb span{display:none}.ip-bt .ipb{flex:1;justify-content:center}.ip-foot .b-ghost{display:none}}
+.ip-sk{position:relative}.ip-sk input#fSku{width:100%;padding-right:74px}.ip-sk input#fSku.auto{background:#eef2ff;color:#3730a3;font-weight:800}
+.ip-f .ip-auto{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;background:#e0e7ff;color:#3730a3;border-radius:99px;padding:3px 9px 3px 6px;font-size:12px;font-weight:800;cursor:pointer;margin:0}
+.ip-f .ip-auto input{width:15px;height:15px;margin:0;padding:0;accent-color:#4f46e5;flex:none}.ip-f .ip-auto span{line-height:1}
+.dgBox{background:#fef2f2;border:2px solid #fca5a5;border-radius:12px;padding:12px 14px;color:#7f1d1d;font-size:15px}
+.b-red{background:#dc2626;color:#fff}
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -1229,7 +1252,7 @@ function stockOf(sku){ return A.stock[sku] || 0; }
 function applyCatalogPayload(p){
   indexCatalog(p.catalog || []);
   A.settings = p.settings || {};
-  A.catTs = p.ts || null; A.offers = p.offers || [];
+  A.catTs = p.ts || null; A.offers = p.offers || []; A.dangerSet = !!p.danger_set;
   if(p.branches && p.branches.length) A.branches = p.branches;
   recomputeStock(); renderBranchSel(); renderChips();
 }
@@ -2001,6 +2024,65 @@ function importDlg(){
 /* =====================================================================
    ADD / EDIT ITEM  (Admin only - saved straight into the Catalog tab of the Google Sheet)
    ===================================================================== */
+var IC_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>';
+var IC_SAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>';
+var IC_CLR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+var IC_DEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+var IC_ALL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg>';
+function nextSku(){
+  var cnt = {}, best = {}; 
+  A.catalog.forEach(function(c){ var m = /^(\D*)(\d+)$/.exec(String(c.sku)); if(!m) return; var pf = m[1], n = Number(m[2]); cnt[pf] = (cnt[pf]||0)+1; if(!best[pf] || n>best[pf].n) best[pf] = {n:n, len:m[2].length}; });
+  var pf = 'SKU', len = 4, n = 0, top = -1; Object.keys(cnt).forEach(function(k){ if(cnt[k]>top){ top = cnt[k]; pf = k; } });
+  if(best[pf]){ n = best[pf].n; len = best[pf].len; }
+  var code; do { n++; code = pf + String(n).padStart(len, '0'); } while(A.bySku[code.toLowerCase()]);
+  return code;
+}
+
+/* =====================================================================
+   DELETE ALL  (extra security password)
+   ===================================================================== */
+function dangerPassDlg(after){
+  var has = !!A.dangerSet;
+  modal({title: has ? 'Change security password' : 'Set a security password', html:
+    '<div class="ofm" style="min-width:min(380px,86vw)"><div style="color:#475569">This extra password is asked before <b>Delete ALL</b>. Keep it secret - it is different from your login password.</div>'+
+    (has ? '<div class="ofr"><label>Current password</label><input id="dpOld" type="password" autocomplete="off"></div>' : '')+
+    '<div class="ofr"><label>New password</label><input id="dpNew" type="password" autocomplete="off" placeholder="at least 4 characters"></div>'+
+    '<div class="ofr"><label>Repeat it</label><input id="dpNew2" type="password" autocomplete="off"></div><div id="dpErr" style="color:var(--red);font-weight:600;min-height:20px"></div></div>',
+    buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save password',cls:'b-green',primary:true,validate:function(root){
+      var e = '', a = $('#dpNew',root).value, b = $('#dpNew2',root).value;
+      if(a.length<4) e = 'Use at least 4 characters'; else if(a!==b) e = 'The two passwords are different'; else if(has && !$('#dpOld',root).value) e = 'Enter the current password';
+      $('#dpErr',root).textContent = e; if(e) return false; }}],
+    onOpen:function(root){ ($('#dpOld',root) || $('#dpNew',root)).focus(); }
+  }).then(function(r){
+    if(r.id!=='ok') return;
+    postApi({action:'danger_pass_set', old_pass: has ? $('#dpOld',r.root).value : '', new_pass: $('#dpNew',r.root).value}).then(function(x){
+      if(!x.ok) throw new Error(x.error||'failed'); A.dangerSet = true; toast('Security password saved'); if(after) after();
+    }).catch(function(e){ toast('Failed: '+e.message); setStatus('Security password: '+e.message, true); });
+  });
+}
+function clearAllDlg(){
+  if(!isAdmin()) return;
+  if(!A.dangerSet){ dangerPassDlg(clearAllDlg); return; }
+  modal({title:'Delete ALL data', html:
+    '<div class="ofm" style="min-width:min(460px,88vw)">'+
+    '<div class="dgBox"><b>'+A.catalog.length+' item'+(A.catalog.length===1?'':'s')+'</b> will be permanently deleted from the Google Sheet for <b>every branch</b>. This cannot be undone.</div>'+
+    '<label class="ck"><input type="checkbox" id="daBills"> Also delete ALL sales bills &amp; bill lines (reports become empty)</label>'+
+    '<div class="ofr"><label>Security password</label><input id="daPw" type="password" autocomplete="off"></div>'+
+    '<div class="ofr"><label>Type <b>DELETE</b></label><input id="daTy" type="text" autocomplete="off" placeholder="DELETE"></div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center"><a href="#" id="daChg" style="font-size:13px">Change security password</a><span id="daErr" style="color:var(--red);font-weight:700"></span></div></div>',
+    buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Delete everything',cls:'b-red',validate:function(root){
+      var e = ''; if(!$('#daPw',root).value) e = 'Enter the security password'; else if($('#daTy',root).value.trim()!=='DELETE') e = 'Type DELETE to confirm';
+      $('#daErr',root).textContent = e; if(e) return false; }}],
+    onOpen:function(root){ $('#daPw',root).focus(); $('#daChg',root).onclick = function(ev){ ev.preventDefault(); var m = root.closest('.mback'); if(m) m.remove(); dangerPassDlg(clearAllDlg); }; }
+  }).then(function(r){
+    if(r.id!=='ok') return; var bills = $('#daBills', r.root).checked;
+    setStatus('Deleting…', false);
+    postApi({action:'items_clear_all', password:$('#daPw',r.root).value, confirm:$('#daTy',r.root).value.trim(), bills:bills}).then(function(x){
+      if(!x.ok) throw new Error(x.error||'failed');
+      return refreshCatalog(true).then(function(){ renderChips(); toast('Deleted '+x.items+' items'+(bills?' and '+x.bills+' bills':'')); setStatus('All items deleted.', false); });
+    }).catch(function(e){ toast('Not deleted: '+e.message); setStatus('Not deleted: '+e.message, true); });
+  });
+}
 function itemDlg(it){
   if(!isAdmin()) return;
   var edit = !!it; it = it || {sku:'', bar:'', name:'', retail:'', whole:'', tax:0, stock:0, img:'', active:true, dtype:'', dval:0};
@@ -2013,10 +2095,17 @@ function itemDlg(it){
   var html =
   '<div class="ip-bar"><button type="button" class="ip-back" id="ipBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>'+
     '<div class="ip-t"><b>'+(edit?'Edit item':'Add new item')+'</b><span>'+(edit?esc(it.name):'Saved straight into your Google Sheet')+'</span></div>'+
-    '<div class="ip-bt"><button type="button" class="b-ghost" id="ipCancel">Cancel</button><button type="button" class="b-green" id="ipSave">'+(edit?'Save changes':'Add item')+'</button></div></div>'+
+    '<div class="ip-load"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ipLoad" type="text" autocomplete="off" placeholder="Load an item to edit - type name / code / barcode"><div class="ip-dd" id="ipLoadDd"></div></div>'+
+    '<div class="ip-bt">'+
+      '<button type="button" class="ipb ipb-add" id="ipAdd" title="Add as a NEW item (Ctrl+S)">'+IC_PLUS+'<span>Add item</span></button>'+
+      '<button type="button" class="ipb ipb-upd" id="ipUpd" title="Save changes to this item (Ctrl+S)">'+IC_SAVE+'<span>Update</span></button>'+
+      '<button type="button" class="ipb ipb-clr" id="ipClr" title="Clear the form and start a new item">'+IC_CLR+'<span>Clear</span></button>'+
+      '<button type="button" class="ipb ipb-del" id="ipDel" title="Delete this item from the Sheet">'+IC_DEL+'<span>Delete</span></button>'+
+      '<button type="button" class="ipb ipb-all" id="ipAll" title="Delete ALL items (needs the security password)">'+IC_ALL+'<span>Delete all</span></button>'+
+    '</div></div>'+
   '<div class="ip-body"><div class="err" id="fErr"></div><div class="ip-grid"><div class="ip-col">'+
     '<section class="ip-c cI"><h3>'+ico('#4f46e5','<path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/>')+'Basic information</h3>'+
-      '<div class="ip-g" style="grid-template-columns:1fr 1.7fr">'+fld('fSku','SKU / Item code *',it.sku)+fld('fBar','Barcode',it.bar,'text',{ph:'Scan or type'})+'</div>'+
+      '<div class="ip-g" style="grid-template-columns:1fr 1.7fr">'+'<div class="ip-f"><label for="fSku">SKU / Item code *</label><div class="ip-sk"><input id="fSku" type="text" value="'+v(it.sku)+'" autocomplete="off">'+(edit?'':'<label class="ip-auto" title="Let the system give the next item code"><input type="checkbox" id="fAutoSku"><span>Auto</span></label>')+'</div></div>'+fld('fBar','Barcode',it.bar,'text',{ph:'Scan or type'})+'</div>'+
       '<div class="ip-g" style="grid-template-columns:1fr">'+fld('fName','Item name *',it.name)+'</div>'+
       '<div class="ip-g" style="grid-template-columns:1.6fr 1fr">'+fld('fCat','Category',it.cat||'','text',{ph:'e.g. Grocery',list:'dlCat'})+fld('fUnit','Unit',it.unit||'','text',{ph:'pcs / kg',list:'dlUnit'})+'</div>'+
     '</section>'+
@@ -2041,7 +2130,7 @@ function itemDlg(it){
       '<div class="ip-g" style="grid-template-columns:1fr"><div class="ip-f"><textarea id="fNote" rows="3" maxlength="300" placeholder="Anything to remember about this item">'+v(it.note)+'</textarea></div></div>'+
     '</section>'+
   '</div></div></div>'+dl('dlCat',Object.keys(cats).sort())+dl('dlSup',Object.keys(sups).sort())+dl('dlUnit',['pcs','kg','g','l','ml','pack','box','dozen','m'])+
-  '<div class="ip-foot"><button type="button" class="b-ghost" id="ipCancel2">Cancel</button><button type="button" class="b-green" id="ipSave2">'+(edit?'Save changes':'Add item')+'</button></div>';
+  '<div class="ip-foot"><button type="button" class="b-ghost" id="ipCancel2">Cancel</button><button type="button" class="b-green" id="ipSave2">'+(edit?'Update item':'Add item')+'</button></div>';
 
   var back = document.createElement('div'); back.className = 'mback ipage'; back.innerHTML = '<div class="ip">'+html+'</div>';
   var root = back.firstChild, g = function(id){ return $('#'+id, root); }, busy = false, dirty = false;
@@ -2077,12 +2166,13 @@ function itemDlg(it){
     if(o.cost!=='' && (!isFinite(Number(o.cost)) || Number(o.cost)<0)) return err('Cost price must be 0 or more.');
     if(o.minq!=='' && (!isFinite(Number(o.minq)) || Number(o.minq)<0)) return err('Min stock must be 0 or more.');
     if(!navigator.onLine) return err('You are offline - connect to the internet to save items.');
-    busy = true; err(''); var sbs = [g('ipSave'), g('ipSave2')]; sbs.forEach(function(b){ b.disabled = true; b.textContent = 'Saving…'; });
+    busy = true; err(''); var sbs = [g(edit?'ipUpd':'ipAdd'), g('ipSave2')], keep = sbs.map(function(b){ return b.innerHTML; }); sbs.forEach(function(b){ b.disabled = true; b.innerHTML = 'Saving…'; });
     postApi({action:'item_save', mode: edit?'update':'add', item:o}).then(function(r){
       if(!r.ok) throw new Error(r.error || 'Save failed');
       return refreshCatalog(true).then(function(){ busy = false; close(); toast((edit?'Item updated: ':'Item added: ')+o.name); renderChips();
-        var n = A.bySku[o.sku.toLowerCase()]; if(n && !edit){ setStatus('Added to Google Sheet: '+n.name+' ('+n.sku+')', false); } });
-    }).catch(function(e){ busy = false; sbs.forEach(function(b){ b.disabled = false; b.textContent = edit?'Save changes':'Add item'; }); err(e.message); });
+        var n = A.bySku[o.sku.toLowerCase()]; if(n && !edit){ setStatus('Added to Google Sheet: '+n.name+' ('+n.sku+')', false); }
+        if(!edit) itemDlg(null); });                                  // after ADD the form is ready for the next new item
+    }).catch(function(e){ busy = false; sbs.forEach(function(b, i){ b.disabled = false; b.innerHTML = keep[i]; }); err(e.message); });
   };
   var onKey = function(e){
     if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); tryClose(); }
@@ -2094,12 +2184,48 @@ function itemDlg(it){
   document.body.appendChild(back); document.addEventListener('keydown', onKey, true);
   root.addEventListener('input', function(){ dirty = true; refresh(); }); root.addEventListener('change', function(){ dirty = true; refresh(); });
   $$('#ipSeg button', root).forEach(function(b){ b.onclick = function(){ g('fDT').value = b.getAttribute('data-v'); dirty = true; if(!g('fDT').value) g('fDV').value = ''; refresh(); if(g('fDT').value) g('fDV').focus(); }; });
-  g('ipBack').onclick = g('ipCancel').onclick = g('ipCancel2').onclick = tryClose; g('ipSave').onclick = g('ipSave2').onclick = save;
+  g('ipBack').onclick = g('ipCancel2').onclick = tryClose; g('ipAdd').onclick = g('ipUpd').onclick = g('ipSave2').onclick = save;
+  g('ipAdd').disabled = edit; g('ipUpd').disabled = !edit; g('ipDel').disabled = !edit;
+  g('ipClr').onclick = function(){ if(busy) return; if(dirty && !confirm('Clear everything you typed?')) return; close(); itemDlg(null); };
+  g('ipAll').onclick = function(){ if(busy) return; if(dirty && !confirm('Discard your changes and continue?')) return; close(); clearAllDlg(); };
+  g('ipDel').onclick = function(){
+    if(busy || !edit) return;
+    askConfirm('Delete item', 'Delete  '+it.name+'  ('+it.sku+')  from the Sheet?\n\nOld bills are not changed. This cannot be undone.', 'Delete', 'Keep').then(function(y){
+      if(!y) return; busy = true; g('ipDel').disabled = true;
+      postApi({action:'item_delete', sku:it.sku}).then(function(r){ if(!r.ok) throw new Error(r.error || 'Delete failed'); return refreshCatalog(true); })
+        .then(function(){ busy = false; close(); renderChips(); toast('Item deleted: '+it.name); })
+        .catch(function(e){ busy = false; g('ipDel').disabled = false; err(e.message); });
+    });
+  };
+  /* load bar: find an existing item and open it for editing */
+  var ld = g('ipLoad'), dd = g('ipLoadDd'), ddi = [], dds = 0;
+  var ddShow = function(){
+    var q = ld.value.trim().toLowerCase(); if(!q){ dd.style.display = 'none'; return; }
+    ddi = A.catalog.filter(function(c){ return String(c.name).toLowerCase().indexOf(q)>=0 || String(c.sku).toLowerCase().indexOf(q)>=0 || String(c.bar||'').toLowerCase().indexOf(q)>=0; }).slice(0, 8); dds = 0;
+    dd.innerHTML = ddi.map(function(c, i){ return '<div class="ip-ddi'+(i===0?' on':'')+'" data-i="'+i+'"><b>'+esc(c.name)+'</b><small>'+esc(c.sku)+(c.bar?' · '+esc(c.bar):'')+' · '+n2(c.retail)+'</small></div>'; }).join('') || '<div class="ip-ddn">No item found</div>';
+    dd.style.display = 'block';
+  };
+  var ddPick = function(i){ var c = ddi[i]; if(!c) return; if(dirty && !confirm('Discard your changes and load '+c.name+'?')) return; close(); itemDlg(c); };
+  ld.addEventListener('input', ddShow);
+  ld.addEventListener('keydown', function(e){
+    if(e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); e.stopPropagation(); if(!ddi.length) return; dds = (dds + (e.key==='ArrowDown'?1:-1) + ddi.length) % ddi.length; $$('.ip-ddi', dd).forEach(function(d, i){ d.classList.toggle('on', i===dds); }); }
+    else if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); ddPick(dds); }
+    else if(e.key==='Escape' && ld.value){ e.preventDefault(); e.stopPropagation(); ld.value = ''; dd.style.display = 'none'; }
+  });
+  dd.addEventListener('mousedown', function(e){ var d = e.target.closest('.ip-ddi'); if(d){ e.preventDefault(); ddPick(Number(d.getAttribute('data-i'))); } });
+  ld.addEventListener('blur', function(){ setTimeout(function(){ dd.style.display = 'none'; }, 150); });
+  /* auto item code */
+  var au = $('#fAutoSku', root);
+  if(au){
+    var applyAuto = function(){ var sk = g('fSku'); if(au.checked){ sk.value = nextSku(); sk.readOnly = true; sk.classList.add('auto'); lsSet('pos_autosku','1'); } else { if(sk.classList.contains('auto')) sk.value = ''; sk.readOnly = false; sk.classList.remove('auto'); lsSet('pos_autosku','0'); sk.focus(); } };
+    au.addEventListener('change', function(){ applyAuto(); dirty = true; });
+    if(lsGet('pos_autosku','0')==='1'){ au.checked = true; var sk0 = g('fSku'); sk0.value = nextSku(); sk0.readOnly = true; sk0.classList.add('auto'); }
+  }
   var im = g('fImg'), pv = g('fPrev'), tm;
   var show = function(){ var u = imgSrc(im.value); if(!im.value.trim()){ pv.textContent = 'No picture'; return; } if(!u){ pv.textContent = 'Invalid link'; return; }
     pv.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="'+esc(u)+'">'; $('img',pv).onerror = function(){ pv.textContent = 'Cannot load - check sharing'; }; };
   im.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(show, 400); }); show(); refresh();
-  g('fSku').focus();
+  if(au && au.checked) g('fBar').focus(); else g('fSku').focus();
 }
 
 /* =====================================================================
