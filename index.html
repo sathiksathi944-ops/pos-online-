@@ -461,13 +461,13 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 @media (max-width:700px){.ofg{grid-template-columns:1fr}.ofm{min-width:0}}
 
 /* ---- add-item page: load bar + action buttons ---- */
-.ip-load{position:relative;flex:1 1 200px;min-width:150px;max-width:290px;margin-left:auto;display:flex;align-items:center}
+.ip-load{position:relative;flex:1 1 200px;min-width:150px;max-width:none;margin-left:0;display:flex;align-items:center}
 .ip-load>svg{position:absolute;left:11px;width:17px;height:17px;color:#c7d2fe;pointer-events:none}
 .ip-load input{width:100%;padding:9px 12px 9px 34px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font-size:14px}
 .ip-load input::placeholder{color:#c7d2fe}.ip-load input:focus{background:#fff;color:#1e1b4b;outline:0;border-color:#fff}.ip-load input:focus::placeholder{color:#94a3b8}
 .ip-dd{display:none;position:absolute;top:calc(100% + 6px);right:0;width:max(100%,340px);background:#fff;color:#1e1b4b;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.35);overflow:hidden;z-index:50}
 .ip-ddi{padding:8px 13px;cursor:pointer;display:flex;flex-direction:column}.ip-ddi small{color:#64748b}.ip-ddi.on,.ip-ddi:hover{background:#eef2ff}.ip-ddn{padding:12px;color:#64748b}
-.ip-bi{display:flex;align-items:center;gap:12px;width:100%;max-width:1060px;margin:0 auto}.ip-bt{display:flex;gap:7px;margin-left:8px}
+.ip-bi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:10px;width:100%;max-width:1060px;margin:0 auto}.ip-bl{display:flex;align-items:center;gap:12px;min-width:0}.ip-bt{display:flex;gap:7px;margin:0}.ip-bt .ipb:not(.ipb-clr):not(.ipb-del){flex:1;justify-content:center}
 .ip-bt .ipb{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:11px;padding:9px 15px;font-weight:800;font-size:14px;color:#fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:.12s}
 .ipb svg{width:18px;height:18px}.ipb:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
 .ipb:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
@@ -476,7 +476,7 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .ipb-all{background:linear-gradient(135deg,#7f1d1d,#450a0a);border:1px solid rgba(255,255,255,.25)}
 @media (min-width:701px){.ipb-clr span,.ipb-del span{display:none}.ip-bt .ipb{padding:9px 12px}.ipb-clr,.ipb-del{padding:9px 11px!important}}
 @media (max-width:1100px){.ipb-all span{display:none}.ip-t span{display:none}}
-@media (max-width:700px){.ip-bi{flex-wrap:wrap}.ip-bar{flex-wrap:wrap}.ip-load{margin-left:0}.ip-bt{display:flex;margin-left:0;width:100%;justify-content:space-between}.ip-load{order:5;flex:1 1 100%;max-width:none}.ipb span{display:none}.ip-bt .ipb{flex:1;justify-content:center}.ip-foot .b-ghost{display:none}}
+@media (max-width:700px){.ip-bi{display:flex;flex-wrap:wrap}.ip-bl{flex-wrap:wrap;width:100%}.ip-bar{flex-wrap:wrap}.ip-load{margin-left:0}.ip-bt{display:flex;margin-left:0;width:100%;justify-content:space-between}.ip-load{order:5;flex:1 1 100%;max-width:none}.ipb span{display:none}.ip-bt .ipb{flex:1;justify-content:center}.ip-foot .b-ghost{display:none}}
 .ip-sk{position:relative}.ip-sk input#fSku{width:100%;padding-right:74px}.ip-sk input#fSku.auto{background:#eef2ff;color:#3730a3;font-weight:800}
 .ip-f .ip-auto{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;background:#e0e7ff;color:#3730a3;border-radius:99px;padding:3px 9px 3px 6px;font-size:12px;font-weight:800;cursor:pointer;margin:0}
 .ip-f .ip-auto input{width:15px;height:15px;margin:0;padding:0;accent-color:#4f46e5;flex:none}.ip-f .ip-auto span{line-height:1}
@@ -611,7 +611,7 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .ip-t{flex:1;min-width:0}.ip-t b{display:block;font-size:19px}.ip-t span{display:block;font-size:12.5px;color:#c7d2fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ip-bt button{padding:9px 20px;font-size:15px;border-radius:10px}
 .ip-body{flex:1;overflow:auto;padding:16px 18px 24px}
-.ip-body>.err{max-width:1180px;margin:0 auto 10px}.ip-body>.err:empty{display:none}
+.ip-body>.err{max-width:1180px;margin:0 auto 10px}.ip-body>.err:empty{display:none}.ipok{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;font-weight:800;padding:9px 20px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:130}.ipok.on{opacity:1}
 .ip-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px;align-items:start}
 .ip-col{display:grid;gap:14px;min-width:0}
 .ip-c{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px 16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
@@ -2093,17 +2093,18 @@ function itemDlg(it){
     return '<div class="ip-f'+(o.span?' span'+o.span:'')+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" '+(type==='number'?'step="any" min="0" inputmode="decimal" ':'')+'value="'+v(val)+'" autocomplete="off"'+(o.ph?' placeholder="'+o.ph+'"':'')+(o.list?' list="'+o.list+'"':'')+'>'+(o.hint?'<div class="ip-h">'+o.hint+'</div>':'')+'</div>'; };
   var ico = function(c, d){ return '<span class="ip-i" style="background:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg></span>'; };
   var html =
-  '<div class="ip-bar"><div class="ip-bi"><button type="button" class="ip-back" id="ipBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>'+
+  '<div class="ip-bar"><div class="ip-bi"><div class="ip-bl"><button type="button" class="ip-back" id="ipBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>'+
     '<div class="ip-t"><b>'+(edit?'Edit item':'Add new item')+'</b><span>'+(edit?esc(it.name):'Saved straight into your Google Sheet')+'</span></div>'+
+      '<div class="ip-load"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ipLoad" type="text" autocomplete="off" placeholder="Load an item to edit - type name / code / barcode"><div class="ip-dd" id="ipLoadDd"></div></div>'+
+    '</div>'+
     '<div class="ip-bt">'+
       '<button type="button" class="ipb ipb-add" id="ipAdd" title="Add as a NEW item (Ctrl+S)">'+IC_PLUS+'<span>Add item</span></button>'+
       '<button type="button" class="ipb ipb-upd" id="ipUpd" title="Save changes to this item (Ctrl+S)">'+IC_SAVE+'<span>Update</span></button>'+
       '<button type="button" class="ipb ipb-clr" id="ipClr" title="Clear the form and start a new item">'+IC_CLR+'<span>Clear</span></button>'+
       '<button type="button" class="ipb ipb-del" id="ipDel" title="Delete this item from the Sheet">'+IC_DEL+'<span>Delete</span></button>'+
       '<button type="button" class="ipb ipb-all" id="ipAll" title="Delete ALL items (needs the security password)">'+IC_ALL+'<span>Delete all</span></button>'+
-    '</div>'+
-      '<div class="ip-load"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ipLoad" type="text" autocomplete="off" placeholder="Load an item to edit - type name / code / barcode"><div class="ip-dd" id="ipLoadDd"></div></div>'+'</div></div>'+
-  '<div class="ip-body"><div class="err" id="fErr"></div><div class="ip-grid"><div class="ip-col">'+
+    '</div></div></div>'+
+  '<div class="ip-body"><div class="ipok" id="ipOk"></div><div class="err" id="fErr"></div><div class="ip-grid"><div class="ip-col">'+
     '<section class="ip-c cI"><h3>'+ico('#4f46e5','<path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/>')+'Basic information</h3>'+
       '<div class="ip-g" style="grid-template-columns:1fr 1.7fr">'+'<div class="ip-f"><label for="fSku">SKU / Item code *</label><div class="ip-sk"><input id="fSku" type="text" value="'+v(it.sku)+'" autocomplete="off">'+(edit?'':'<label class="ip-auto" title="Let the system give the next item code"><input type="checkbox" id="fAutoSku"><span>Auto</span></label>')+'</div></div>'+fld('fBar','Barcode',it.bar,'text',{ph:'Scan or type'})+'</div>'+
       '<div class="ip-g" style="grid-template-columns:1fr">'+fld('fName','Item name *',it.name)+'</div>'+
@@ -2151,6 +2152,8 @@ function itemDlg(it){
     var ex = g('fExp').value, es = g('ipExpS'); es.textContent = ''; es.style.color = '';
     if(ex){ var xi = expInfo({exp:ex}); if(xi){ es.textContent = xi.days<0 ? '⚠ EXPIRED '+(-xi.days)+' days ago' : xi.days===0 ? '⚠ expires today' : 'expires in '+xi.days+' days'; es.style.color = xi.days<0 ? '#dc2626' : xi.days<=(Number(setting('Expiry_Warn_Days',30))||30) ? '#d97706' : '#16a34a'; } }
   };
+  var okT;
+  var okMsg = function(m){ var e = g('ipOk'); e.textContent = '✔ '+m; e.classList.add('on'); clearTimeout(okT); okT = setTimeout(function(){ e.classList.remove('on'); }, 2500); };
   var save = function(){
     if(busy) return;
     var o = {sku:g('fSku').value.trim(), bar:g('fBar').value.trim(), name:g('fName').value.trim(), retail:g('fRet').value, whole:g('fWho').value,
@@ -2169,9 +2172,16 @@ function itemDlg(it){
     busy = true; err(''); var sbs = [g(edit?'ipUpd':'ipAdd'), g('ipSave2')], keep = sbs.map(function(b){ return b.innerHTML; }); sbs.forEach(function(b){ b.disabled = true; b.innerHTML = 'Saving…'; });
     postApi({action:'item_save', mode: edit?'update':'add', item:o}).then(function(r){
       if(!r.ok) throw new Error(r.error || 'Save failed');
-      return refreshCatalog(true).then(function(){ busy = false; close(); toast((edit?'Item updated: ':'Item added: ')+o.name); renderChips();
-        var n = A.bySku[o.sku.toLowerCase()]; if(n && !edit){ setStatus('Added to Google Sheet: '+n.name+' ('+n.sku+')', false); }
-        if(!edit) itemDlg(null); });                                  // after ADD the form is ready for the next new item
+      return refreshCatalog(true).then(function(){ busy = false; renderChips();
+        var n = A.bySku[o.sku.toLowerCase()];
+        if(edit){                                                       // UPDATE: stay on this page, show a short success note
+          dirty = false; if(n) it = n; sbs.forEach(function(b, i){ b.disabled = (b===g('ipAdd')); b.innerHTML = keep[i]; });
+          var st = $('.ip-t span', root); if(st) st.textContent = o.name;
+          okMsg('Successfully updated: '+o.name); return;
+        }
+        close(); toast('Item added: '+o.name);
+        if(n) setStatus('Added to Google Sheet: '+n.name+' ('+n.sku+')', false);
+        itemDlg(null); });                                  // after ADD the form is ready for the next new item
     }).catch(function(e){ busy = false; sbs.forEach(function(b, i){ b.disabled = false; b.innerHTML = keep[i]; }); err(e.message); });
   };
   var onKey = function(e){
@@ -2187,14 +2197,14 @@ function itemDlg(it){
   $$('#ipSeg button', root).forEach(function(b){ b.onclick = function(){ g('fDT').value = b.getAttribute('data-v'); dirty = true; if(!g('fDT').value) g('fDV').value = ''; refresh(); if(g('fDT').value) g('fDV').focus(); }; });
   g('ipBack').onclick = g('ipCancel2').onclick = tryClose; g('ipAdd').onclick = g('ipUpd').onclick = g('ipSave2').onclick = save;
   g('ipAdd').disabled = edit; g('ipUpd').disabled = !edit; g('ipDel').disabled = !edit;
-  g('ipClr').onclick = function(){ if(busy) return; if(dirty && !confirm('Clear everything you typed?')) return; close(); itemDlg(null); };
+  g('ipClr').onclick = function(){ if(busy) return; close(); itemDlg(null); };
   g('ipAll').onclick = function(){ if(busy) return; clearAllDlg(); };    // dialog opens ON TOP; the page stays
   g('ipDel').onclick = function(){
     if(busy || !edit) return;
     askConfirm('Delete item', 'Delete  '+it.name+'  ('+it.sku+')  from the Sheet?\n\nOld bills are not changed. This cannot be undone.', 'Delete', 'Keep').then(function(y){
       if(!y) return; busy = true; g('ipDel').disabled = true;
       postApi({action:'item_delete', sku:it.sku}).then(function(r){ if(!r.ok) throw new Error(r.error || 'Delete failed'); return refreshCatalog(true); })
-        .then(function(){ busy = false; close(); renderChips(); toast('Item deleted: '+it.name); })
+        .then(function(){ busy = false; close(); renderChips(); toast('Item deleted: '+it.name); itemDlg(null); })
         .catch(function(e){ busy = false; g('ipDel').disabled = false; err(e.message); });
     });
   };
@@ -2206,7 +2216,7 @@ function itemDlg(it){
     dd.innerHTML = ddi.map(function(c, i){ return '<div class="ip-ddi'+(i===0?' on':'')+'" data-i="'+i+'"><b>'+esc(c.name)+'</b><small>'+esc(c.sku)+(c.bar?' · '+esc(c.bar):'')+' · '+n2(c.retail)+'</small></div>'; }).join('') || '<div class="ip-ddn">No item found</div>';
     dd.style.display = 'block';
   };
-  var ddPick = function(i){ var c = ddi[i]; if(!c) return; if(dirty && !confirm('Discard your changes and load '+c.name+'?')) return; close(); itemDlg(c); };
+  var ddPick = function(i){ var c = ddi[i]; if(!c) return; close(); itemDlg(c); };
   ld.addEventListener('input', ddShow);
   ld.addEventListener('keydown', function(e){
     if(e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); e.stopPropagation(); if(!ddi.length) return; dds = (dds + (e.key==='ArrowDown'?1:-1) + ddi.length) % ddi.length; $$('.ip-ddi', dd).forEach(function(d, i){ d.classList.toggle('on', i===dds); }); }
