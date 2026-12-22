@@ -145,6 +145,13 @@ body.cashier .adminOnly{display:none!important}
 /* ---- dashboard ---- */
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .row label{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 14px}
+.chc{background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:14px;padding:10px 12px 8px;box-shadow:0 1px 4px rgba(15,23,42,.06);min-width:0}
+.chc h4{margin:0 0 4px;font-size:12.5px;color:#475569;display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:800;letter-spacing:.2px}
+.chc svg{display:block;width:100%;height:118px}.chc .nod{height:118px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.chg{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}.chg.up{background:#dcfce7;color:#166534}.chg.dn{background:#fee2e2;color:#b91c1c}.chg.nu{background:#e0e7ff;color:#3730a3}
+.chl{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:#475569;margin-top:2px}.chl i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.dnWrap{display:flex;align-items:center;gap:8px}.dnWrap svg{width:118px;flex:none}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
 .kpi{border-radius:12px;padding:12px 14px;color:#fff}
 .kpi small{display:block;opacity:.85;font-weight:600;text-transform:uppercase;font-size:11.5px;letter-spacing:.5px} .kpi b{font-size:22px;font-variant-numeric:tabular-nums}
@@ -958,6 +965,7 @@ td.pm{white-space:nowrap}
       </div>
     </div>
     <div class="kpis" id="kpis"></div>
+    <div class="charts" id="dCharts"></div>
     <div class="two">
       <div class="card"><h3>Sales by branch</h3><div class="scroll" style="max-height:260px"><table><thead><tr><th>Branch</th><th class="num">Bills</th><th class="num">Sales</th><th class="num">Returns</th><th class="num">Net</th><th class="num">Cash</th><th class="num">Card</th><th class="num">Other</th></tr></thead><tbody id="byBranch"></tbody></table></div></div>
       <div class="card"><h3>Net sales by day</h3><div id="byDay" style="max-height:260px;overflow:auto"></div></div>
@@ -3049,7 +3057,7 @@ function admLoad(){
   $('#dLoad').disabled = true; setStatus('Loading dashboard…');
   fetchJson(url, {}, 60000).then(function(r){
     if(!r.ok) throw new Error(r.error || 'failed');
-    ADM = r; admBranches(r.branches || []); admRender();
+    ADM = r; admBranches(r.branches || []); admRender(); admGrowth();
     setStatus('Dashboard: '+r.count+' bill(s) · '+new Date().toLocaleTimeString(), false);
   }).catch(function(e){ setStatus('Dashboard error: '+e.message, true); }).then(function(){ $('#dLoad').disabled = false; });
 }
@@ -3165,6 +3173,79 @@ function admFree(){
   var q = 0, n = 0; (ADM.items||[]).forEach(function(i){ if(i.offer_id && i.price===0 && i.qty>0){ q += i.qty; n++; } });
   return q ? admKpi('k3','Free items given', String(q)) : '';
 }
+
+/* ---------- dashboard mini charts (inline SVG, no library) ---------- */
+var CH_COL = ['#16a34a','#2563eb','#f59e0b','#7c3aed','#0d9488','#e11d48','#0ea5e9','#84cc16'];
+function chShort(v){ v = Math.abs(v); return v>=1e6 ? (v/1e6).toFixed(1)+'M' : v>=1e3 ? (v/1e3).toFixed(v>=1e4?0:1)+'k' : String(Math.round(v)); }
+function chCard(title, body, right){ return '<div class="chc"><h4><span>'+title+'</span>'+(right||'')+'</h4>'+body+'</div>'; }
+function chLine(vals, labels){
+  var W = 300, H = 118, L = 30, R = 8, T = 10, B = 20, n = vals.length;
+  var mx = Math.max.apply(null, vals.concat([1])), mn = Math.min.apply(null, vals.concat([0]));
+  var X = function(i){ return n===1 ? (L+W-R)/2 : L + (W-L-R)*i/(n-1); }, Y = function(v){ return T + (H-T-B)*(1-(v-mn)/((mx-mn)||1)); };
+  var pts = vals.map(function(v, i){ return X(i).toFixed(1)+','+Y(v).toFixed(1); }), g = '';
+  [0,.5,1].forEach(function(f){ var v = mn+(mx-mn)*f, y = Y(v); g += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e2e8f0"/><text x="'+(L-4)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#94a3b8">'+chShort(v)+'</text>'; });
+  var area = n>1 ? '<polygon points="'+X(0)+','+Y(mn)+' '+pts.join(' ')+' '+X(n-1)+','+Y(mn)+'" fill="url(#chG)"/>' : '';
+  var line = n>1 ? '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' : '';
+  var dots = vals.map(function(v, i){ return '<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(n>20?1.6:3)+'" fill="#16a34a" stroke="#fff" stroke-width="1"><title>'+esc(labels[i])+': '+n2(v)+'</title></circle>'; }).join('');
+  var step = Math.ceil(n/5), xl = labels.map(function(l, i){ return (i%step===0 && (n-1-i>=step*.6 || i===n-1)) ? '<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="#94a3b8">'+esc(l)+'</text>' : ''; }).join('');
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><linearGradient id="chG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a" stop-opacity=".35"/><stop offset="1" stop-color="#16a34a" stop-opacity="0"/></linearGradient></defs>'+g+area+line+dots+xl+'</svg>';
+}
+function chCols(vals, labels, col){
+  var W = 300, H = 118, L = 30, R = 6, T = 10, B = 20, n = vals.length, mx = Math.max.apply(null, vals.concat([1])), bw = (W-L-R)/n;
+  var g = [0,.5,1].map(function(f){ var y = T+(H-T-B)*(1-f); return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e2e8f0"/><text x="'+(L-4)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#94a3b8">'+chShort(mx*f)+'</text>'; }).join('');
+  var bars = vals.map(function(v, i){ var h = (H-T-B)*Math.max(0,v)/mx; return '<rect x="'+(L+bw*i+bw*.15)+'" y="'+(H-B-h)+'" width="'+(bw*.7)+'" height="'+Math.max(h,v>0?1.5:0)+'" rx="2" fill="'+col+'"><title>'+esc(labels[i])+': '+n2(v)+'</title></rect>'; }).join('');
+  var step = Math.ceil(n/8), xl = labels.map(function(l, i){ return i%step===0 ? '<text x="'+(L+bw*i+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="#94a3b8">'+esc(l)+'</text>' : ''; }).join('');
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+g+bars+xl+'</svg>';
+}
+function chDonut(parts){
+  var tot = parts.reduce(function(a, p){ return a+p.v; }, 0); if(tot<=0) return '<div class="nod">No payments</div>';
+  var r = 40, c = 2*Math.PI*r, off = 0, segs = parts.filter(function(p){ return p.v>0; }).map(function(p){
+    var len = c*p.v/tot, sg = '<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="16" stroke-dasharray="'+len+' '+(c-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 60 60)"><title>'+p.n+': '+n2(p.v)+'</title></circle>'; off += len; return sg; }).join('');
+  var leg = parts.map(function(p){ return '<div><i style="background:'+p.c+'"></i><b>'+p.n+'</b> '+n2(p.v)+' <span style="color:#94a3b8">'+(tot?Math.round(p.v/tot*100):0)+'%</span></div>'; }).join('');
+  return '<div class="dnWrap"><svg viewBox="0 0 120 120" style="height:118px">'+segs+'<text x="60" y="58" text-anchor="middle" font-size="9" fill="#94a3b8">TOTAL</text><text x="60" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">'+chShort(tot)+'</text></svg><div class="chl" style="flex-direction:column;gap:5px;margin:0">'+leg+'</div></div>';
+}
+function chHBars(rows, col){
+  if(!rows.length) return '<div class="nod">No data</div>';
+  var mx = Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1])), rh = 118/rows.length;
+  var o = rows.map(function(r, i){ var y = rh*i, w = 150*r.v/mx;
+    return '<text x="0" y="'+(y+rh*.42)+'" font-size="10" fill="#334155">'+esc(r.n.length>16 ? r.n.slice(0,15)+'…' : r.n)+'</text><rect x="0" y="'+(y+rh*.52)+'" width="'+Math.max(w,2)+'" height="'+Math.min(8,rh*.3)+'" rx="3" fill="'+(col[i%col.length])+'"><title>'+esc(r.n)+': '+n2(r.v)+'</title></rect><text x="'+(Math.max(w,2)+5)+'" y="'+(y+rh*.52+Math.min(8,rh*.3)-0.5)+'" font-size="9" fill="#64748b">'+chShort(r.v)+'</text>'; }).join('');
+  return '<svg viewBox="0 0 220 118" preserveAspectRatio="xMinYMin meet">'+o+'</svg>';
+}
+function admCharts(bills, byD, RC){
+  var days = Object.keys(byD).sort(), c = '';
+  if(days.length>=2){
+    c += chCard('Sales trend', chLine(days.map(function(d){ return byD[d]; }), days.map(function(d){ return d.slice(5); })), '<span class="chg nu" id="chGrow">&hellip;</span>');
+  } else {
+    var hr = []; for(var i=0;i<24;i++) hr.push(0);
+    bills.forEach(function(b){ var h = parseInt(String(b.created||'').slice(11,13),10); if(h>=0 && h<24) hr[h] += b.total; });
+    var a = hr.findIndex(function(v){ return v!==0; }), z = 23; while(z>0 && hr[z]===0) z--;
+    c += chCard('Sales by hour', a<0 ? '<div class="nod">No data</div>' : chCols(hr.slice(a, z+1), hr.map(function(_, h){ return h+'h'; }).slice(a, z+1), '#16a34a'), '<span class="chg nu" id="chGrow">&hellip;</span>');
+  }
+  var T = RC.T;
+  c += chCard('Payment mix', chDonut([{n:'Cash', v:T.pay.CASH, c:'#16a34a'},{n:'Card', v:T.pay.CARD, c:'#2563eb'},{n:'Other', v:T.pay.OTHER, c:'#f59e0b'}]));
+  var br = Object.keys(RC.byB).map(function(k){ var g = RC.byB[k]; return {n:g.name, v:g.sales-g.rets}; }).sort(function(a, b){ return b.v-a.v; }).slice(0,6);
+  c += chCard('Branches (net)', chHBars(br, CH_COL));
+  var it = {}; (ADM.items||[]).forEach(function(l){ var o = it[l.sku] = it[l.sku] || {n:l.name, v:0}; o.v += l.line_total; });
+  var top = Object.keys(it).map(function(k){ return it[k]; }).filter(function(o){ return o.v>0; }).sort(function(a, b){ return b.v-a.v; }).slice(0,5);
+  c += chCard('Top 5 items', chHBars(top, ['#7c3aed','#2563eb','#0d9488','#f59e0b','#e11d48']));
+  $('#dCharts').innerHTML = c;
+}
+/* growth = this period against the period of the same length just before it */
+function admGrowth(){
+  var el = $('#chGrow'); if(!el) return;
+  var f = $('#fFrom').value, t = $('#fTo').value; if(!f || !t) return;
+  var d1 = new Date(f+'T00:00:00'), d2 = new Date(t+'T00:00:00'), n = Math.round((d2-d1)/864e5)+1; if(!(n>0)) return;
+  var pt = new Date(d1); pt.setDate(pt.getDate()-1); var pf = new Date(pt); pf.setDate(pf.getDate()-(n-1));
+  var cur = (ADM.bills||[]).reduce(function(a, b){ return a+b.total; }, 0), tag = ++admGrowth.id, url;
+  try{ url = apiUrl({action:'sales', token:tok(), branch:$('#fBranch').value, from:ymd(pf), to:ymd(pt)}); }catch(e){ return; }
+  fetchJson(url, {}, 30000).then(function(r){
+    if(tag!==admGrowth.id || !r.ok) return; var e2 = $('#chGrow'); if(!e2) return;
+    var prev = (r.bills||[]).reduce(function(a, b){ return a+b.total; }, 0), lab = n===1 ? (ymd(pt)===ymd(new Date(Date.now()-864e5)) ? 'yesterday' : ymd(pt)) : 'previous '+n+' days';
+    if(prev<=0){ e2.className = 'chg nu'; e2.textContent = cur>0 ? 'no sales '+lab : '-'; return; }
+    var p = (cur-prev)/prev*100; e2.className = 'chg '+(p>=0?'up':'dn'); e2.textContent = (p>=0?'▲ ':'▼ ')+Math.abs(p).toFixed(1)+'% vs '+lab; e2.title = 'This period '+n2(cur)+'  |  '+lab+' '+n2(prev);
+  }).catch(function(){ var e3 = $('#chGrow'); if(e3 && tag===admGrowth.id) e3.style.display = 'none'; });
+}
+admGrowth.id = 0;
 function admRender(){
   var bills = ADM.bills || [], sales = 0, rets = 0, tax = 0, disc = 0, nS = 0, nR = 0, byB = {}, byD = {};
   bills.forEach(function(b){
@@ -3177,6 +3258,7 @@ function admRender(){
   $('#kpis').innerHTML = admKpi('k1','Net sales',n2(sales-rets)) + admKpi('k2','Gross sales',n2(sales)) + admKpi('k5','Returns',n2(rets)) +
     admKpi('k4','Bills',nS+(nR?' (+'+nR+' returns)':'')) + admFree() + admKpi('k3','Discount given',n2(disc)) + admKpi('k6','Tax',n2(tax)) + admKpi('k2','Average bill',n2(nS?sales/nS:0));
   var RC = repCalc(bills, ADM.items); $('#dPay').innerHTML = payCards(RC.T);
+  try{ admCharts(bills, byD, RC); } catch(e){ $('#dCharts').innerHTML = ''; }
   $('#byCash').innerHTML = repRows(RC.byC).map(function(g){ return '<tr><td><b>'+esc(g.name)+'</b></td><td class="num">'+(g.nS+g.nR)+'</td><td class="num"><b>'+n2(g.sales-g.rets)+'</b></td><td class="num">'+n2(g.pay.CASH)+'</td><td class="num">'+n2(g.pay.CARD)+'</td><td class="num">'+n2(g.pay.OTHER)+'</td></tr>'; }).join('') || '<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px">No data</td></tr>';
   $('#byBranch').innerHTML = Object.keys(byB).sort().map(function(id){ var o = byB[id], g = RC.byB[id] || repGroup('');
     return '<tr><td><b>'+esc(o.name)+'</b></td><td class="num">'+o.n+'</td><td class="num">'+n2(o.s)+'</td><td class="num neg">'+n2(o.r)+'</td><td class="num"><b>'+n2(o.s-o.r)+'</b></td><td class="num">'+n2(g.pay.CASH)+'</td><td class="num">'+n2(g.pay.CARD)+'</td><td class="num">'+n2(g.pay.OTHER)+'</td></tr>'; }).join('')
