@@ -409,7 +409,6 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 #custBar.on #custBtn .cr{filter:none;opacity:1} #custBar.on #custBtn .ca{color:#f3dc9b}
 #custInfo{font-size:12.5px;font-weight:700;color:#7a5c12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #custOff{background:#fdf0c8;color:#7a5c12;border:1px solid #c9a34e;padding:5px 10px}
-.vchk{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;margin-top:6px}.vchk label{display:flex;gap:8px;padding:4px 0;font-weight:600}.vchk small{color:var(--muted);font-weight:500}
 .badge.vip{background:#0f1b33;color:#f3dc9b}
 #custClear{background:#fee2e2;color:var(--red);padding:5px 10px}
 .pick{max-height:46vh;overflow:auto;margin-top:8px}
@@ -418,13 +417,13 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .pick small{display:block;color:var(--muted);font-weight:500}
 .pick .rt{text-align:right;flex:none}
 .vipHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#0f1b33,#1d2d52);color:#fff;border-radius:16px;padding:14px 18px;border-bottom:3px solid #c9a34e}
-.vipTitle{display:flex;align-items:center;gap:12px}.vipTitle>span{font-size:30px}.vipTitle b{font-size:19px;color:#f3dc9b;display:block}.vipTitle small{color:#cbd5e1}
+.vipTitle{display:flex;align-items:center;gap:12px}.vipTitle>span{font-size:28px;color:#f3dc9b}.vipTitle b{font-size:19px;color:#f3dc9b;display:block}.vipTitle small{color:#cbd5e1}
 .vipActs{display:flex;flex-wrap:wrap;gap:8px}
 button.vipGold{background:linear-gradient(135deg,#f3dc9b,#c9a34e);color:#0f1b33}
 .vipKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
 .vipKpis div{background:#fff;border:1px solid var(--line);border-left:4px solid #c9a34e;border-radius:12px;padding:10px 14px;color:var(--muted);font-size:12.5px;font-weight:700}
 .vipKpis b{display:block;font-size:21px;color:#0f1b33}
-.vipTabs i{font-style:normal;background:var(--red);color:#fff;border-radius:99px;padding:0 7px;font-size:11.5px}.vipTabs i:empty{display:none}
+.vipTabs #vPendN{font-style:normal;background:var(--red);color:#fff;border-radius:99px;padding:0 7px;font-size:11.5px}.vipTabs #vPendN:empty{display:none}
 .tier{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:800;background:#e2e8f0;color:#334155}
 .tier.Gold{background:#fde68a;color:#78350f}.tier.Platinum{background:#0f1b33;color:#f3dc9b}
 .vipCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
@@ -444,8 +443,152 @@ button.vipGold{background:linear-gradient(135deg,#f3dc9b,#c9a34e);color:#0f1b33}
 #vipPub .verr{color:var(--red);font-weight:700;min-height:20px;margin-top:8px;text-align:center}
 #vipPub .vx{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.15);color:#fff;padding:5px 11px}
 #vipPub #vOtp{text-align:center;font-size:26px;letter-spacing:8px}
-@media (min-width:701px){ #nav button[data-v=vip]::before{content:"\1F451  "} }
-@media (max-width:700px){ #nav button[data-v=vip]::before{content:"\1F451"} }
+
+/* ---- icons (drawn, so they look the same on every PC) ---- */
+:root{--i-crown:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%224.6%22%20r%3D%221.9%22/%3E%3Ccircle%20cx%3D%222.9%22%20cy%3D%227.4%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2221.1%22%20cy%3D%227.4%22%20r%3D%221.6%22/%3E%3Cpath%20d%3D%22M3.4%208.6l4.9%203.3L12%206.4l3.7%205.5%204.9-3.3-1.7%208.6H5.1z%22/%3E%3Crect%20x%3D%225.1%22%20y%3D%2218.6%22%20width%3D%2213.8%22%20height%3D%222.5%22%20rx%3D%221.25%22/%3E%3C/svg%3E");--i-gift:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%2218%22%20height%3D%224%22%20rx%3D%221%22/%3E%3Cpath%20d%3D%22M12%208v13M5%2012v8a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1v-8M8.5%208a2.5%202.5%200%201%201%200-5C11%203%2012%208%2012%208s1-5%203.5-5a2.5%202.5%200%201%201%200%205%22/%3E%3C/svg%3E");--i-all:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.2%22/%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200M16%205a3.2%203.2%200%200%201%200%206M18%2014a6.5%206.5%200%200%201%203.5%206%22/%3E%3C/svg%3E");--i-globe:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M3%2012h18M12%203c3%203%203%2015%200%2018M12%203c-3%203-3%2015%200%2018%22/%3E%3C/svg%3E");--i-one:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%228%22%20r%3D%223.5%22/%3E%3Cpath%20d%3D%22M3.5%2020a6.5%206.5%200%200%201%2013%200M15.5%2011l2%202%203.5-4%22/%3E%3C/svg%3E");--i-plus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22/%3E%3C/svg%3E");--i-pct:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%205L5%2019%22/%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%222.5%22/%3E%3C/svg%3E");--i-mail:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M3.5%207l8.5%206%208.5-6%22/%3E%3C/svg%3E");--i-link:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2014a4%204%200%200%200%206%20.4l3-3a4%204%200%200%200-5.6-5.7l-1.6%201.6M14%2010a4%204%200%200%200-6-.4l-3%203a4%204%200%200%200%205.6%205.7l1.6-1.6%22/%3E%3C/svg%3E");--i-star:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l2.7%205.8%206.3.7-4.7%204.3%201.3%206.2-5.6-3.2-5.6%203.2%201.3-6.2L3%209.500l6.300-.700z%22/%3E%3C/svg%3E");--i-sync:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2011a8%208%200%200%200-14-4.500L4%209M4%204v5h5M4%2013a8%208%200%200%200%2014%204.500L20%2015M20%2020v-5h-5%22/%3E%3C/svg%3E");--i-search:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M20%2020l-4-4%22/%3E%3C/svg%3E");--i-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M8%2012.500l3%203%205-6%22/%3E%3C/svg%3E");}
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;flex:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic.crown{--m:var(--i-crown)}.ic.gift{--m:var(--i-gift)}.ic.all{--m:var(--i-all)}.ic.globe{--m:var(--i-globe)}.ic.one{--m:var(--i-one)}.ic.plus{--m:var(--i-plus)}.ic.pct{--m:var(--i-pct)}.ic.mail{--m:var(--i-mail)}.ic.link{--m:var(--i-link)}.ic.star{--m:var(--i-star)}.ic.sync{--m:var(--i-sync)}.ic.search{--m:var(--i-search)}.ic.check{--m:var(--i-check)}
+
+/* ---- offer dialog ---- */
+.modal.ofModal{width:min(760px,100%);border-radius:20px;overflow:hidden;background:#f4f6fb}
+.ofModal .mh{display:flex;align-items:center;gap:14px;padding:18px 22px;background:linear-gradient(135deg,#1e1b4b,#4338ca);color:#fff}
+.mhIc{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:21px;flex:none}
+.mh b{display:block;font-size:19px;line-height:1.2}.mh small{display:block;font-size:12.5px;font-weight:500;opacity:.8}
+.ofModal .mb{padding:14px 18px}
+.ofModal .mf{background:#fff;border-top:1px solid #e2e8f0;padding:12px 18px;align-items:center}
+.ofModal .mf button{border-radius:12px;padding:11px 24px}
+#foErr{margin-right:auto;color:var(--red);font-weight:700;font-size:13px}
+.of2{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sec{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px}
+.sec>h4{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#4338ca}
+.sec>h4 small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted);margin-left:6px}
+.of2 input:not([type=checkbox]),.of2 select{border-radius:11px;border-color:#dbe2ee;padding:10px 12px;background:#fbfcfe;width:100%}
+.fl{display:block;font-size:12px;font-weight:700;color:#475569;margin:0 0 5px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.picks button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;white-space:normal;background:#fff;color:#334155;border:2px solid #e2e8f0;border-radius:14px;padding:12px 8px;line-height:1.25;position:relative}
+.picks button .ic{width:26px;height:26px;color:#6366f1;margin-bottom:2px}
+.picks button b{font-size:13.5px}.picks button small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.picks button:hover{border-color:#a5b4fc;filter:none}
+.picks button.on{border-color:#4f46e5;background:#eef2ff;color:#312e81;box-shadow:0 4px 14px rgba(79,70,229,.18)}
+.picks button.on::after{content:"\2713";position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;background:#4f46e5;color:#fff;font-size:12px;line-height:18px}
+.picks.gold button .ic{color:#b88a22}
+.picks.gold button.on{border-color:#c9a34e;background:#fdf8ea;color:#5c4410;box-shadow:0 4px 14px rgba(201,163,78,.25)}
+.picks.gold button.on::after{background:#c9a34e}
+.vbx{margin-top:12px;border:1px solid #ecdcae;background:#fdfaf0;border-radius:14px;padding:10px}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dbe2ee;border-radius:11px;padding:0 12px;color:var(--muted)}
+.of2 .srch input{border:0;background:transparent;padding-left:0;outline:0}
+.vhead{display:flex;justify-content:space-between;margin:8px 4px 4px;font-size:12px;font-weight:700;color:#7a5c12}
+.vchk{max-height:190px;overflow:auto}
+.vchk label{display:flex;align-items:center;gap:11px;padding:8px 10px;margin-top:5px;background:#fff;border:1.500px solid #eee4c8;border-radius:12px;cursor:pointer}
+.vchk label.on{border-color:#c9a34e;background:#fdf3d6}
+.vchk .av{width:34px;height:34px;border-radius:50%;background:#0f1b33;color:#f3dc9b;display:grid;place-items:center;font-weight:800;flex:none}
+.vchk .nm{flex:1;min-width:0;font-weight:700}.vchk .nm small{display:block;font-weight:500;color:var(--muted)}
+.vchk input{width:19px;height:19px;accent-color:#b88a22;flex:none}
+.vempty{text-align:center;padding:18px 10px;color:#7a5c12}.vempty .ic{width:34px;height:34px;opacity:.55}
+.vempty p{margin:6px 0 10px;font-size:13px}.vempty button{margin:0 4px}
+.qrow{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:14px}
+.qrow>div{width:130px}.of2 .qrow input{font-size:18px;font-weight:800;text-align:center}
+.qrow>span{padding-bottom:11px;font-weight:700;color:#475569}
+.ex{margin-top:8px;font-size:12.5px;color:#4338ca;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sw{display:flex;align-items:center;gap:11px;cursor:pointer;font-weight:600;font-size:13.5px;margin-top:10px;line-height:1.35}
+.sw:first-child{margin-top:0}.sw small{display:block;font-weight:500;color:var(--muted)}
+.sw input{appearance:none;-webkit-appearance:none;width:40px;height:23px;border-radius:99px;background:#cbd5e1;position:relative;flex:none;cursor:pointer;border:0;padding:0;margin:0;transition:.15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.15s}
+.sw input:checked{background:#4f46e5}.sw input:checked::after{left:20px}
+#foAllR{margin:0 0 12px}
+#foBr{display:flex;flex-wrap:wrap;gap:6px}
+#foBr .ck{margin:0;border:1.500px solid #dbe2ee;border-radius:99px;padding:8px 14px;background:#fbfcfe;cursor:pointer}
+.sec.try{background:#f0fdf4;border-color:#bbf7d0}.sec.try>h4{color:#15803d}
+.try .tline{display:grid;grid-template-columns:1fr 90px;gap:10px}
+#foSim{font-weight:700;margin-top:8px}
+.of2 .foCnt{margin-top:10px;font-size:13px}
+.omTo{display:flex;gap:12px;align-items:center;background:#fdfaf0;border:1px solid #ecdcae;border-radius:14px;padding:12px;margin-bottom:12px}
+.omTo>.ic{width:30px;height:30px;color:#b88a22}.omTo small{display:block;color:var(--muted)}
+.of2 textarea{width:100%;border-radius:11px;border-color:#dbe2ee;padding:10px 12px}
+@media (max-width:640px){ .g2{grid-template-columns:1fr} .picks{grid-template-columns:1fr} .picks button{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;padding:10px 34px 10px 12px} .picks button small{display:none} .of2 .ofg{grid-template-columns:1fr} }
+
+:root{--i-user:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%223.8%22/%3E%3Cpath%20d%3D%22M4.5%2020.5a7.5%207.5%200%200%201%2015%200%22/%3E%3C/svg%3E");--i-userplus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%228%22%20r%3D%223.6%22/%3E%3Cpath%20d%3D%22M2.5%2020.5a7%207%200%200%201%2014%200M18.5%208v6M15.5%2011h6%22/%3E%3C/svg%3E");--i-phone:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6.5%203.5h3l1.500%204-2%201.500a12%2012%200%200%200%206%206l1.500-2%204%201.500v3a2%202%200%200%201-2%202A16%2016%200%200%201%204.500%205.500a2%202%200%200%201%202-2z%22/%3E%3C/svg%3E");--i-idc:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222.500%22/%3E%3Ccircle%20cx%3D%228.500%22%20cy%3D%2211%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M5.500%2016c.6-1.500%201.700-2%203-2s2.400.5%203%202M14%2010h4M14%2014h3%22/%3E%3C/svg%3E");--i-pin:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s-7-6-7-11.500a7%207%200%200%201%2014%200C19%2015%2012%2021%2012%2021z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229.500%22%20r%3D%222.500%22/%3E%3C/svg%3E");--i-bag:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%208h14l-1%2012H6zM9%208V7a3%203%200%200%201%206%200v1%22/%3E%3C/svg%3E");--i-coin:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M14.500%209.500a3%202.500%200%200%200-2.500-1.300c-1.500%200-2.500.8-2.500%201.900%200%202.600%205%201.300%205%203.900%200%201.100-1%201.900-2.500%201.900a3%202.500%200%200%201-2.500-1.300M12%206.500v11%22/%3E%3C/svg%3E");--i-clock:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M12%207v5l3.500%202%22/%3E%3C/svg%3E");--i-view:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.500%2012S6%205.500%2012%205.500%2021.500%2012%2021.500%2012%2018%2018.500%2012%2018.500%202.500%2012%202.500%2012z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22/%3E%3C/svg%3E");--i-trash:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h16M9%207V4h6v3M6.500%207l1%2013h9l1-13M10%2011v5M14%2011v5%22/%3E%3C/svg%3E");--i-print:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%209V3h10v6M7%2017H4v-7h16v7h-3M7%2014h10v7H7z%22/%3E%3C/svg%3E");--i-down:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12M7%2010.500l5%205%205-5M4.500%2020h15%22/%3E%3C/svg%3E");--i-chart:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V4M4%2020h16M8%2016v-5M13%2016V8M18%2016v-8%22/%3E%3C/svg%3E");--i-x:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%206l12%2012M18%206L6%2018%22/%3E%3C/svg%3E");--vipbadge:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fdeeb8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23e2bd5c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b0852a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2223%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2219.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.2%22/%3E%3Cg%20transform%3D%22translate%289.6%209.2%29%20scale%281.2%29%22%20fill%3D%22%2314213d%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%224.6%22%20r%3D%221.9%22/%3E%3Ccircle%20cx%3D%222.9%22%20cy%3D%227.4%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2221.1%22%20cy%3D%227.4%22%20r%3D%221.6%22/%3E%3Cpath%20d%3D%22M3.4%208.6l4.9%203.3L12%206.4l3.7%205.5%204.9-3.3-1.7%208.6H5.1z%22/%3E%3Crect%20x%3D%225.1%22%20y%3D%2218.6%22%20width%3D%2213.8%22%20height%3D%222.5%22%20rx%3D%221.25%22/%3E%3C/g%3E%3C/svg%3E");}
+.ic.user{--m:var(--i-user)}.ic.userplus{--m:var(--i-userplus)}.ic.phone{--m:var(--i-phone)}.ic.idc{--m:var(--i-idc)}.ic.pin{--m:var(--i-pin)}.ic.bag{--m:var(--i-bag)}.ic.coin{--m:var(--i-coin)}.ic.clock{--m:var(--i-clock)}.ic.view{--m:var(--i-view)}.ic.trash{--m:var(--i-trash)}.ic.print{--m:var(--i-print)}.ic.down{--m:var(--i-down)}.ic.chart{--m:var(--i-chart)}.ic.x{--m:var(--i-x)}
+
+/* ---- VIP look ---- */
+#nav button[data-v=vip]{background:#0f1b33;border:1px solid #c9a34e;color:#f3dc9b;font-weight:800;letter-spacing:1.5px;display:inline-flex;align-items:center;gap:7px;padding:4px 16px 4px 5px}
+#nav button[data-v=vip]::before{content:"";width:24px;height:24px;margin:0;flex:none;background:var(--vipbadge) center/contain no-repeat;-webkit-mask:none;mask:none;vertical-align:0}
+#nav button[data-v=vip].active{background:linear-gradient(135deg,#fdeeb8,#d9b14f);color:#14213d;border-color:#fff3c9;box-shadow:0 3px 12px rgba(201,163,78,.55)}
+@media (max-width:700px){ #nav button[data-v=vip]{flex-direction:column;gap:1px;justify-content:center;background:transparent;border:0;color:#8a6410;padding:4px 0 3px;letter-spacing:.5px}
+  #nav button[data-v=vip]::before{display:block;width:27px;height:27px;margin:0} #nav button[data-v=vip].active{background:#fdf3d6;box-shadow:none;color:#5c4410} }
+#v-vip{max-width:1280px;margin:0 auto;width:100%}
+.vipHead{position:relative;overflow:hidden;border:0;border-radius:22px;padding:20px 22px;background:radial-gradient(500px 200px at 88% -30%,rgba(201,163,78,.35),transparent 70%),linear-gradient(120deg,#0b1428,#17264a 60%,#20315c);box-shadow:0 12px 30px rgba(15,27,51,.25)}
+.vipHead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#c9a34e,#fdeeb8,#c9a34e)}
+.vipTitle{gap:15px}.vMed{width:56px;height:56px;flex:none;background:var(--vipbadge) center/contain no-repeat;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.vipTitle b{font-size:22px;color:#fff;letter-spacing:.3px}.vipTitle small{color:#e8d49a;font-size:13px}
+.vipActs{position:relative;z-index:1}
+.vipActs button{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 15px}
+.vipActs .b-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff}
+button.vipGold{box-shadow:0 4px 14px rgba(201,163,78,.45);font-weight:800}
+.vipKpis{grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.vipKpis div{display:flex;align-items:center;gap:13px;border:1px solid #e6e9f2;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.05);min-width:0}
+.vipKpis div>.ic{width:44px;height:44px;border-radius:14px;background:var(--bgc);position:relative;-webkit-mask:none;mask:none}
+.vipKpis div>.ic::after{content:"";position:absolute;inset:11px;background:var(--fg);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.vipKpis span{min-width:0}.vipKpis small{display:block;font-size:12px}.vipKpis b{font-size:20px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stabs.vipTabs{background:#fff;border:1px solid #e6e9f2;border-radius:16px;padding:5px}
+.stabs.vipTabs button{color:#475569;border-radius:12px}.stabs.vipTabs button.on{background:#0f1b33;color:#f3dc9b;box-shadow:0 3px 10px rgba(15,27,51,.25)}
+#vBody .card{border-radius:18px;border-color:#e6e9f2}
+.vfind{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #dbe2ee;border-radius:13px;padding:0 14px;color:var(--muted);max-width:420px;margin-bottom:10px}
+.vfind input{border:0;outline:0;background:transparent;padding:11px 0;width:100%}.vfind input:focus{outline:0}
+#vT table th,#vMonT table th{background:#f6f7fb;color:#64748b;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;padding:12px}
+#vT td,#vMonT td{padding:11px 12px;border-bottom:1px solid #eef0f6}
+#vT tbody tr:hover{background:#fdfaf0}
+.who{display:flex;align-items:center;gap:11px}.who small{display:block;color:var(--muted);font-size:12px}
+.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#14213d,#2b3f70);color:#f3dc9b;display:grid;place-items:center;font-weight:800;flex:none;border:2px solid #e6cf8a}
+.ib{width:36px;height:36px;padding:0;border-radius:11px;background:#eef2ff;color:#4338ca;display:inline-grid;place-items:center}
+.vnone{text-align:center;padding:34px 14px;color:var(--muted)}.vnone .ic{width:44px;height:44px;color:#c9a34e}.vnone p{margin:8px 0 0}
+.vipCards{gap:14px}.vipCards .card{border-top:0;border:1px solid #e6e9f2;box-shadow:0 6px 18px rgba(15,23,42,.06);padding:16px}
+.vline{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:13.5px;overflow-wrap:anywhere}.vline .ic{color:#b88a22;margin-top:2px}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.vbtns button{border-radius:12px;padding:10px}
+.vbtns .b-red{background:#fff;color:var(--red);border:1.5px solid #fecaca}
+.vmon{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.vmon button{display:inline-flex;align-items:center;gap:7px;border-radius:12px}
+.vstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.vstats div{background:#fff;border:1px solid #e6e9f2;border-radius:14px;padding:10px;text-align:center}.vstats small{display:block;color:var(--muted);font-size:12px}.vstats b{font-size:17px;color:#0f1b33}
+.vinfo{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.vinfo .vline:last-child{grid-column:1/-1}
+.of2 h5{margin:0 0 8px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#4338ca}
+.linkbox{display:flex;align-items:center;gap:9px;background:#fff;border:1px dashed #c9a34e;border-radius:13px;padding:4px 12px}.linkbox input{border:0!important;background:transparent!important;outline:0}
+/* ---- registration form ---- */
+#vipPub{background:radial-gradient(700px 420px at 12% 0,rgba(201,163,78,.22),transparent 65%),linear-gradient(160deg,#0a1222,#17264a)}
+#vipPub .vbox{max-width:880px;display:grid;grid-template-columns:320px 1fr;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+#vipPub .vtop{display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left;padding:34px 28px;border-bottom:0;background:radial-gradient(260px 220px at 100% 0,rgba(201,163,78,.3),transparent 70%),linear-gradient(170deg,#0f1b33,#1b2c54)}
+#vipPub .vtop .vMed{width:76px;height:76px;margin-bottom:10px}
+#vipPub .vtop h2{font-size:25px;color:#fff;margin:0}#vipPub .vtop>small{color:#e8d49a;font-size:13.5px}
+#vipPub .perks{list-style:none;margin:22px 0 0;padding:0;color:#dbe3f5;font-size:13.5px}
+#vipPub .perks li{display:flex;gap:11px;align-items:center;margin-top:13px}
+#vipPub .perks .ic{width:34px;height:34px;border-radius:11px;background:rgba(201,163,78,.18);position:relative;-webkit-mask:none;mask:none}
+#vipPub .perks .ic::after{content:"";position:absolute;inset:8px;background:#f3dc9b;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+#vipPub .vin{padding:26px 28px 24px;min-width:0}
+.vsteps{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:12px;font-weight:700;color:#94a3b8}
+.vsteps span{display:flex;align-items:center;gap:7px;white-space:nowrap}.vsteps i{font-style:normal;width:25px;height:25px;border-radius:50%;background:#eef0f6;display:grid;place-items:center}
+.vsteps span.on{color:#0f1b33}.vsteps span.on i{background:#0f1b33;color:#f3dc9b}.vsteps span.done i{background:#c9a34e;color:#fff}.vsteps s{flex:1;height:2px;background:#eef0f6}
+#vipPub label{margin:12px 0 5px;font-size:12.5px;color:#475569}
+.fin{display:flex;align-items:center;gap:10px;border:1.5px solid #e2e8f0;background:#fafbfe;border-radius:13px;padding:0 13px;color:#94a3b8;transition:.15s}
+.fin:focus-within{border-color:#c9a34e;background:#fff;box-shadow:0 0 0 4px rgba(201,163,78,.15);color:#b88a22}
+#vipPub .fin input,#vipPub .fin textarea{border:0;outline:0;background:transparent;padding:12px 0;color:var(--ink);resize:none}
+.fin.ta{align-items:flex-start}.fin.ta .ic{margin-top:13px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#vipPub .vgo{border-radius:14px;font-size:15.5px;font-weight:800;box-shadow:0 8px 20px rgba(201,163,78,.4)}
+#vipPub #vOtp{border:2px dashed #c9a34e;border-radius:14px;background:#fdfaf0;padding:14px;font-weight:800}
+#vipPub .vbig{width:74px;height:74px;border-radius:50%;background:#dcfce7;color:#16a34a;display:grid;place-items:center;font-size:40px;margin:4px auto 10px}
+#vipPub .vcard{margin:14px auto;max-width:300px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#14213d,#2b3f70);color:#f3dc9b;border:1.5px solid #c9a34e}
+#vipPub .vcard small{display:block;color:#cbd5e1;letter-spacing:2px;font-size:11px}#vipPub #vNo{font-size:30px;font-weight:800;letter-spacing:2px}
+#vipPub .vx{top:12px;right:12px;width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:#f1f5f9;color:#334155;z-index:2}
+#vipPub .vbox{position:relative}
+#vipPub .vx ~ .vin .vsteps{padding-right:38px}
+@media (max-width:760px){ .vipKpis{grid-template-columns:1fr 1fr} .vinfo{grid-template-columns:1fr}
+  #vipPub{padding:10px} #vipPub .vbox{grid-template-columns:1fr;max-width:460px} #vipPub .vtop{text-align:center;align-items:center;padding:20px 16px} #vipPub .vtop .vMed{width:58px;height:58px;margin:0} #vipPub .perks{display:none} #vipPub .vin{padding:18px 18px 20px} #vipPub .vx{background:rgba(255,255,255,.18);color:#fff} .fgrid{grid-template-columns:1fr} }
+@media (max-width:480px){ .vipKpis div{flex-direction:column;align-items:flex-start;gap:8px} .vipActs{width:100%;display:grid;grid-template-columns:1fr 1fr} .vipActs button{justify-content:center} .vstats{grid-template-columns:1fr} }
+
+/* keep the whole admin menu bar on one line on smaller laptop screens */
+@media (min-width:701px) and (max-width:1420px){ #top{gap:6px;padding-left:8px;padding-right:8px} #nav{gap:2px} #nav button,#nav button.active{padding-left:9px;padding-right:9px} #nav button[data-v=vip]{padding:3px 10px 3px 4px;letter-spacing:.5px} }
+@media (min-width:701px) and (max-width:1240px){ #pendChip,#catChip{display:none} #userChip small,#userChip b,#userChip>span:not(:first-child){display:none} }
+@media (min-width:701px) and (max-width:1100px){ #netTxt{display:none} #nav button,#nav button.active{padding-left:6px;padding-right:6px;font-size:12.5px} #btnLogout .tx{display:none} #nav button[data-v=vip]{font-size:0;padding:3px;gap:0} }
 
 /* ---- tender dialog ---- */
 .tdHead{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#059669,#16a34a 60%,#22c55e);color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 8px 20px rgba(5,150,105,.35)}
@@ -857,7 +1000,7 @@ td.pm{white-space:nowrap}
   <div class="view" id="v-bill">
     <div>
       <div class="card">
-        <div id="custBar"><button type="button" id="custBtn" title="Choose a VIP customer for this bill"><span class="cr">👑</span><span id="custTxt">Walk-in customer</span><span class="ca">▾</span></button><span id="custInfo"></span><button type="button" id="custOff" class="hidden" title="See this customer's VIP offers"></button><button type="button" id="custClear" class="hidden" title="Back to walk-in">✕</button></div>
+        <div id="custBar"><button type="button" id="custBtn" title="Choose a VIP customer for this bill"><span class="cr"><i class="ic crown"></i></span><span id="custTxt">Walk-in customer</span><span class="ca">▾</span></button><span id="custInfo"></span><button type="button" id="custOff" class="hidden" title="See this customer's VIP offers"></button><button type="button" id="custClear" class="hidden" title="Back to walk-in">✕</button></div>
         <div class="entryRow">
           <select id="modeSel" title="Bill mode"><option>Retail</option><option>Wholesale</option><option>Return</option></select>
           <input id="refBill" class="hidden" placeholder="Original bill no. (optional)" autocomplete="off" style="width:176px"><input id="entry" autocomplete="off" placeholder="Scan barcode / type code + Enter   (F4 = search by name · 5*code = qty 5)">
@@ -1054,11 +1197,11 @@ td.pm{white-space:nowrap}
   <!-- ================= VIP CUSTOMERS (admin) ================= -->
   <div class="view hidden" id="v-vip">
     <div class="vipHead">
-      <div class="vipTitle"><span>👑</span><div><b>VIP Customers</b><small>Registration · approval · purchases · points</small></div></div>
-      <div class="vipActs"><button id="vReg" class="vipGold">+ Register customer</button><button id="vLink" class="b-ghost">🔗 Form link</button><button id="vSet" class="b-ghost">⚙ Points</button><button id="vRef" class="b-ghost">⟳ Refresh</button></div>
+      <div class="vipTitle"><span class="vMed"></span><div><b>VIP Customers</b><small>Membership · approvals · purchases · points</small></div></div>
+      <div class="vipActs"><button id="vReg" class="vipGold"><i class="ic userplus"></i> Register customer</button><button id="vLink" class="b-glass"><i class="ic link"></i> Form link</button><button id="vSet" class="b-glass"><i class="ic coin"></i> Points</button><button id="vRef" class="b-glass"><i class="ic sync"></i> Refresh</button></div>
     </div>
     <div class="vipKpis" id="vKpis"></div>
-    <div class="stabs vipTabs"><button type="button" data-vt="list" class="on">Customers</button><button type="button" data-vt="pend">Waiting approval <i id="vPendN"></i></button><button type="button" data-vt="month">Monthly report</button></div>
+    <div class="stabs vipTabs"><button type="button" data-vt="list" class="on"><i class="ic all"></i>Customers</button><button type="button" data-vt="pend"><i class="ic clock"></i>Waiting approval <i id="vPendN"></i></button><button type="button" data-vt="month"><i class="ic chart"></i>Monthly report</button></div>
     <div id="vBody"></div>
   </div>
 
@@ -3513,7 +3656,7 @@ function offersRender(){
   $('#oBody').innerHTML = list.map(function(o, i){
     return '<tr><td><b>'+esc(o.name)+'</b>'+audBadge(o)+'</td><td>'+offerSummary(o)+'</td><td>'+offerFor(o)+'</td><td>'+(esc(o.from)||'any time')+' &rarr; '+(esc(o.to)||'no end')+'</td>'+
       '<td>'+(o.branches && o.branches!=='ALL' ? esc(o.branches) : 'All')+'</td><td>'+lbl[offStatus(o)]+'</td>'+
-      '<td style="white-space:nowrap"><button class="b-blue" data-om="'+i+'" title="E-mail this offer to VIP customers">✉ Notify</button> <button class="b-ghost" data-oe="'+i+'">Edit</button> <button class="b-ghost" data-ot="'+i+'">'+(o.active?'Switch off':'Switch on')+'</button> <button class="b-red" data-od="'+i+'">Delete</button></td></tr>';
+      '<td style="white-space:nowrap"><button class="b-blue" data-om="'+i+'" title="E-mail this offer to VIP customers"><i class="ic mail"></i> Notify</button> <button class="b-ghost" data-oe="'+i+'">Edit</button> <button class="b-ghost" data-ot="'+i+'">'+(o.active?'Switch off':'Switch on')+'</button> <button class="b-red" data-od="'+i+'">Delete</button></td></tr>';
   }).join('') || '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted)">No offers yet. Press <b>+ New offer</b>.</td></tr>';
   $$('#oBody button[data-om]').forEach(function(b){ b.onclick = function(){ offerMailDlg(list[Number(b.dataset.om)]); }; });
   $$('#oBody button[data-oe]').forEach(function(b){ b.onclick = function(){ offerDlg(list[Number(b.dataset.oe)]); }; });
@@ -3524,15 +3667,16 @@ function offersRender(){
 }
 function audBadge(o){
   if(!o.aud) return '';
-  if(o.aud==='ALLVIP') return '<br><span class="badge vip">👑 All VIPs</span>';
+  if(o.aud==='ALLVIP') return '<br><span class="badge vip"><i class="ic crown"></i> All VIPs</span>';
   var n = o.aud.split(',').map(function(id){ var v = vipById(id); return v ? v.name : id; });
-  return '<br><span class="badge vip">👑 '+esc(n.slice(0,2).join(', '))+(n.length>2?' +'+(n.length-2):'')+'</span>';
+  return '<br><span class="badge vip"><i class="ic crown"></i> '+esc(n.slice(0,2).join(', '))+(n.length>2?' +'+(n.length-2):'')+'</span>';
 }
 function offerMailDlg(o){
   var n = o.aud && o.aud!=='ALLVIP' ? o.aud.split(',').length : (A.vips||[]).length;
-  modal({title:'E-mail this offer', html:'<p><b>'+esc(o.name)+'</b><br>'+(o.aud && o.aud!=='ALLVIP' ? 'To the '+n+' selected VIP customer(s)' : 'To all approved VIP customers ('+n+')')+'</p>'+
-    '<label>Your message (optional)</label><textarea id="omMsg" rows="3" maxlength="500" style="width:100%" placeholder="e.g. Eid Mubarak! A special offer just for you."></textarea>'+
-    '<label class="ck" style="margin-top:8px"><input type="checkbox" id="omAgain"> Send again to customers who already got this offer</label>',
+  modal({title:'E-mail this offer', html:'<div class="of2"><div class="omTo"><i class="ic mail"></i><div><b>'+esc(o.name)+'</b><small>'+(o.aud && o.aud!=='ALLVIP' ? 'To the '+n+' selected VIP customer(s)' : 'To all approved VIP customers ('+n+')')+'</small></div></div>'+
+    '<div><span class="fl">Your message (optional)</span><textarea id="omMsg" rows="3" maxlength="500" placeholder="e.g. Eid Mubarak! A special offer just for you."></textarea></div>'+
+    '<label class="sw"><input type="checkbox" id="omAgain"><span>Send again<small>Also to customers who already got this offer</small></span></label></div>',
+    onOpen:function(root){ root.classList.add('ofModal'); root.style.width = 'min(480px,100%)'; $('.mh',root).innerHTML = '<span class="mhIc"><i class="ic mail"></i></span><span><b>E-mail this offer</b><small>Your VIP customers get it in their inbox</small></span>'; },
     buttons:[{id:'no',label:'Not now'},{id:'send',label:'Send e-mail',cls:'b-green',primary:true}]}).then(function(r){
     if(r.id!=='send') return;
     if(!navigator.onLine) return toast('Offline - e-mail needs internet.');
@@ -3563,28 +3707,28 @@ function offerDlg(o, preset){
   var vipList = (A.vips||[]).slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
   var brs = (A.branches||[]), sel = (o.branches && o.branches!=='ALL') ? o.branches.split(',').map(function(x){ return x.trim().toLowerCase(); }) : [];
   var dl = function(id, arr){ return '<datalist id="'+id+'">'+arr.map(function(v){ return '<option value="'+esc(v)+'">'; }).join('')+'</datalist>'; };
+  var card = function(attr, val, icon, title, sub){ return '<button type="button" '+attr+'="'+val+'"><i class="ic '+icon+'"></i><b>'+title+'</b><small>'+sub+'</small></button>'; };
+  var sw = function(rowId, id, title, sub, on){ return '<label class="sw"'+(rowId?' id="'+rowId+'"':'')+'><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'><span>'+title+(sub?'<small>'+sub+'</small>':'')+'</span></label>'; };
+  var fld = function(label, inner){ return '<div><span class="fl">'+label+'</span>'+inner+'</div>'; };
   modal({title: isNew ? 'New offer' : 'Edit offer', wide:true, html:
-    '<div class="ofm">'+
-    '<div class="ofr"><label>Offer name</label><input id="foName" maxlength="80" placeholder="e.g. Amazon Exercise Book 2+1" value="'+esc(o.name)+'"></div>'+
-    '<div class="ofr"><label>Who gets it?</label><div class="ip-seg" id="foAud"><button type="button" data-a="">Everyone</button><button type="button" data-a="ALLVIP">👑 All VIPs</button><button type="button" data-a="SEL">👑 Selected VIPs</button></div></div>'+
-    '<div id="foVipR"><input id="foVq" placeholder="Search VIP name / phone / number" style="width:100%"><div class="vchk" id="foVl">'+(vipList.map(function(v){ return '<label data-s="'+esc((v.name+' '+v.id+' '+v.phone).toLowerCase())+'"><input type="checkbox" value="'+esc(v.id)+'"'+(audSel.indexOf(v.id)>=0?' checked':'')+'> <span>'+esc(v.name)+' <small>'+esc(v.id)+' · '+esc(v.phone)+'</small></span></label>'; }).join('')||'<small>No approved VIP customers yet</small>')+'</div></div>'+
-    '<div class="ofr"><label>Offer type</label><div class="ip-seg" id="foSeg"><button type="button" data-t="FREE">Buy &amp; get FREE</button><button type="button" data-t="GIFT">Buy &amp; get another item FREE</button><button type="button" data-t="PCT">% Discount</button></div></div>'+
-    '<div class="ofr" id="foFree"><label>Customer buys</label><input id="foBuy" type="number" min="1" value="'+o.buy+'" style="width:80px"> <span>and gets</span> <input id="foGet" type="number" min="1" value="'+o.get+'" style="width:80px"> <span>FREE</span> <small id="foEx" style="color:var(--muted)"></small></div>'+
-    '<div class="ofr" id="foGiftR"><label>FREE gift item</label><input id="foGift" list="dlSkus" value="'+esc(o.gift)+'" placeholder="item code (e.g. SOCK01)"> <small id="foGiftN" style="color:var(--muted)"></small></div>'+
-    '<div class="ofr" id="foPct"><label>Discount</label><input id="foPc" type="number" min="0" max="100" step="any" value="'+o.pct+'" style="width:90px"> <span>%</span> <span style="margin-left:14px">only when buying at least</span> <input id="foMin" type="number" min="1" value="'+(o.minq||1)+'" style="width:80px"> <span>pcs</span></div>'+
-    '<div class="ofc"><h4>Which items? <small>(all filled boxes must match)</small></h4>'+
-    '<label class="ck" id="foAllR" style="margin-bottom:8px"><input type="checkbox" id="foAll"'+(allIt?' checked':'')+'> All items in the shop</label>'+
-    '<div class="ofg"><div><label>Supplier</label><input id="foSup" list="dlSup" value="'+esc(o.sup)+'" placeholder="any"></div><div><label>Category</label><input id="foCat" list="dlCat" value="'+esc(o.cat)+'" placeholder="any"></div>'+
-    '<div><label>Name has word(s)</label><input id="foHas" value="'+esc(o.has)+'" placeholder="e.g. small"></div><div><label>Only these item codes</label><input id="foSkus" value="'+esc(allIt?'':o.skus)+'" placeholder="SKU001, SKU002"></div></div>'+
-    dl('dlSup', uniq('sup'))+dl('dlCat', uniq('cat'))+'<datalist id="dlSkus">'+A.catalog.slice(0,3000).map(function(it){ return '<option value="'+esc(it.sku)+'">'+esc(it.name)+'</option>'; }).join('')+'</datalist>'+'<div id="foCnt" class="foCnt"></div></div>'+
-    '<div class="ofr"><label>From</label><input id="foFrom" type="date" value="'+esc(o.from)+'"> <span>to</span> <input id="foTo" type="date" value="'+esc(o.to)+'"> <small style="color:var(--muted)">empty = no limit</small></div>'+
-    '<div class="ofr"><label>Branches</label><span id="foBr">'+(brs.map(function(b){ return '<label class="ck"><input type="checkbox" value="'+esc(b.Branch_ID)+'"'+(sel.indexOf(b.Branch_ID.toLowerCase())>=0?' checked':'')+'> '+esc(b.Branch_ID)+'</label>'; }).join('')||'')+'</span> <small style="color:var(--muted)">none ticked = all branches</small></div>'+
-    '<div class="ofr"><label>Bill mode</label><select id="foPt"><option value="ALL">Retail and Wholesale</option><option value="RETAIL">Retail only</option><option value="WHOLESALE">Wholesale only</option></select></div>'+
-    '<div class="ofr" id="foOwnR"><label class="ck"><input type="checkbox" id="foOwn"> Remove the item\'s own discount on the pieces the customer pays for</label> <small style="color:var(--muted)">(unticked = they still get the normal item discount)</small></div>'+
-    '<div class="ofc" style="background:#f0fdf4;border-color:#16a34a"><h4 style="color:#166534">Try it <small>- see what the customer will get</small></h4><div class="ofr"><select id="foSimIt" style="max-width:300px"></select> <span>qty</span> <input id="foSimQ" type="number" min="1" value="13" style="width:80px"></div><div id="foSim" style="font-weight:700;margin-top:6px"></div></div>'+
-    '<div class="ofr" id="foPoolR"><label class="ck"><input type="checkbox" id="foPool"> Count different items together (for Buy &amp; get FREE the cheapest one becomes free)</label></div>'+
-    '<div class="ofr"><label class="ck"><input type="checkbox" id="foAct"> Offer is switched on</label></div>'+
-    '<div id="foErr" style="color:var(--red);font-weight:600;min-height:20px"></div></div>',
+    '<div class="of2">'+
+    '<div class="sec"><h4>Offer name</h4><input id="foName" maxlength="80" placeholder="e.g. Amazon Exercise Book 2+1" value="'+esc(o.name)+'"></div>'+
+    '<div class="sec"><h4>Who gets it?</h4><div class="picks gold" id="foAud">'+card('data-a','','globe','Everyone','All customers')+card('data-a','ALLVIP','crown','All VIPs','Every approved VIP')+card('data-a','SEL','one','Selected VIPs','Choose the people')+'</div>'+
+      '<div id="foVipR" class="vbx"><div class="srch"><i class="ic search"></i><input id="foVq" placeholder="Search VIP name, phone or number"></div><div class="vhead"><span id="foVt"></span><span id="foVn"></span></div><div class="vchk" id="foVl"></div></div></div>'+
+    '<div class="sec"><h4>What do they get?</h4><div class="picks" id="foSeg">'+card('data-t','FREE','gift','Buy &amp; get FREE','Same item free')+card('data-t','GIFT','plus','Free gift item','Another item free')+card('data-t','PCT','pct','Discount','A percentage off')+'</div>'+
+      '<div id="foFree"><div class="qrow">'+fld('Customer buys','<input id="foBuy" type="number" min="1" value="'+o.buy+'">')+'<span>+</span>'+fld('Gets FREE','<input id="foGet" type="number" min="1" value="'+o.get+'">')+'</div><div class="ex" id="foEx"></div></div>'+
+      '<div id="foGiftR"><div style="margin-top:12px">'+fld('Free gift item code','<input id="foGift" list="dlSkus" value="'+esc(o.gift)+'" placeholder="e.g. SOCK01">')+'<div class="ex" id="foGiftN"></div></div></div>'+
+      '<div id="foPct"><div class="qrow">'+fld('Discount %','<input id="foPc" type="number" min="0" max="100" step="any" value="'+o.pct+'">')+fld('Minimum pieces','<input id="foMin" type="number" min="1" value="'+(o.minq||1)+'">')+'</div></div></div>'+
+    '<div class="sec"><h4>Which items?<small>all filled boxes must match</small></h4>'+sw('foAllR','foAll','All items in the shop','',allIt)+
+      '<div class="g2">'+fld('Supplier','<input id="foSup" list="dlSup" value="'+esc(o.sup)+'" placeholder="Any">')+fld('Category','<input id="foCat" list="dlCat" value="'+esc(o.cat)+'" placeholder="Any">')+
+      fld('Name has word(s)','<input id="foHas" value="'+esc(o.has)+'" placeholder="e.g. small">')+fld('Only these item codes','<input id="foSkus" value="'+esc(allIt?'':o.skus)+'" placeholder="SKU001, SKU002">')+'</div>'+
+      dl('dlSup', uniq('sup'))+dl('dlCat', uniq('cat'))+'<datalist id="dlSkus">'+A.catalog.slice(0,3000).map(function(it){ return '<option value="'+esc(it.sku)+'">'+esc(it.name)+'</option>'; }).join('')+'</datalist>'+'<div id="foCnt" class="foCnt"></div></div>'+
+    '<div class="sec"><h4>When and where<small>empty date = no limit</small></h4><div class="g2">'+fld('From','<input id="foFrom" type="date" value="'+esc(o.from)+'">')+fld('To','<input id="foTo" type="date" value="'+esc(o.to)+'">')+
+      fld('Branches (none ticked = all)','<div id="foBr">'+brs.map(function(b){ return '<label class="ck"><input type="checkbox" value="'+esc(b.Branch_ID)+'"'+(sel.indexOf(b.Branch_ID.toLowerCase())>=0?' checked':'')+'> '+esc(b.Branch_ID)+'</label>'; }).join('')+'</div>')+
+      fld('Bill mode','<select id="foPt"><option value="ALL">Retail and Wholesale</option><option value="RETAIL">Retail only</option><option value="WHOLESALE">Wholesale only</option></select>')+'</div></div>'+
+    '<div class="sec"><h4>Options</h4>'+sw('','foAct','Offer is switched on','',false)+sw('foOwnR','foOwn',"Remove the item's own discount",'Only on the pieces the customer pays for',false)+sw('foPoolR','foPool','Count different items together','For Buy &amp; get FREE the cheapest one becomes free',false)+'</div>'+
+    '<div class="sec try"><h4>Try it<small>what the customer will get</small></h4><div class="tline"><select id="foSimIt"></select><input id="foSimQ" type="number" min="1" value="13" title="Quantity"></div><div id="foSim"></div></div>'+
+    '<div id="foErr"></div></div>',
     buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:isNew?'Create offer':'Save',cls:'b-green',primary:true,validate:function(root){
       var q = function(id){ return $('#'+id, root); }, err = '', t = q('foSeg').dataset.t;
       if(!q('foName').value.trim()) err = 'Give the offer a name';
@@ -3596,8 +3740,24 @@ function offerDlg(o, preset){
       else if(q('foFrom').value && q('foTo').value && q('foTo').value<q('foFrom').value) err = 'The end date is before the start date';
       q('foErr').textContent = err; if(err) return false;
     }}],
-    onOpen:function(root){
+    onOpen:function(root, close){
       var q = function(id){ return $('#'+id, root); }, seg = q('foSeg');
+      var mf = $('.mf', root); root.classList.add('ofModal'); mf.insertBefore(q('foErr'), mf.firstChild);
+      $('.mh', root).innerHTML = '<span class="mhIc"><i class="ic gift"></i></span><span><b>'+(isNew?'New offer':'Edit offer')+'</b><small>Discounts and free items, for everyone or your VIPs</small></span>';
+      var picked = {}; audSel.forEach(function(id){ picked[id] = 1; });
+      var vCount = function(){ var n = Object.keys(picked).length; q('foVn').textContent = n ? n+' selected' : ''; };
+      var vDraw = function(){
+        var list = (A.vips||[]).slice().sort(function(a,b){ return a.name.localeCompare(b.name); }), t = q('foVq').value.trim().toLowerCase(), box = q('foVl');
+        q('foVt').textContent = list.length ? list.length+' approved VIP'+(list.length>1?'s':'') : '';
+        box.innerHTML = list.length ? list.map(function(v){ var hide = t && (v.name+' '+v.id+' '+v.phone).toLowerCase().indexOf(t)<0; return '<label class="'+(picked[v.id]?'on':'')+'"'+(hide?' style="display:none"':'')+'><span class="av">'+esc(v.name.charAt(0).toUpperCase())+'</span><span class="nm">'+esc(v.name)+'<small>'+esc(v.id)+' · '+esc(v.phone)+'</small></span><input type="checkbox" value="'+esc(v.id)+'"'+(picked[v.id]?' checked':'')+'></label>'; }).join('')
+          : '<div class="vempty"><i class="ic crown"></i><p>No approved VIP customer yet.<br>Register and approve a customer first.</p><button type="button" class="b-ghost" data-vr>Refresh list</button><button type="button" class="b-purple" data-vg>Open VIP page</button></div>';
+        $$('input', box).forEach(function(c){ c.onchange = function(){ if(c.checked) picked[c.value] = 1; else delete picked[c.value]; c.parentNode.classList.toggle('on', c.checked); vCount(); }; });
+        var r = $('[data-vr]', box); if(r) r.onclick = function(){ r.textContent = 'Loading…'; refreshCatalog(true).then(vDraw); };
+        var g = $('[data-vg]', box); if(g) g.onclick = function(){ close('cancel'); showView('vip'); };
+        vCount();
+      };
+      vDraw(); q('foVq').addEventListener('input', vDraw);
+      refreshCatalog(true).then(function(ok){ if(ok && document.body.contains(root)) vDraw(); });     // newly approved VIPs show at once
       var all = function(){ return q('foAll').checked && !!q('foAud').dataset.a; };
       var cur = function(){ var a = all(); return {type:seg.dataset.t, sup:a?'':q('foSup').value.trim(), cat:a?'':q('foCat').value.trim(), has:a?'':q('foHas').value.trim(), skus:a?'*':q('foSkus').value.trim(), buy:Number(q('foBuy').value)||0, get:Number(q('foGet').value)||0}; };
       var simFill = function(){
@@ -3635,7 +3795,6 @@ function offerDlg(o, preset){
       q('foAud').dataset.a = audKind;
       $$('#foAud button', root).forEach(function(b){ b.onclick = function(){ q('foAud').dataset.a = b.dataset.a; upd(); }; });
       q('foAll').addEventListener('change', upd);
-      q('foVq').addEventListener('input', function(){ var t = this.value.trim().toLowerCase(); $$('#foVl label', root).forEach(function(l){ l.style.display = !t || l.dataset.s.indexOf(t)>=0 ? '' : 'none'; }); });
       q('foOwn').addEventListener('change', sim); q('foPool').addEventListener('change', sim);
       seg.dataset.t = o.type; q('foPt').value = o.ptype||'ALL'; q('foOwn').checked = !!o.ownoff; q('foPool').checked = !!o.pool; q('foAct').checked = o.active!==false;
       $$('button', seg).forEach(function(b){ b.onclick = function(){ seg.dataset.t = b.dataset.t; upd(); }; });
@@ -3785,14 +3944,14 @@ function custOffersDlg(){
 function offerItems(o){ return o.skus==='*' ? 'All items' : [o.sup, o.cat, o.has, o.skus].filter(Boolean).map(esc).join(' · '); }
 function setCust(v){
   A.bill.custId = v ? v.id : ''; A.bill.custName = v ? v.name : ''; renderBill();
-  var of = custOffers(); if(v && of.length) toast('🎁 '+of.length+' VIP offer'+(of.length>1?'s':'')+' for '+v.name);
+  var of = custOffers(); if(v && of.length) toast(of.length+' VIP offer'+(of.length>1?'s':'')+' for '+v.name);
   setStatus(v ? 'VIP customer: '+v.name+' ('+v.id+')'+(of.length ? ' · Offers: '+of.map(function(o){ return o.name; }).join(', ') : '') : 'Walk-in customer.', false); focusEntry();
 }
 function renderCust(){
   var b = A.bill, on = !!b.custId;
   $('#custBar').classList.toggle('on', on); $('#custClear').classList.toggle('hidden', !on);
   if(!on){ $('#custTxt').textContent = 'Walk-in customer'; $('#custInfo').textContent = ''; $('#custOff').classList.add('hidden'); return; }
-  var nof = custOffers().length; $('#custOff').classList.toggle('hidden', !nof); $('#custOff').textContent = '🎁 '+nof+' offer'+(nof>1?'s':'');
+  var nof = custOffers().length; $('#custOff').classList.toggle('hidden', !nof); $('#custOff').innerHTML = '<i class="ic gift"></i> '+nof+' offer'+(nof>1?'s':'');
   var st = vipStats(b.custId), add = b.lines.length ? vipPoints(b, calcTotals(b).grand) : 0;
   $('#custTxt').textContent = b.custName+' · '+b.custId;
   $('#custInfo').textContent = st.tier+' · '+n2(st.points)+' pts'+(add ? '  ('+(add>0?'+':'')+n2(add)+' this bill)' : '');
@@ -3823,21 +3982,25 @@ function vipForm(isPublic){
   if($('#vipPub')) return;
   if(isPublic){ $('#login').classList.add('hidden'); $('#app').classList.add('hidden'); document.title = 'VIP Registration'; }
   var w = document.createElement('div'); w.id = 'vipPub';
-  w.innerHTML = '<div class="vbox"><div class="vtop">'+(isPublic?'':'<button type="button" class="vx">✕ Close</button>')+'<div>👑</div><h2 id="vShop">'+esc(isPublic ? 'VIP Membership' : setting('Store_Name','Our Shop'))+'</h2><small>VIP Customer Registration</small></div>'+
-    '<div class="vin"><form id="vStep1" novalidate>'+
-    '<label>Full name</label><input id="vName" maxlength="100" autocomplete="name">'+
-    '<label>Address</label><textarea id="vAddr" maxlength="300" rows="2"></textarea>'+
-    '<label>Phone number</label><input id="vPhone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel">'+
-    '<label>ID card number (NIC)</label><input id="vNic" placeholder="123456789V or 200012345678" maxlength="12">'+
-    '<label>Email</label><input id="vMail" type="email" autocomplete="email">'+
+  var inp = function(label, icon, html, ta){ return '<div><label>'+label+'</label><div class="fin'+(ta?' ta':'')+'"><i class="ic '+icon+'"></i>'+html+'</div></div>'; };
+  w.innerHTML = '<div class="vbox">'+(isPublic?'':'<button type="button" class="vx" title="Close"><i class="ic x"></i></button>')+
+    '<div class="vtop"><span class="vMed"></span><h2 id="vShop">'+esc(isPublic ? 'VIP Membership' : setting('Store_Name','Our Shop'))+'</h2><small>VIP Customer Registration</small>'+
+    '<ul class="perks"><li><i class="ic gift"></i>Special offers for members</li><li><i class="ic coin"></i>Points on every purchase</li><li><i class="ic star"></i>Silver, Gold and Platinum levels</li></ul></div>'+
+    '<div class="vin"><div class="vsteps"><span data-st="1" class="on"><i>1</i>Details</span><s></s><span data-st="2"><i>2</i>Verify</span><s></s><span data-st="3"><i>3</i>Done</span></div>'+
+    '<form id="vStep1" novalidate>'+
+    inp('Full name','user','<input id="vName" maxlength="100" autocomplete="name" placeholder="Your name">')+
+    inp('Address','pin','<textarea id="vAddr" maxlength="300" rows="2" placeholder="House no, street, town"></textarea>',true)+
+    '<div class="fgrid">'+inp('Phone number','phone','<input id="vPhone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel">')+
+    inp('ID card number (NIC)','idc','<input id="vNic" placeholder="200012345678" maxlength="12">')+'</div>'+
+    inp('Email','mail','<input id="vMail" type="email" autocomplete="email" placeholder="name@gmail.com">')+
     '<button class="vgo" id="vSend">Send verification code</button></form>'+
-    '<form id="vStep2" class="hidden" novalidate><p style="text-align:center">A 6-digit code was sent to<br><b id="vTo"></b></p><input id="vOtp" inputmode="numeric" maxlength="6" placeholder="······">'+
+    '<form id="vStep2" class="hidden" novalidate><p style="text-align:center">Enter the 6-digit code sent to<br><b id="vTo"></b></p><input id="vOtp" inputmode="numeric" maxlength="6" placeholder="······">'+
     '<button class="vgo" id="vOk">Submit application</button><div style="text-align:center"><button type="button" class="vlink" id="vAgain">Resend code</button><button type="button" class="vlink" id="vBack">Edit details</button></div></form>'+
-    '<div id="vDone" class="hidden" style="text-align:center"><div style="font-size:52px">✅</div><h3>Application received</h3><p>Your number</p><div style="font-size:28px;font-weight:800;color:#0f1b33" id="vNo"></div><p>We will email you once it is approved.</p><button type="button" class="vgo" id="vNew">Register another</button></div>'+
+    '<div id="vDone" class="hidden" style="text-align:center"><div class="vbig"><i class="ic check"></i></div><h3>Application received</h3><div class="vcard"><small>YOUR VIP NUMBER</small><div id="vNo"></div></div><p>We will email you once it is approved.</p><button type="button" class="vgo" id="vNew">Register another</button></div>'+
     '<div class="verr" id="vErr"></div></div></div>';
   document.body.appendChild(w);
   var g = function(id){ return $('#'+id, w); }, err = function(m){ g('vErr').textContent = m||''; }, data = null, cd = null;
-  var step = function(n){ g('vStep1').classList.toggle('hidden', n!==1); g('vStep2').classList.toggle('hidden', n!==2); g('vDone').classList.toggle('hidden', n!==3); err(''); };
+  var step = function(n){ g('vStep1').classList.toggle('hidden', n!==1); g('vStep2').classList.toggle('hidden', n!==2); g('vDone').classList.toggle('hidden', n!==3); err(''); $$('.vsteps span', w).forEach(function(x){ var i = Number(x.dataset.st); x.classList.toggle('on', i===n); x.classList.toggle('done', i<n || n===3); }); };
   var wait = function(){
     var n = 30, b = g('vAgain'); clearInterval(cd); b.disabled = true;
     cd = setInterval(function(){ n--; b.textContent = n>0 ? 'Resend code ('+n+'s)' : 'Resend code'; if(n<=0){ clearInterval(cd); b.disabled = false; } }, 1000);
@@ -3901,10 +4064,15 @@ function vipBind(){
   $('#vLink').onclick = vipLinkDlg; $('#vSet').onclick = vipSettingsDlg;
   $$('.vipTabs button').forEach(function(b){ b.onclick = function(){ VIPA.tab = b.dataset.vt; vipRender(); }; });
 }
+function dlgHead(root, icon, title, sub, width){
+  root.classList.add('ofModal'); if(width) root.style.width = 'min('+width+'px,100%)';
+  $('.mh', root).innerHTML = '<span class="mhIc"><i class="ic '+icon+'"></i></span><span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span>';
+}
 function vipLinkDlg(){
   var link = location.href.split('#')[0] + '#vip';
   var warn = String(cfg.url).trim()!==DEFAULT_URL ? '<p style="color:var(--red)">This PC uses a different Apps Script URL from the one written in the HTML file. The link uses the one in the file (DEFAULT_URL).</p>' : '';
-  modal({title:'Registration form link', html:'<p>Send this link to customers. They can register from their own phone (no login).</p><input id="vl" readonly style="width:100%" value="'+esc(link)+'">'+warn,
+  modal({title:'Registration form link', html:'<div class="of2"><div>Send this link to customers. They can register from their own phone, no login needed.</div><div class="linkbox"><i class="ic link"></i><input id="vl" readonly value="'+esc(link)+'"></div>'+warn+'</div>',
+    onOpen:function(root){ dlgHead(root, 'link', 'Registration form link', 'Share it with your customers', 520); },
     buttons:[{id:'close',label:'Close'},{id:'wa',label:'Share on WhatsApp',cls:'b-green'},{id:'copy',label:'Copy link',primary:true}]}).then(function(r){
     if(r.id==='copy'){ (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function(){ toast('Link copied'); }, function(){ prompt('Copy this link:', link); }); }
     if(r.id==='wa') window.open('https://wa.me/?text='+encodeURIComponent('Join our VIP customer list: '+link), '_blank');
@@ -3912,10 +4080,11 @@ function vipLinkDlg(){
 }
 function vipSettingsDlg(){
   var c = VIPA.cfg; if(!c){ toast('Load the list first (Refresh).'); return; }
-  var f = function(id,label,v,type){ return '<label>'+label+'</label><input id="'+id+'" type="'+(type||'number')+'" step="any" min="0" value="'+esc(v)+'">'; };
-  modal({title:'VIP points and e-mail', html:'<div class="form" style="grid-template-columns:200px 1fr">'+
-    f('s1','Silver: points per 1000',c.r1)+f('s2','Gold: points per 1000',c.r2)+f('s3','Platinum: points per 1000',c.r3)+
-    f('sg','Gold from total purchases',c.g)+f('sp','Platinum from total purchases',c.p)+f('se','Admin e-mail (new registrations)',c.email,'email')+'</div>',
+  var f = function(id,label,v,type){ return '<div><span class="fl">'+label+'</span><input id="'+id+'" type="'+(type||'number')+'" step="any" min="0" value="'+esc(v)+'"></div>'; };
+  modal({title:'VIP points and e-mail', html:'<div class="of2"><div class="sec"><h4>Points for every 1000 spent</h4><div class="g2" style="grid-template-columns:repeat(3,1fr)">'+f('s1','Silver',c.r1)+f('s2','Gold',c.r2)+f('s3','Platinum',c.r3)+'</div></div>'+
+    '<div class="sec"><h4>Level starts at (total purchases)</h4><div class="g2">'+f('sg','Gold',c.g)+f('sp','Platinum',c.p)+'</div></div>'+
+    '<div class="sec"><h4>New registrations</h4>'+f('se','Admin e-mail that receives them',c.email,'email')+'</div></div>',
+    onOpen:function(root){ dlgHead(root, 'coin', 'Points and levels', 'How VIP customers earn', 560); },
     buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save',cls:'b-green',primary:true}]}).then(function(r){
     if(r.id!=='ok') return;
     var v = function(id){ return $('#'+id, r.root).value.trim(); };
@@ -3933,22 +4102,27 @@ function vipDecide(v, approve){
   });
 }
 function vipFind(id){ return VIPA.list.filter(function(v){ return v.id===id; })[0]; }
+function vipAva(name){ return '<span class="ava">'+esc(String(name).charAt(0).toUpperCase())+'</span>'; }
+function vipLine(icon, text){ return '<div class="vline"><i class="ic '+icon+'"></i><span>'+esc(text)+'</span></div>'; }
+function vipNone(icon, text){ return '<div class="vnone"><i class="ic '+icon+'"></i><p>'+text+'</p></div>'; }
 function vipRender(){
   var L = VIPA.list, ap = L.filter(function(v){ return v.status==='Approved'; }), pn = L.filter(function(v){ return v.status==='Pending'; });
   var sum = function(k){ return ap.reduce(function(s,v){ return s+v[k]; }, 0); };
-  $('#vKpis').innerHTML = '<div>Approved VIPs<b>'+ap.length+'</b></div><div>Waiting approval<b>'+pn.length+'</b></div><div>Total VIP purchases<b>'+money(sum('total'))+'</b></div><div>Points given<b>'+n2(sum('points'))+'</b></div>';
+  var kpi = function(icon, bg, fg, label, val){ return '<div><i class="ic '+icon+'" style="--bgc:'+bg+';--fg:'+fg+'"></i><span><small>'+label+'</small><b>'+val+'</b></span></div>'; };
+  $('#vKpis').innerHTML = kpi('crown','#fdf3d6','#a87b14','Approved VIPs',ap.length)+kpi('clock','#fee2e2','#dc2626','Waiting approval',pn.length)+kpi('bag','#e0e7ff','#4338ca','VIP purchases',money(sum('total')))+kpi('coin','#dcfce7','#15803d','Points given',n2(sum('points')));
   $('#vPendN').textContent = pn.length || '';
   $$('.vipTabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.vt===VIPA.tab); });
   var box = $('#vBody');
   if(VIPA.tab==='pend'){
-    box.innerHTML = pn.length ? '<div class="vipCards">'+pn.map(function(v){ return '<div class="card"><b>'+esc(v.name)+'</b> <small>'+esc(v.id)+' · '+esc(v.date)+'</small><p>'+esc(v.address)+'</p><p>📞 '+esc(v.phone)+'<br>🪪 '+esc(v.nic)+'<br>✉ '+esc(v.email)+'</p><div style="display:flex;gap:8px;margin-top:8px"><button class="b-green" data-ok="'+esc(v.id)+'">Approve</button><button class="b-red" data-no="'+esc(v.id)+'">Reject</button></div></div>'; }).join('')+'</div>'
-      : '<div class="card" style="text-align:center;color:var(--muted)">No applications are waiting.</div>';
+    box.innerHTML = pn.length ? '<div class="vipCards">'+pn.map(function(v){ return '<div class="card"><div class="who">'+vipAva(v.name)+'<div><b>'+esc(v.name)+'</b><small>'+esc(v.id)+' · '+esc(v.date)+'</small></div></div>'+
+        vipLine('phone',v.phone)+vipLine('idc',v.nic)+vipLine('mail',v.email)+vipLine('pin',v.address)+'<div class="vbtns"><button class="b-green" data-ok="'+esc(v.id)+'">Approve</button><button class="b-red" data-no="'+esc(v.id)+'">Reject</button></div></div>'; }).join('')+'</div>'
+      : '<div class="card">'+vipNone('check','No applications are waiting.')+'</div>';
     $$('button[data-ok]',box).forEach(function(b){ b.onclick = function(){ vipDecide(vipFind(b.dataset.ok), true); }; });
     $$('button[data-no]',box).forEach(function(b){ b.onclick = function(){ vipDecide(vipFind(b.dataset.no), false); }; });
     return;
   }
   if(VIPA.tab==='month'){
-    box.innerHTML = '<div class="toolbar"><input type="month" id="vMon" value="'+esc(VIPA.month)+'"><button class="b-teal" id="vMonCsv">⬇ CSV</button><button class="b-ghost" id="vMonPr">🖨 Print</button></div><div class="card vScroll" id="vMonT">Loading…</div>';
+    box.innerHTML = '<div class="vmon"><input type="month" id="vMon" value="'+esc(VIPA.month)+'"><button class="b-ghost" id="vMonCsv"><i class="ic down"></i>CSV</button><button class="b-ghost" id="vMonPr"><i class="ic print"></i>Print</button></div><div class="card vScroll" style="padding:0" id="vMonT">'+vipNone('clock','Loading…')+'</div>';
     var rows = [];
     var load = function(){
       var m = VIPA.month;
@@ -3956,9 +4130,9 @@ function vipRender(){
         if(m!==VIPA.month || !$('#vMonT')) return;
         rows = r.rows.sort(function(a,b){ return b.total-a.total; });
         var t = rows.reduce(function(s,x){ return s+x.total; }, 0), p = rows.reduce(function(s,x){ return s+x.points; }, 0);
-        $('#vMonT').innerHTML = '<table><thead><tr><th>VIP No</th><th>Name</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th></tr></thead><tbody>'+
-          (rows.map(function(x){ return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.name)+'</td><td class="num">'+x.bills+'</td><td class="num">'+money(x.total)+'</td><td class="num">'+n2(x.points)+'</td></tr>'; }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">No VIP purchases in this month</td></tr>')+
-          (rows.length?'<tr><td></td><td><b>Total</b></td><td></td><td class="num"><b>'+money(t)+'</b></td><td class="num"><b>'+n2(p)+'</b></td></tr>':'')+'</tbody></table>';
+        $('#vMonT').innerHTML = rows.length ? '<table><thead><tr><th>VIP No</th><th>Name</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th></tr></thead><tbody>'+
+          rows.map(function(x){ return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.name)+'</td><td class="num">'+x.bills+'</td><td class="num">'+money(x.total)+'</td><td class="num">'+n2(x.points)+'</td></tr>'; }).join('')+
+          '<tr><td></td><td><b>Total</b></td><td></td><td class="num"><b>'+money(t)+'</b></td><td class="num"><b>'+n2(p)+'</b></td></tr></tbody></table>' : vipNone('chart','No VIP purchases in this month.');
       });
     };
     $('#vMon').onchange = function(){ VIPA.month = this.value || ymd().slice(0,7); load(); };
@@ -3966,13 +4140,13 @@ function vipRender(){
     $('#vMonPr').onclick = function(){ printHtml('<h2>VIP purchases - '+esc(VIPA.month)+'</h2>'+$('#vMonT').innerHTML, 'A4'); };
     load(); return;
   }
-  box.innerHTML = '<div class="toolbar"><input id="vQ" placeholder="Search name / phone / VIP no / NIC" value="'+esc(VIPA.q)+'"></div><div class="card vScroll" style="padding:0" id="vT"></div>';
+  box.innerHTML = '<div class="vfind"><i class="ic search"></i><input id="vQ" placeholder="Search name, phone, VIP no or NIC" value="'+esc(VIPA.q)+'"></div><div class="card vScroll" style="padding:0" id="vT"></div>';
   var draw = function(){
     var q = VIPA.q.trim().toLowerCase();
     var list = L.filter(function(v){ return v.status!=='Pending' && (!q || (v.name+' '+v.id+' '+v.phone+' '+v.nic).toLowerCase().indexOf(q)>=0); }).sort(function(a,b){ return b.total-a.total; });
-    $('#vT').innerHTML = '<table><thead><tr><th>VIP No</th><th>Name</th><th>Phone</th><th>Level</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th><th>Last visit</th><th></th></tr></thead><tbody>'+
-      (list.map(function(v){ return '<tr><td><b>'+esc(v.id)+'</b></td><td>'+esc(v.name)+'</td><td>'+esc(v.phone)+'</td><td>'+(v.status==='Approved'?'<span class="tier '+v.tier+'">'+v.tier+'</span>':'<span class="badge no">'+esc(v.status)+'</span>')+'</td><td class="num">'+v.bills+'</td><td class="num">'+money(v.total)+'</td><td class="num">'+n2(v.points)+'</td><td>'+esc(v.last||'-')+'</td><td><button class="b-blue" data-v1="'+esc(v.id)+'">View</button></td></tr>'; }).join('')
-        || '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">No customers yet</td></tr>')+'</tbody></table>';
+    $('#vT').innerHTML = list.length ? '<table><thead><tr><th>Customer</th><th>Phone</th><th>Level</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th><th>Last visit</th><th></th></tr></thead><tbody>'+
+      list.map(function(v){ return '<tr><td><div class="who">'+vipAva(v.name)+'<div><b>'+esc(v.name)+'</b><small>'+esc(v.id)+'</small></div></div></td><td>'+esc(v.phone)+'</td><td>'+(v.status==='Approved'?'<span class="tier '+v.tier+'">'+v.tier+'</span>':'<span class="badge no">'+esc(v.status)+'</span>')+'</td><td class="num">'+v.bills+'</td><td class="num">'+money(v.total)+'</td><td class="num">'+n2(v.points)+'</td><td>'+esc(v.last||'-')+'</td><td><button class="ib" data-v1="'+esc(v.id)+'" title="View details"><i class="ic view"></i></button></td></tr>'; }).join('')+'</tbody></table>'
+      : vipNone('crown', q ? 'No customer matches the search.' : 'No VIP customers yet. Press <b>Register customer</b> to add the first one.');
     $$('#vT button[data-v1]').forEach(function(b){ b.onclick = function(){ vipView(vipFind(b.dataset.v1)); }; });
   };
   $('#vQ').oninput = function(){ VIPA.q = this.value; draw(); };
@@ -3982,16 +4156,18 @@ function vipView(v){
   vipCall({action:'vip_history', id:v.id}, function(r){
     var bills = r.bills.sort(function(a,b){ return a.created<b.created?1:-1; }), M = {};
     bills.forEach(function(b){ var k = b.date.slice(0,7), m = M[k] || (M[k] = {n:0,t:0,p:0}); m.n++; m.t += b.total; m.p += b.points; });
-    var tbl = '<h4>Month by month</h4><table><thead><tr><th>Month</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th></tr></thead><tbody>'+
-      (Object.keys(M).sort().reverse().map(function(k){ return '<tr><td>'+k+'</td><td class="num">'+M[k].n+'</td><td class="num">'+money(M[k].t)+'</td><td class="num">'+n2(M[k].p)+'</td></tr>'; }).join('') || '<tr><td colspan="4">No purchases yet</td></tr>')+'</tbody></table>'+
-      '<h4>Bills</h4><table><thead><tr><th>Bill</th><th>Date</th><th>Branch</th><th class="num">Total</th><th class="num">Points</th></tr></thead><tbody>'+
+    var months = '<table><thead><tr><th>Month</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th></tr></thead><tbody>'+
+      (Object.keys(M).sort().reverse().map(function(k){ return '<tr><td>'+k+'</td><td class="num">'+M[k].n+'</td><td class="num">'+money(M[k].t)+'</td><td class="num">'+n2(M[k].p)+'</td></tr>'; }).join('') || '<tr><td colspan="4">No purchases yet</td></tr>')+'</tbody></table>';
+    var list = '<table><thead><tr><th>Bill</th><th>Date</th><th>Branch</th><th class="num">Total</th><th class="num">Points</th></tr></thead><tbody>'+
       (bills.map(function(b){ return '<tr><td>'+esc(b.bill_no)+(b.type==='RETURN'?' (return)':'')+'</td><td>'+esc(b.created)+'</td><td>'+esc(b.branch)+'</td><td class="num">'+money(b.total)+'</td><td class="num">'+n2(b.points)+'</td></tr>'; }).join('') || '<tr><td colspan="5">-</td></tr>')+'</tbody></table>';
-    var det = '<div class="vDet"><span>Status</span><b>'+esc(v.status)+'</b><span>Phone</span><b>'+esc(v.phone)+'</b><span>NIC</span><b>'+esc(v.nic)+'</b><span>Email</span><b>'+esc(v.email)+'</b><span>Address</span><b>'+esc(v.address)+'</b><span>Total</span><b>'+money(v.total)+' · '+n2(v.points)+' points</b></div>';
+    var det = '<div class="of2"><div class="vstats"><div><small>Total purchases</small><b>'+money(v.total)+'</b></div><div><small>Points</small><b>'+n2(v.points)+'</b></div><div><small>Status · Level</small><b>'+(v.status==='Approved'?'<span class="tier '+v.tier+'">'+v.tier+'</span>':esc(v.status))+'</b></div></div>'+
+      '<div class="sec"><div class="vinfo">'+vipLine('phone',v.phone)+vipLine('idc',v.nic)+vipLine('mail',v.email)+vipLine('pin',v.address)+'</div></div>'+
+      '<div class="sec vScroll"><h5>Month by month</h5>'+months+'</div><div class="sec vScroll"><h5>Bills</h5>'+list+'</div></div>';
     var btns = [{id:'close',label:'Close',primary:true},{id:'del',label:'Delete',cls:'b-red'},{id:'print',label:'Print',cls:'b-teal'}];
-    if(v.status==='Approved'){ btns.splice(1,0,{id:'offer',label:'🎁 Offer',cls:'b-purple'},{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'mail',label:'Send e-mail again'}); }
+    if(v.status==='Approved'){ btns.splice(1,0,{id:'offer',label:'Give offer',cls:'b-purple'},{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'mail',label:'Send e-mail again',cls:'b-ghost'}); }
     else btns.splice(1,0,{id:'ok',label:'Approve',cls:'b-green'});
-    modal({title:v.name+' · '+v.id, wide:true, html:'<div style="max-height:56vh;overflow:auto">'+det+tbl+'</div>', buttons:btns}).then(function(x){
-      if(x.id==='print') printHtml('<h2>'+esc(v.name)+' ('+esc(v.id)+')</h2><p>'+esc(v.phone)+'</p>'+tbl, 'A4');
+    modal({title:v.name+' · '+v.id, wide:true, html:det, buttons:btns, onOpen:function(root){ dlgHead(root, 'crown', v.name, v.id+' · member details', 780); }}).then(function(x){
+      if(x.id==='print') printHtml('<h2>'+esc(v.name)+' ('+esc(v.id)+')</h2><p>'+esc(v.phone)+'</p><h4>Month by month</h4>'+months+'<h4>Bills</h4>'+list, 'A4');
       if(x.id==='wa') vipWa(v);
       if(x.id==='offer') refreshCatalog(true).then(function(){ offerDlg(null, {aud:v.id, type:'PCT', name:'Special offer - '+v.name, skus:'*'}); });
       if(x.id==='ok') vipDecide(v, true);
