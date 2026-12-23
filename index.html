@@ -408,6 +408,9 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 #custBar.on #custBtn{background:linear-gradient(135deg,#0f1b33,#1d2d52);color:#f3dc9b;border:1px solid #c9a34e}
 #custBar.on #custBtn .cr{filter:none;opacity:1} #custBar.on #custBtn .ca{color:#f3dc9b}
 #custInfo{font-size:12.5px;font-weight:700;color:#7a5c12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#custOff{background:#fdf0c8;color:#7a5c12;border:1px solid #c9a34e;padding:5px 10px}
+.vchk{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;margin-top:6px}.vchk label{display:flex;gap:8px;padding:4px 0;font-weight:600}.vchk small{color:var(--muted);font-weight:500}
+.badge.vip{background:#0f1b33;color:#f3dc9b}
 #custClear{background:#fee2e2;color:var(--red);padding:5px 10px}
 .pick{max-height:46vh;overflow:auto;margin-top:8px}
 .pick button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin-bottom:6px;white-space:normal}
@@ -854,7 +857,7 @@ td.pm{white-space:nowrap}
   <div class="view" id="v-bill">
     <div>
       <div class="card">
-        <div id="custBar"><button type="button" id="custBtn" title="Choose a VIP customer for this bill"><span class="cr">👑</span><span id="custTxt">Walk-in customer</span><span class="ca">▾</span></button><span id="custInfo"></span><button type="button" id="custClear" class="hidden" title="Back to walk-in">✕</button></div>
+        <div id="custBar"><button type="button" id="custBtn" title="Choose a VIP customer for this bill"><span class="cr">👑</span><span id="custTxt">Walk-in customer</span><span class="ca">▾</span></button><span id="custInfo"></span><button type="button" id="custOff" class="hidden" title="See this customer's VIP offers"></button><button type="button" id="custClear" class="hidden" title="Back to walk-in">✕</button></div>
         <div class="entryRow">
           <select id="modeSel" title="Bill mode"><option>Retail</option><option>Wholesale</option><option>Return</option></select>
           <input id="refBill" class="hidden" placeholder="Original bill no. (optional)" autocomplete="off" style="width:176px"><input id="entry" autocomplete="off" placeholder="Scan barcode / type code + Enter   (F4 = search by name · 5*code = qty 5)">
@@ -1346,7 +1349,7 @@ function stockOf(sku){ return A.stock[sku] || 0; }
 function applyCatalogPayload(p){
   indexCatalog(p.catalog || []);
   A.settings = p.settings || {};
-  A.catTs = p.ts || null; A.offers = p.offers || []; A.dangerSet = !!p.danger_set; A.vips = p.vips || [];
+  A.catTs = p.ts || null; A.offers = (p.offers || []).concat(p.voffers || []); A.vipOfferOk = !!p.vip_offers; A.dangerSet = !!p.danger_set; A.vips = p.vips || [];
   if(p.branches && p.branches.length) A.branches = p.branches;
   recomputeStock(); renderBranchSel(); renderChips();
 }
@@ -1407,8 +1410,17 @@ function newBill(mode){ return {mode:mode||'Retail', discPct:0, lines:[], noOffe
 /* =====================================================================
    SEASON OFFERS  (free items / % discount between two dates - set by the admin)
    ===================================================================== */
-function offActive(o, mode){
-  if(!o.active) return false;
+function offForCust(o, cust){ return !o.aud || (!!cust && (o.aud==='ALLVIP' || o.aud.split(',').indexOf(cust)>=0)); }
+function offValue(o, x, g){                          // how much more this offer saves on this line (used to pick the best VIP offer)
+  var l = x.l, own = l.dt==='A' ? (l.price>0 ? l.disc/l.price*100 : 0) : l.disc, unit = l.price*(1-own/100);
+  if(o.type==='PCT') return l.auto===false ? 0 : l.price*l.qty*(o.pct-own)/100;
+  if(!(g>0)) return 0;
+  if(o.type==='GIFT'){ var it = A.bySku[String(o.gift).toLowerCase()]; return it ? Math.floor(g/o.buy)*o.get*it.retail*l.qty/g : 0; }
+  var fr = Math.floor(g/(o.buy+o.get))*o.get;
+  return (fr*(o.ownoff ? l.price : unit) - (o.ownoff ? (g-fr)*l.price*own/100 : 0))*l.qty/g;
+}
+function offActive(o, mode, cust){
+  if(!o.active || !offForCust(o, cust)) return false;
   var t = ymd(); if((o.from && t<o.from) || (o.to && t>o.to)) return false;
   if(o.branches && o.branches!=='ALL' && o.branches.split(',').map(function(x){ return x.trim().toLowerCase(); }).indexOf(String(A.branchId).toLowerCase())<0) return false;
   if(o.ptype==='RETAIL' && mode!=='Retail') return false;
@@ -1423,16 +1435,16 @@ function offMatch(o, it){
   if(!it) return false;
   if(o.sup && String(it.sup||'').toLowerCase()!==o.sup.toLowerCase()) return false;
   if(o.cat && String(it.cat||'').toLowerCase()!==o.cat.toLowerCase()) return false;
-  if(o.skus){ var set = o.skus.toLowerCase().split(/[,;\s]+/).filter(Boolean); if(set.indexOf(String(it.sku).toLowerCase())<0) return false; }
+  if(o.skus && o.skus!=='*'){ var set = o.skus.toLowerCase().split(/[,;\s]+/).filter(Boolean); if(set.indexOf(String(it.sku).toLowerCase())<0) return false; }
   if(o.has){ var nm = String(it.name||'').toLowerCase(); var w = o.has.toLowerCase().split(/\s+/).filter(Boolean); for(var i=0;i<w.length;i++) if(nm.indexOf(w[i])<0) return false; }
   return true;
 }
-function offScore(o){ return (o.skus ? 3000 : (o.cat||o.has) ? 2000 : 1000) + (o.type==='PCT' ? o.pct : 500) + (o.prio||0)*10000; }
+function offScore(o){ return (o.skus && o.skus!=='*' ? 3000 : (o.cat||o.has) ? 2000 : 1000) + (o.type==='PCT' ? o.pct : 500) + (o.prio||0)*10000; }
 function applyOffers(b){
   b.lines.forEach(function(l){ l.offId = null; l.offName = ''; l.offOn = false; l.offDisc = 0; l.free = 0; });
   b.gifts = [];
   if(b.noOffer || !A.offers || !A.offers.length || b.mode==='Return') return;
-  var act = A.offers.filter(function(o){ return offActive(o, b.mode); }); if(!act.length) return;
+  var act = A.offers.filter(function(o){ return offActive(o, b.mode, b.custId); }); if(!act.length) return;
   var info = b.lines.map(function(l){ var it = A.bySku[l.sku.toLowerCase()]; return {l:l, m: it ? act.filter(function(o){ return offMatch(o, it); }) : []}; });
   var gq = function(o, x){ var q = 0; info.forEach(function(y){ if(y.m.indexOf(o)>=0 && (o.pool || y.l.sku===x.l.sku) && y.l.qty>0) q += y.l.qty; }); return q; };
   var need = function(o){ return o.type==='FREE' ? o.buy+o.get : o.type==='GIFT' ? o.buy : Math.max(1, o.minq||1); };
@@ -1440,7 +1452,9 @@ function applyOffers(b){
   info.forEach(function(x){
     if(!x.m.length) return;
     var best = null, bs = -1;
-    x.m.forEach(function(o){ if(gq(o, x) < need(o)) return; var sc = offScore(o); if(sc>bs){ bs = sc; best = o; } });
+    var vb = null, vv = 0;                             // best VIP offer of this customer
+    x.m.forEach(function(o){ var g = gq(o, x); if(g < need(o)) return; if(o.aud){ var val = offValue(o, x, g); if(val>vv){ vv = val; vb = o; } return; } var sc = offScore(o); if(sc>bs){ bs = sc; best = o; } });
+    if(vb && (!best || vv > offValue(best, x, gq(best, x)))) best = vb;      // the customer gets whichever is bigger
     if(!best) return;
     x.l.offId = best.id; x.l.offName = best.name;
     if(x.l.auto!==false){
@@ -2881,7 +2895,7 @@ function bindEvents(){
   $('#modeSel').onchange = function(){ setMode(this.value); };
   $('#bOffer').onclick = function(){ A.bill.noOffer = !A.bill.noOffer; renderBill(); setStatus(A.bill.noOffer ? 'Offers are OFF for this bill.' : 'Offers are ON for this bill.', A.bill.noOffer); focusEntry(); };
   $('#refBill').addEventListener('change', function(){ A.bill.refBill = this.value.trim(); A.bill.lines.forEach(refApply); refCust(); renderBill(); });
-  $('#custBtn').onclick = custPick; $('#custClear').onclick = function(){ setCust(null); };
+  $('#custOff').onclick = custOffersDlg; $('#custBtn').onclick = custPick; $('#custClear').onclick = function(){ setCust(null); };
   vipBind();
   $('#grid').addEventListener('click', function(e){
     var tr = e.target.closest('tr[data-i]'); if(!tr) return;
@@ -3489,7 +3503,7 @@ function offerSummary(o){
 function offerFor(o){
   var a = [];
   if(o.sup) a.push('Supplier: <b>'+esc(o.sup)+'</b>'); if(o.cat) a.push('Category: <b>'+esc(o.cat)+'</b>');
-  if(o.has) a.push('Name has: <b>'+esc(o.has)+'</b>'); if(o.skus) a.push('Items: <b>'+esc(o.skus)+'</b>');
+  if(o.has) a.push('Name has: <b>'+esc(o.has)+'</b>'); if(o.skus) a.push(o.skus==='*' ? '<b>All items</b>' : 'Items: <b>'+esc(o.skus)+'</b>');
   var n = A.catalog.filter(function(it){ return it.active && offMatch(o, it); }).length;
   return a.join('<br>')+'<br><small style="color:var(--muted)">'+n+' item'+(n===1?'':'s')+' match</small>';
 }
@@ -3497,39 +3511,71 @@ function offersRender(){
   var list = (A.offers||[]).slice().sort(function(a,b){ return (offStatus(a)==='live'?0:1)-(offStatus(b)==='live'?0:1) || String(b.from).localeCompare(String(a.from)); });
   var lbl = {live:'<span class="badge ok">running</span>', soon:'<span class="badge" style="background:#dbeafe;color:#1d4ed8">upcoming</span>', ended:'<span class="badge no">ended</span>', off:'<span class="badge no">switched off</span>'};
   $('#oBody').innerHTML = list.map(function(o, i){
-    return '<tr><td><b>'+esc(o.name)+'</b></td><td>'+offerSummary(o)+'</td><td>'+offerFor(o)+'</td><td>'+(esc(o.from)||'any time')+' &rarr; '+(esc(o.to)||'no end')+'</td>'+
+    return '<tr><td><b>'+esc(o.name)+'</b>'+audBadge(o)+'</td><td>'+offerSummary(o)+'</td><td>'+offerFor(o)+'</td><td>'+(esc(o.from)||'any time')+' &rarr; '+(esc(o.to)||'no end')+'</td>'+
       '<td>'+(o.branches && o.branches!=='ALL' ? esc(o.branches) : 'All')+'</td><td>'+lbl[offStatus(o)]+'</td>'+
-      '<td style="white-space:nowrap"><button class="b-ghost" data-oe="'+i+'">Edit</button> <button class="b-ghost" data-ot="'+i+'">'+(o.active?'Switch off':'Switch on')+'</button> <button class="b-red" data-od="'+i+'">Delete</button></td></tr>';
+      '<td style="white-space:nowrap"><button class="b-blue" data-om="'+i+'" title="E-mail this offer to VIP customers">✉ Notify</button> <button class="b-ghost" data-oe="'+i+'">Edit</button> <button class="b-ghost" data-ot="'+i+'">'+(o.active?'Switch off':'Switch on')+'</button> <button class="b-red" data-od="'+i+'">Delete</button></td></tr>';
   }).join('') || '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted)">No offers yet. Press <b>+ New offer</b>.</td></tr>';
+  $$('#oBody button[data-om]').forEach(function(b){ b.onclick = function(){ offerMailDlg(list[Number(b.dataset.om)]); }; });
   $$('#oBody button[data-oe]').forEach(function(b){ b.onclick = function(){ offerDlg(list[Number(b.dataset.oe)]); }; });
   $$('#oBody button[data-ot]').forEach(function(b){ b.onclick = function(){ var o = JSON.parse(JSON.stringify(list[Number(b.dataset.ot)])); o.active = !o.active; offerSave(o, o.active ? 'Offer switched on' : 'Offer switched off'); }; });
   $$('#oBody button[data-od]').forEach(function(b){ b.onclick = function(){ var o = list[Number(b.dataset.od)];
     askConfirm('Delete offer','Delete the offer "'+o.name+'"?\nBills already made are not changed.','Delete','Keep').then(function(y){ if(!y) return;
       postApi({action:'offer_delete', id:o.id}).then(function(r){ if(!r.ok) throw new Error(r.error||'failed'); offersChanged(r.offers); toast('Offer deleted'); }).catch(function(e){ toast('Failed: '+e.message); }); }); }; });
 }
+function audBadge(o){
+  if(!o.aud) return '';
+  if(o.aud==='ALLVIP') return '<br><span class="badge vip">👑 All VIPs</span>';
+  var n = o.aud.split(',').map(function(id){ var v = vipById(id); return v ? v.name : id; });
+  return '<br><span class="badge vip">👑 '+esc(n.slice(0,2).join(', '))+(n.length>2?' +'+(n.length-2):'')+'</span>';
+}
+function offerMailDlg(o){
+  var n = o.aud && o.aud!=='ALLVIP' ? o.aud.split(',').length : (A.vips||[]).length;
+  modal({title:'E-mail this offer', html:'<p><b>'+esc(o.name)+'</b><br>'+(o.aud && o.aud!=='ALLVIP' ? 'To the '+n+' selected VIP customer(s)' : 'To all approved VIP customers ('+n+')')+'</p>'+
+    '<label>Your message (optional)</label><textarea id="omMsg" rows="3" maxlength="500" style="width:100%" placeholder="e.g. Eid Mubarak! A special offer just for you."></textarea>'+
+    '<label class="ck" style="margin-top:8px"><input type="checkbox" id="omAgain"> Send again to customers who already got this offer</label>',
+    buttons:[{id:'no',label:'Not now'},{id:'send',label:'Send e-mail',cls:'b-green',primary:true}]}).then(function(r){
+    if(r.id!=='send') return;
+    if(!navigator.onLine) return toast('Offline - e-mail needs internet.');
+    toast('Sending e-mails…'); setStatus('Sending offer e-mails… please wait.', false);
+    postApi({action:'vip_offer_mail', id:o.id, msg:$('#omMsg',r.root).value, again:$('#omAgain',r.root).checked}).then(function(x){
+      if(!x.ok) throw new Error(x.error==='Unknown action' ? 'Update the Apps Script (Code.gs) and deploy a New version first.' : x.error);
+      setStatus('Offer e-mails sent: '+x.sent, false);
+      info('Offer e-mail', 'Sent now: '+x.sent+(x.already?'\nAlready had it: '+x.already:'')+(x.failed?'\nFailed: '+x.failed:'')+(x.left?'\nStill waiting: '+x.left+' (daily e-mail limit - press Notify again tomorrow)':''));
+    }).catch(function(e){ setStatus('E-mail failed: '+e.message, true); info('Offer e-mail', e.message); });
+  });
+}
 function offersChanged(list){
-  A.offers = list||[]; kvGet('catalog').then(function(p){ if(p){ p.offers = A.offers; return kvSet('catalog', p); } }).catch(function(){});
+  A.offers = list||[]; kvGet('catalog').then(function(p){ if(p){ p.offers = A.offers; p.voffers = []; return kvSet('catalog', p); } }).catch(function(){});
   offersRender(); renderBill();
 }
 function offerSave(o, msg){
-  return postApi({action:'offer_save', o:o}).then(function(r){ if(!r.ok) throw new Error(r.error||'failed'); offersChanged(r.offers); toast(msg||'Offer saved'); })
+  if(o.aud && !A.vipOfferOk){ info('VIP offer', 'Update the Apps Script (Code.gs), deploy a New version and press Refresh first. The VIP offer was not saved.'); return Promise.resolve(); }
+  return postApi({action:'offer_save', o:o}).then(function(r){ if(!r.ok) throw new Error(r.error||'failed');
+      var before = {}; (A.offers||[]).forEach(function(x){ before[x.id] = 1; }); offersChanged(r.offers); toast(msg||'Offer saved');
+      if(o.aud && !o.id && o.active){ var made = r.offers.filter(function(x){ return !before[x.id] && x.name===o.name; })[0]; if(made) offerMailDlg(made); } })
     .catch(function(e){ setStatus('Offer save failed: '+e.message, true); toast('Failed: '+e.message); });
 }
 function uniq(key){ var m = {}; A.catalog.forEach(function(it){ var v = String(it[key]||'').trim(); if(v) m[v.toLowerCase()] = v; }); return Object.keys(m).map(function(k){ return m[k]; }).sort(); }
-function offerDlg(o){
-  var isNew = !o; o = o || {type:'FREE', buy:2, get:1, pct:10, minq:1, from:ymd(), to:'', branches:'', ptype:'ALL', pool:false, ownoff:false, active:true, name:'', sup:'', cat:'', skus:'', has:'', gift:''};
+function offerDlg(o, preset){
+  var isNew = !o; o = o || {type:'FREE', buy:2, get:1, pct:10, minq:1, from:ymd(), to:'', branches:'', ptype:'ALL', pool:false, ownoff:false, active:true, name:'', sup:'', cat:'', skus:'', has:'', gift:'', aud:''};
+  if(preset) for(var pk in preset) o[pk] = preset[pk];
+  var allIt = o.skus==='*', audKind = !o.aud ? '' : (o.aud==='ALLVIP' ? 'ALLVIP' : 'SEL'), audSel = audKind==='SEL' ? o.aud.split(',') : [];
+  var vipList = (A.vips||[]).slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
   var brs = (A.branches||[]), sel = (o.branches && o.branches!=='ALL') ? o.branches.split(',').map(function(x){ return x.trim().toLowerCase(); }) : [];
   var dl = function(id, arr){ return '<datalist id="'+id+'">'+arr.map(function(v){ return '<option value="'+esc(v)+'">'; }).join('')+'</datalist>'; };
   modal({title: isNew ? 'New offer' : 'Edit offer', wide:true, html:
     '<div class="ofm">'+
     '<div class="ofr"><label>Offer name</label><input id="foName" maxlength="80" placeholder="e.g. Amazon Exercise Book 2+1" value="'+esc(o.name)+'"></div>'+
+    '<div class="ofr"><label>Who gets it?</label><div class="ip-seg" id="foAud"><button type="button" data-a="">Everyone</button><button type="button" data-a="ALLVIP">👑 All VIPs</button><button type="button" data-a="SEL">👑 Selected VIPs</button></div></div>'+
+    '<div id="foVipR"><input id="foVq" placeholder="Search VIP name / phone / number" style="width:100%"><div class="vchk" id="foVl">'+(vipList.map(function(v){ return '<label data-s="'+esc((v.name+' '+v.id+' '+v.phone).toLowerCase())+'"><input type="checkbox" value="'+esc(v.id)+'"'+(audSel.indexOf(v.id)>=0?' checked':'')+'> <span>'+esc(v.name)+' <small>'+esc(v.id)+' · '+esc(v.phone)+'</small></span></label>'; }).join('')||'<small>No approved VIP customers yet</small>')+'</div></div>'+
     '<div class="ofr"><label>Offer type</label><div class="ip-seg" id="foSeg"><button type="button" data-t="FREE">Buy &amp; get FREE</button><button type="button" data-t="GIFT">Buy &amp; get another item FREE</button><button type="button" data-t="PCT">% Discount</button></div></div>'+
     '<div class="ofr" id="foFree"><label>Customer buys</label><input id="foBuy" type="number" min="1" value="'+o.buy+'" style="width:80px"> <span>and gets</span> <input id="foGet" type="number" min="1" value="'+o.get+'" style="width:80px"> <span>FREE</span> <small id="foEx" style="color:var(--muted)"></small></div>'+
     '<div class="ofr" id="foGiftR"><label>FREE gift item</label><input id="foGift" list="dlSkus" value="'+esc(o.gift)+'" placeholder="item code (e.g. SOCK01)"> <small id="foGiftN" style="color:var(--muted)"></small></div>'+
     '<div class="ofr" id="foPct"><label>Discount</label><input id="foPc" type="number" min="0" max="100" step="any" value="'+o.pct+'" style="width:90px"> <span>%</span> <span style="margin-left:14px">only when buying at least</span> <input id="foMin" type="number" min="1" value="'+(o.minq||1)+'" style="width:80px"> <span>pcs</span></div>'+
     '<div class="ofc"><h4>Which items? <small>(all filled boxes must match)</small></h4>'+
+    '<label class="ck" id="foAllR" style="margin-bottom:8px"><input type="checkbox" id="foAll"'+(allIt?' checked':'')+'> All items in the shop</label>'+
     '<div class="ofg"><div><label>Supplier</label><input id="foSup" list="dlSup" value="'+esc(o.sup)+'" placeholder="any"></div><div><label>Category</label><input id="foCat" list="dlCat" value="'+esc(o.cat)+'" placeholder="any"></div>'+
-    '<div><label>Name has word(s)</label><input id="foHas" value="'+esc(o.has)+'" placeholder="e.g. small"></div><div><label>Only these item codes</label><input id="foSkus" value="'+esc(o.skus)+'" placeholder="SKU001, SKU002"></div></div>'+
+    '<div><label>Name has word(s)</label><input id="foHas" value="'+esc(o.has)+'" placeholder="e.g. small"></div><div><label>Only these item codes</label><input id="foSkus" value="'+esc(allIt?'':o.skus)+'" placeholder="SKU001, SKU002"></div></div>'+
     dl('dlSup', uniq('sup'))+dl('dlCat', uniq('cat'))+'<datalist id="dlSkus">'+A.catalog.slice(0,3000).map(function(it){ return '<option value="'+esc(it.sku)+'">'+esc(it.name)+'</option>'; }).join('')+'</datalist>'+'<div id="foCnt" class="foCnt"></div></div>'+
     '<div class="ofr"><label>From</label><input id="foFrom" type="date" value="'+esc(o.from)+'"> <span>to</span> <input id="foTo" type="date" value="'+esc(o.to)+'"> <small style="color:var(--muted)">empty = no limit</small></div>'+
     '<div class="ofr"><label>Branches</label><span id="foBr">'+(brs.map(function(b){ return '<label class="ck"><input type="checkbox" value="'+esc(b.Branch_ID)+'"'+(sel.indexOf(b.Branch_ID.toLowerCase())>=0?' checked':'')+'> '+esc(b.Branch_ID)+'</label>'; }).join('')||'')+'</span> <small style="color:var(--muted)">none ticked = all branches</small></div>'+
@@ -3542,7 +3588,8 @@ function offerDlg(o){
     buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:isNew?'Create offer':'Save',cls:'b-green',primary:true,validate:function(root){
       var q = function(id){ return $('#'+id, root); }, err = '', t = q('foSeg').dataset.t;
       if(!q('foName').value.trim()) err = 'Give the offer a name';
-      else if(!q('foSup').value.trim() && !q('foCat').value.trim() && !q('foHas').value.trim() && !q('foSkus').value.trim()) err = 'Choose which items: Supplier, Category, name word or item codes';
+      else if(q('foAud').dataset.a==='SEL' && !$$('#foVl input:checked', root).length) err = 'Tick at least one VIP customer';
+      else if(!(q('foAll').checked && q('foAud').dataset.a) && !q('foSup').value.trim() && !q('foCat').value.trim() && !q('foHas').value.trim() && !q('foSkus').value.trim()) err = 'Choose which items: Supplier, Category, name word or item codes';
       else if((t==='FREE' || t==='GIFT') && !(Number(q('foBuy').value)>=1 && Number(q('foGet').value)>=1)) err = 'Buy and FREE quantities must be 1 or more';
       else if(t==='GIFT' && !A.bySku[q('foGift').value.trim().toLowerCase()]) err = 'The FREE gift item code was not found in the catalog';
       else if(t==='PCT' && !(Number(q('foPc').value)>0 && Number(q('foPc').value)<=100)) err = 'Discount % must be between 1 and 100';
@@ -3551,7 +3598,8 @@ function offerDlg(o){
     }}],
     onOpen:function(root){
       var q = function(id){ return $('#'+id, root); }, seg = q('foSeg');
-      var cur = function(){ return {type:seg.dataset.t, sup:q('foSup').value.trim(), cat:q('foCat').value.trim(), has:q('foHas').value.trim(), skus:q('foSkus').value.trim(), buy:Number(q('foBuy').value)||0, get:Number(q('foGet').value)||0}; };
+      var all = function(){ return q('foAll').checked && !!q('foAud').dataset.a; };
+      var cur = function(){ var a = all(); return {type:seg.dataset.t, sup:a?'':q('foSup').value.trim(), cat:a?'':q('foCat').value.trim(), has:a?'':q('foHas').value.trim(), skus:a?'*':q('foSkus').value.trim(), buy:Number(q('foBuy').value)||0, get:Number(q('foGet').value)||0}; };
       var simFill = function(){
         var c = cur(), any = c.sup||c.cat||c.has||c.skus, ms = any ? A.catalog.filter(function(it){ return it.active && offMatch(c, it); }).slice(0,30) : [], sel = q('foSimIt'), old = sel.value;
         sel.innerHTML = ms.map(function(it){ return '<option value="'+esc(it.sku)+'">'+esc(it.name)+' ('+n2(it.retail)+')</option>'; }).join('') || '<option value="">(choose items above first)</option>'; if(old) sel.value = old;
@@ -3569,7 +3617,13 @@ function offerDlg(o){
         } finally { A.offers = save; }
       };
       q('foSimIt').addEventListener('change', sim); q('foSimQ').addEventListener('input', sim);
+      var audUi = function(){
+        var a = q('foAud').dataset.a; $$('#foAud button', root).forEach(function(b){ b.classList.toggle('on', b.dataset.a===a); });
+        q('foVipR').style.display = a==='SEL' ? '' : 'none'; q('foAllR').style.display = a ? '' : 'none';
+        ['foSup','foCat','foHas','foSkus'].forEach(function(id){ q(id).disabled = all(); });
+      };
       var upd = function(){
+        audUi();
         var c = cur(); $$('button', seg).forEach(function(b){ b.classList.toggle('on', b.dataset.t===c.type); });
         var nf = c.type==='PCT'; q('foFree').style.display = nf ? 'none' : ''; q('foPct').style.display = nf ? '' : 'none'; q('foPoolR').style.display = nf ? 'none' : ''; q('foOwnR').style.display = nf ? 'none' : ''; q('foGiftR').style.display = c.type==='GIFT' ? '' : 'none';
         if(c.type==='FREE' && c.buy>=1 && c.get>=1){ var g = c.buy+c.get; q('foEx').textContent = 'e.g. '+(g*4)+' pcs -> pay '+(c.buy*4)+', '+(c.get*4)+' free'; } else if(c.type==='GIFT' && c.buy>=1 && c.get>=1) q('foEx').textContent = 'e.g. buy '+(c.buy*2)+' -> '+(c.get*2)+' gift(s) free'; else q('foEx').textContent = '';
@@ -3578,6 +3632,10 @@ function offerDlg(o){
         var any = c.sup||c.cat||c.has||c.skus, n = any ? A.catalog.filter(function(it){ return it.active && offMatch(c, it); }).length : 0;
         q('foCnt').innerHTML = any ? (n ? '<b>'+n+'</b> item'+(n===1?'':'s')+' match: <span>'+A.catalog.filter(function(it){ return it.active && offMatch(c, it); }).slice(0,6).map(function(it){ return esc(it.name); }).join(', ')+(n>6?' ...':'')+'</span>' : '<span style="color:var(--red)">No item matches yet - check Supplier / Category on the items.</span>') : '';
       };
+      q('foAud').dataset.a = audKind;
+      $$('#foAud button', root).forEach(function(b){ b.onclick = function(){ q('foAud').dataset.a = b.dataset.a; upd(); }; });
+      q('foAll').addEventListener('change', upd);
+      q('foVq').addEventListener('input', function(){ var t = this.value.trim().toLowerCase(); $$('#foVl label', root).forEach(function(l){ l.style.display = !t || l.dataset.s.indexOf(t)>=0 ? '' : 'none'; }); });
       q('foOwn').addEventListener('change', sim); q('foPool').addEventListener('change', sim);
       seg.dataset.t = o.type; q('foPt').value = o.ptype||'ALL'; q('foOwn').checked = !!o.ownoff; q('foPool').checked = !!o.pool; q('foAct').checked = o.active!==false;
       $$('button', seg).forEach(function(b){ b.onclick = function(){ seg.dataset.t = b.dataset.t; upd(); }; });
@@ -3587,11 +3645,13 @@ function offerDlg(o){
   }).then(function(r){
     if(r.id!=='ok') return; var q = function(id){ return $('#'+id, r.root); };
     var br = $$('#foBr input:checked', r.root).map(function(c){ return c.value; });
-    var rec = {id:isNew?'':o.id, name:q('foName').value.trim(), type:q('foSeg').dataset.t, sup:q('foSup').value.trim(), cat:q('foCat').value.trim(), has:q('foHas').value.trim(), skus:q('foSkus').value.trim(),
+    var ak = q('foAud').dataset.a, every = !!ak && q('foAll').checked;
+    var aud = ak==='SEL' ? $$('#foVl input:checked', r.root).map(function(c){ return c.value; }).join(',') : ak;
+    var rec = {id:isNew?'':o.id, aud:aud, name:q('foName').value.trim(), type:q('foSeg').dataset.t, sup:every?'':q('foSup').value.trim(), cat:every?'':q('foCat').value.trim(), has:every?'':q('foHas').value.trim(), skus:every?'*':q('foSkus').value.trim(),
       buy:Number(q('foBuy').value)||0, get:Number(q('foGet').value)||0, pct:Number(q('foPc').value)||0, minq:Number(q('foMin').value)||1, from:q('foFrom').value, to:q('foTo').value,
       branches:br.join(','), ptype:q('foPt').value, pool:q('foPool').checked, ownoff:q('foOwn').checked, active:q('foAct').checked, gift:q('foGift').value.trim()};
     var clash = (A.offers||[]).filter(function(x){
-      if(x.id===rec.id || !x.active) return false;
+      if(x.id===rec.id || !x.active || rec.aud || x.aud) return false;      // VIP offers: the bigger saving wins by itself
       var f1 = rec.from||'0000', t1 = rec.to||'9999', f2 = x.from||'0000', t2 = x.to||'9999'; if(t1<f2 || t2<f1) return false;
       return A.catalog.some(function(it){ return it.active && offMatch(rec, it) && offMatch(x, it); });
     });
@@ -3717,11 +3777,22 @@ function vipPoints(b, grand){
   return rnd2(grand * vipStats(b.custId).rate / 1000);
 }
 function refCust(){ var o = refBillOf(A.bill); if(o && o.cust_id){ A.bill.custId = o.cust_id; A.bill.custName = o.cust_name; } }
-function setCust(v){ A.bill.custId = v ? v.id : ''; A.bill.custName = v ? v.name : ''; renderBill(); setStatus(v ? 'VIP customer: '+v.name+' ('+v.id+')' : 'Walk-in customer.', false); focusEntry(); }
+function custOffers(){ var b = A.bill; if(!b.custId || b.mode==='Return') return []; return (A.offers||[]).filter(function(o){ return o.aud && offActive(o, b.mode, b.custId); }); }
+function custOffersDlg(){
+  var l = custOffers(); if(!l.length) return;
+  modal({title:'VIP offers for '+A.bill.custName, html:l.map(function(o){ return '<div class="ofc" style="margin-bottom:8px"><b>'+esc(o.name)+'</b><div>'+offerSummary(o)+'</div><small>'+offerItems(o)+(o.to?' · until '+esc(o.to):'')+'</small></div>'; }).join(''), buttons:[{id:'ok',label:'OK',primary:true}]});
+}
+function offerItems(o){ return o.skus==='*' ? 'All items' : [o.sup, o.cat, o.has, o.skus].filter(Boolean).map(esc).join(' · '); }
+function setCust(v){
+  A.bill.custId = v ? v.id : ''; A.bill.custName = v ? v.name : ''; renderBill();
+  var of = custOffers(); if(v && of.length) toast('🎁 '+of.length+' VIP offer'+(of.length>1?'s':'')+' for '+v.name);
+  setStatus(v ? 'VIP customer: '+v.name+' ('+v.id+')'+(of.length ? ' · Offers: '+of.map(function(o){ return o.name; }).join(', ') : '') : 'Walk-in customer.', false); focusEntry();
+}
 function renderCust(){
   var b = A.bill, on = !!b.custId;
   $('#custBar').classList.toggle('on', on); $('#custClear').classList.toggle('hidden', !on);
-  if(!on){ $('#custTxt').textContent = 'Walk-in customer'; $('#custInfo').textContent = ''; return; }
+  if(!on){ $('#custTxt').textContent = 'Walk-in customer'; $('#custInfo').textContent = ''; $('#custOff').classList.add('hidden'); return; }
+  var nof = custOffers().length; $('#custOff').classList.toggle('hidden', !nof); $('#custOff').textContent = '🎁 '+nof+' offer'+(nof>1?'s':'');
   var st = vipStats(b.custId), add = b.lines.length ? vipPoints(b, calcTotals(b).grand) : 0;
   $('#custTxt').textContent = b.custName+' · '+b.custId;
   $('#custInfo').textContent = st.tier+' · '+n2(st.points)+' pts'+(add ? '  ('+(add>0?'+':'')+n2(add)+' this bill)' : '');
@@ -3917,11 +3988,12 @@ function vipView(v){
       (bills.map(function(b){ return '<tr><td>'+esc(b.bill_no)+(b.type==='RETURN'?' (return)':'')+'</td><td>'+esc(b.created)+'</td><td>'+esc(b.branch)+'</td><td class="num">'+money(b.total)+'</td><td class="num">'+n2(b.points)+'</td></tr>'; }).join('') || '<tr><td colspan="5">-</td></tr>')+'</tbody></table>';
     var det = '<div class="vDet"><span>Status</span><b>'+esc(v.status)+'</b><span>Phone</span><b>'+esc(v.phone)+'</b><span>NIC</span><b>'+esc(v.nic)+'</b><span>Email</span><b>'+esc(v.email)+'</b><span>Address</span><b>'+esc(v.address)+'</b><span>Total</span><b>'+money(v.total)+' · '+n2(v.points)+' points</b></div>';
     var btns = [{id:'close',label:'Close',primary:true},{id:'del',label:'Delete',cls:'b-red'},{id:'print',label:'Print',cls:'b-teal'}];
-    if(v.status==='Approved'){ btns.splice(1,0,{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'mail',label:'Send e-mail again'}); }
+    if(v.status==='Approved'){ btns.splice(1,0,{id:'offer',label:'🎁 Offer',cls:'b-purple'},{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'mail',label:'Send e-mail again'}); }
     else btns.splice(1,0,{id:'ok',label:'Approve',cls:'b-green'});
     modal({title:v.name+' · '+v.id, wide:true, html:'<div style="max-height:56vh;overflow:auto">'+det+tbl+'</div>', buttons:btns}).then(function(x){
       if(x.id==='print') printHtml('<h2>'+esc(v.name)+' ('+esc(v.id)+')</h2><p>'+esc(v.phone)+'</p>'+tbl, 'A4');
       if(x.id==='wa') vipWa(v);
+      if(x.id==='offer') refreshCatalog(true).then(function(){ offerDlg(null, {aud:v.id, type:'PCT', name:'Special offer - '+v.name, skus:'*'}); });
       if(x.id==='ok') vipDecide(v, true);
       if(x.id==='mail') vipCall({action:'vip_notify', id:v.id}, function(y){ vipTake(y); toast('E-mail sent'); });
       if(x.id==='del') askConfirm('Delete VIP customer','Delete '+v.name+' ('+v.id+') permanently?\nOld bills stay in the sales records.','Delete','Keep').then(function(y){ if(y) vipCall({action:'vip_delete', id:v.id}, function(z){ vipTake(z); refreshCatalog(true); toast('Deleted'); }); });
