@@ -400,6 +400,50 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .stabs button svg{width:17px;height:17px}
 .stabs button.on{background:#4f46e5;color:#fff;box-shadow:0 3px 10px rgba(79,70,229,.35)}
 
+/* ---- VIP ---- */
+#custBar{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-width:0}
+#custBtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border:1px dashed var(--line);padding:5px 12px;max-width:100%;overflow:hidden}
+#custTxt{overflow:hidden;text-overflow:ellipsis}
+#custBtn .cr{filter:grayscale(1);opacity:.55} #custBtn .ca{color:var(--muted)}
+#custBar.on #custBtn{background:linear-gradient(135deg,#0f1b33,#1d2d52);color:#f3dc9b;border:1px solid #c9a34e}
+#custBar.on #custBtn .cr{filter:none;opacity:1} #custBar.on #custBtn .ca{color:#f3dc9b}
+#custInfo{font-size:12.5px;font-weight:700;color:#7a5c12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#custClear{background:#fee2e2;color:var(--red);padding:5px 10px}
+.pick{max-height:46vh;overflow:auto;margin-top:8px}
+.pick button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin-bottom:6px;white-space:normal}
+.pick button:hover,.pick button.first{border-color:#c9a34e;background:#fdf8ec}
+.pick small{display:block;color:var(--muted);font-weight:500}
+.pick .rt{text-align:right;flex:none}
+.vipHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#0f1b33,#1d2d52);color:#fff;border-radius:16px;padding:14px 18px;border-bottom:3px solid #c9a34e}
+.vipTitle{display:flex;align-items:center;gap:12px}.vipTitle>span{font-size:30px}.vipTitle b{font-size:19px;color:#f3dc9b;display:block}.vipTitle small{color:#cbd5e1}
+.vipActs{display:flex;flex-wrap:wrap;gap:8px}
+button.vipGold{background:linear-gradient(135deg,#f3dc9b,#c9a34e);color:#0f1b33}
+.vipKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.vipKpis div{background:#fff;border:1px solid var(--line);border-left:4px solid #c9a34e;border-radius:12px;padding:10px 14px;color:var(--muted);font-size:12.5px;font-weight:700}
+.vipKpis b{display:block;font-size:21px;color:#0f1b33}
+.vipTabs i{font-style:normal;background:var(--red);color:#fff;border-radius:99px;padding:0 7px;font-size:11.5px}.vipTabs i:empty{display:none}
+.tier{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:800;background:#e2e8f0;color:#334155}
+.tier.Gold{background:#fde68a;color:#78350f}.tier.Platinum{background:#0f1b33;color:#f3dc9b}
+.vipCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.vipCards .card{border-top:4px solid #c9a34e}.vipCards p{margin:4px 0;font-size:13px;overflow-wrap:anywhere}
+.vScroll{overflow:auto}.vScroll th{position:static}
+.vDet{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px;margin-bottom:10px;overflow-wrap:anywhere}.vDet span{color:var(--muted)}
+/* ---- public VIP registration form ---- */
+#vipPub{position:fixed;inset:0;z-index:600;overflow:auto;background:linear-gradient(160deg,#0f1b33,#1b2a4a);display:flex;padding:18px 14px}
+#vipPub .vbox{margin:auto;width:100%;max-width:440px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#vipPub .vtop{background:#0f1b33;color:#f3dc9b;text-align:center;padding:20px 16px;border-bottom:4px solid #c9a34e;position:relative}
+#vipPub .vtop div{font-size:34px}#vipPub .vtop h2{margin:4px 0 0;font-size:21px}#vipPub .vtop small{color:#cbd5e1}
+#vipPub .vin{padding:18px 20px 22px}
+#vipPub label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px;color:#0f1b33}
+#vipPub input,#vipPub textarea{width:100%;font-size:16px}
+#vipPub .vgo{width:100%;margin-top:16px;padding:13px;font-size:16px;background:linear-gradient(135deg,#f3dc9b,#c9a34e);color:#0f1b33}
+#vipPub .vlink{background:none;color:#1d2d52;text-decoration:underline;padding:8px}
+#vipPub .verr{color:var(--red);font-weight:700;min-height:20px;margin-top:8px;text-align:center}
+#vipPub .vx{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.15);color:#fff;padding:5px 11px}
+#vipPub #vOtp{text-align:center;font-size:26px;letter-spacing:8px}
+@media (min-width:701px){ #nav button[data-v=vip]::before{content:"\1F451  "} }
+@media (max-width:700px){ #nav button[data-v=vip]::before{content:"\1F451"} }
+
 /* ---- tender dialog ---- */
 .tdHead{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#059669,#16a34a 60%,#22c55e);color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 8px 20px rgba(5,150,105,.35)}
 .tdHead.ret{background:linear-gradient(135deg,#be123c,#e11d48)}
@@ -790,6 +834,7 @@ td.pm{white-space:nowrap}
       <button data-v="hist">History</button>
       <button data-v="rep">My Report</button>
       <button data-v="dash" class="adminOnly">Dashboard</button>
+      <button data-v="vip" class="adminOnly">VIP</button>
       <button data-v="set">Settings</button>
     </div>
     <span class="spacer"></span>
@@ -809,6 +854,7 @@ td.pm{white-space:nowrap}
   <div class="view" id="v-bill">
     <div>
       <div class="card">
+        <div id="custBar"><button type="button" id="custBtn" title="Choose a VIP customer for this bill"><span class="cr">👑</span><span id="custTxt">Walk-in customer</span><span class="ca">▾</span></button><span id="custInfo"></span><button type="button" id="custClear" class="hidden" title="Back to walk-in">✕</button></div>
         <div class="entryRow">
           <select id="modeSel" title="Bill mode"><option>Retail</option><option>Wholesale</option><option>Return</option></select>
           <input id="refBill" class="hidden" placeholder="Original bill no. (optional)" autocomplete="off" style="width:176px"><input id="entry" autocomplete="off" placeholder="Scan barcode / type code + Enter   (F4 = search by name · 5*code = qty 5)">
@@ -1002,6 +1048,17 @@ td.pm{white-space:nowrap}
   </div>
 
   <!-- ================= USERS (admin) ================= -->
+  <!-- ================= VIP CUSTOMERS (admin) ================= -->
+  <div class="view hidden" id="v-vip">
+    <div class="vipHead">
+      <div class="vipTitle"><span>👑</span><div><b>VIP Customers</b><small>Registration · approval · purchases · points</small></div></div>
+      <div class="vipActs"><button id="vReg" class="vipGold">+ Register customer</button><button id="vLink" class="b-ghost">🔗 Form link</button><button id="vSet" class="b-ghost">⚙ Points</button><button id="vRef" class="b-ghost">⟳ Refresh</button></div>
+    </div>
+    <div class="vipKpis" id="vKpis"></div>
+    <div class="stabs vipTabs"><button type="button" data-vt="list" class="on">Customers</button><button type="button" data-vt="pend">Waiting approval <i id="vPendN"></i></button><button type="button" data-vt="month">Monthly report</button></div>
+    <div id="vBody"></div>
+  </div>
+
   <div class="view hidden" id="v-users">
     <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button></div>
         <div class="toolbar">
@@ -1289,7 +1346,7 @@ function stockOf(sku){ return A.stock[sku] || 0; }
 function applyCatalogPayload(p){
   indexCatalog(p.catalog || []);
   A.settings = p.settings || {};
-  A.catTs = p.ts || null; A.offers = p.offers || []; A.dangerSet = !!p.danger_set;
+  A.catTs = p.ts || null; A.offers = p.offers || []; A.dangerSet = !!p.danger_set; A.vips = p.vips || [];
   if(p.branches && p.branches.length) A.branches = p.branches;
   recomputeStock(); renderBranchSel(); renderChips();
 }
@@ -1333,7 +1390,7 @@ function saveDraft(){
   var b = A.bill, db = A.db;
   try{
     var t = db.transaction('kv','readwrite'), st = t.objectStore('kv');
-    if(b.lines.length) st.put({k:'draft', v:{mode:b.mode, discPct:b.discPct, noOffer:!!b.noOffer, refBill:b.refBill||'', lines:JSON.parse(JSON.stringify(b.lines)), at:ymd()+' '+hms()}}); else st.delete('draft');
+    if(b.lines.length) st.put({k:'draft', v:{mode:b.mode, discPct:b.discPct, noOffer:!!b.noOffer, refBill:b.refBill||'', custId:b.custId||'', custName:b.custName||'', lines:JSON.parse(JSON.stringify(b.lines)), at:ymd()+' '+hms()}}); else st.delete('draft');
   }catch(e){}
 }
 function draftToHold(){
@@ -1341,12 +1398,12 @@ function draftToHold(){
     if(!d || !d.lines || !d.lines.length) return null;
     return kvGet('holdSeq').then(function(n){
       n = (n||0)+1; var no = 'HLD-'+pad(n,5);
-      var h = {hold_no:no, created:d.at||(ymd()+' '+hms()), mode:d.mode, discPct:d.discPct, noOffer:!!d.noOffer, refBill:d.refBill||'', lines:d.lines};
+      var h = {hold_no:no, created:d.at||(ymd()+' '+hms()), mode:d.mode, discPct:d.discPct, noOffer:!!d.noOffer, refBill:d.refBill||'', custId:d.custId||'', custName:d.custName||'', lines:d.lines};
       return dbTx(['held','kv'],'readwrite',function(t){ t.objectStore('held').put(h); t.objectStore('kv').put({k:'holdSeq', v:n}); t.objectStore('kv').delete('draft'); }).then(function(){ A.held.push(h); return no; });
     });
   });
 }
-function newBill(mode){ return {mode:mode||'Retail', discPct:0, lines:[], noOffer:false, refBill:''}; }
+function newBill(mode){ return {mode:mode||'Retail', discPct:0, lines:[], noOffer:false, refBill:'', custId:'', custName:''}; }
 /* =====================================================================
    SEASON OFFERS  (free items / % discount between two dates - set by the admin)
    ===================================================================== */
@@ -1703,6 +1760,7 @@ function renderBill(){
   $('#grandLbl').textContent = b.mode==='Return' ? 'Refund / credit' : 'Grand total';
   $('#bTender').textContent = ''; $('#bTender').innerHTML = (b.mode==='Return'?'REFUND':'TENDER')+' <small style="font-size:12px;opacity:.85">Ctrl+Enter</small>';
   $('#mTot').textContent = n2(t.grand); $('#mLbl').textContent = (b.mode==='Return'?'Refund':'Total')+' · '+b.lines.length+' item'+(b.lines.length===1?'':'s'); $('#mTender').textContent = b.mode==='Return'?'REFUND':'TENDER';
+  renderCust();
   showLine(A.lastLine);
   var sel = $('#grid tr.sel'); if(sel) sel.scrollIntoView({block:'nearest'});
   if(b.lines.length && A.lastLine===b.lines.length-1){ var gw = $('.gridWrap'); if(gw) gw.scrollTop = 0; }
@@ -2284,7 +2342,7 @@ function holdBill(){
   var b = A.bill; if(!b.lines.length){ setStatus('Bill is empty - nothing to hold.', true); return Promise.resolve(); }
   return kvGet('holdSeq').then(function(n){
     n = (n||0)+1; var no = 'HLD-'+pad(n,5);
-    var h = {hold_no:no, created:ymd()+' '+hms(), mode:b.mode, discPct:b.discPct, noOffer:!!b.noOffer, refBill:b.refBill||'', lines:JSON.parse(JSON.stringify(b.lines))};
+    var h = {hold_no:no, created:ymd()+' '+hms(), mode:b.mode, discPct:b.discPct, noOffer:!!b.noOffer, refBill:b.refBill||'', custId:b.custId||'', custName:b.custName||'', lines:JSON.parse(JSON.stringify(b.lines))};
     return dbTx(['held','kv'],'readwrite',function(t){ t.objectStore('held').put(h); t.objectStore('kv').put({k:'holdSeq', v:n}); }).then(function(){
       A.held.push(h); resetBill(); renderChips(); setStatus('Bill held as '+no+'. Use Recall to resume it.', false);
     });
@@ -2312,7 +2370,7 @@ function recallDlg(){
 function recallHeld(i){
   var h = A.held[i]; if(!h) return;
   var go = function(){
-    A.bill = {mode:h.mode, discPct:h.discPct, noOffer:!!h.noOffer, refBill:h.refBill||'', lines:JSON.parse(JSON.stringify(h.lines))};
+    A.bill = {mode:h.mode, discPct:h.discPct, noOffer:!!h.noOffer, refBill:h.refBill||'', custId:h.custId||'', custName:h.custName||'', lines:JSON.parse(JSON.stringify(h.lines))};
     A.lastLine = A.bill.lines.length-1; $('#modeSel').value = h.mode; $('#billDisc').value = h.discPct; renderBill();
     dbTx('held','readwrite',function(t){ t.objectStore('held').delete(h.hold_no); }).then(function(){ A.held = A.held.filter(function(x){ return x!==h; }); renderChips(); setStatus('Recalled '+h.hold_no+'.', false); });
   };
@@ -2381,6 +2439,7 @@ function snapshot(b, tendered, change, id, no, pay){
     date:ymd(now), created:ymd(now)+' '+hms(now), type:b.mode==='Return'?'RETURN':'SALE', mode:b.mode,
     subtotal:t.sub, bill_disc_pct:b.discPct, discount_amt:t.disc, tax_amt:t.tax, total:t.grand,
     tendered:tendered||0, change:change||0, cashier:(A.session ? A.session.name : ''), cashier_id:(A.session ? A.session.user : ''), pay:pay||'CASH', incl:incl,
+    cust_id:b.custId||'', cust_name:b.custId ? (b.custName||'') : '', points:vipPoints(b, t.grand),
     items:(function(){
       var out = [], n = 0;
       b.lines.forEach(function(l){
@@ -2442,7 +2501,7 @@ function receiptHTML(s, paper){
   if(paper==='A4'){
     var rows = s.items.map(function(l,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(l.name)+'<div style="color:#666;font-size:11px">'+esc(l.sku)+'</div></td><td style="text-align:right">'+l.qty+'</td><td style="text-align:right">'+n2(l.price)+'</td><td style="text-align:right">'+(sdTxt(l)||'')+'</td><td style="text-align:right">'+n2(l.line_total)+'</td></tr>'; }).join('');
     return '<div style="display:flex;justify-content:space-between"><div><div style="font-size:26px;font-weight:800;color:#312e81">'+title+'</div><div>'+addr+'</div><div>'+ph+'</div><div style="margin-top:2px">Branch: '+esc(s.branch_name)+'</div></div>'+
-      '<div style="text-align:right"><div style="font-size:22px;font-weight:800">'+(isRet?'CREDIT NOTE':'INVOICE')+'</div><div>No: <b>'+esc(s.bill_no)+'</b></div><div>Date: '+esc(s.created)+'</div><div>Mode: '+esc(s.mode)+'</div>'+(s.cashier?'<div>Cashier: '+esc(s.cashier)+'</div>':'')+'</div></div>'+
+      '<div style="text-align:right"><div style="font-size:22px;font-weight:800">'+(isRet?'CREDIT NOTE':'INVOICE')+'</div><div>No: <b>'+esc(s.bill_no)+'</b></div><div>Date: '+esc(s.created)+'</div><div>Mode: '+esc(s.mode)+'</div>'+(s.cashier?'<div>Cashier: '+esc(s.cashier)+'</div>':'')+(s.cust_id?'<div>VIP: <b>'+esc(s.cust_name)+'</b> ('+esc(s.cust_id)+')</div><div>VIP points: '+n2(s.points||0)+'</div>':'')+'</div></div>'+
       '<table><thead><tr><th>#</th><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Disc</th><th style="text-align:right">Total ('+esc(sym.trim())+')</th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<div class="tl"><div><span>Subtotal</span><span>'+n2(s.subtotal)+'</span></div>'+(s.discount_amt?'<div><span>Discount '+s.bill_disc_pct+'%</span><span>-'+n2(s.discount_amt)+'</span></div>':'')+
       '<div><span>'+(inc?'Tax included':'Tax')+'</span><span>'+n2(s.tax_amt)+'</span></div><div class="g"><span>'+(isRet?'REFUND':'TOTAL')+'</span><span>'+m(s.total)+'</span></div>'+
@@ -2451,7 +2510,7 @@ function receiptHTML(s, paper){
   }
   var h = '<div class="c sh">'+title+'</div>'+(addr?'<div class="c">'+addr+'</div>':'')+(ph?'<div class="c">'+ph+'</div>':'')+
     '<div class="c">'+esc(s.branch_name)+'</div><hr>'+
-    '<div>'+(isRet?'CREDIT NOTE ':'Bill ')+'<b>'+esc(s.bill_no)+'</b></div><div>'+esc(s.created)+'  ('+esc(s.mode)+')</div>'+(s.cashier?'<div>Cashier: '+esc(s.cashier)+'</div>':'')+'<hr>';
+    '<div>'+(isRet?'CREDIT NOTE ':'Bill ')+'<b>'+esc(s.bill_no)+'</b></div><div>'+esc(s.created)+'  ('+esc(s.mode)+')</div>'+(s.cashier?'<div>Cashier: '+esc(s.cashier)+'</div>':'')+(s.cust_id?'<div>VIP: <b>'+esc(s.cust_name)+'</b> ('+esc(s.cust_id)+')</div>':'')+'<hr>';
   s.items.forEach(function(l){
     h += '<div class="it">'+esc(l.name)+'</div><div class="ln"><span>'+l.qty+' x '+n2(l.price)+(sdTxt(l)?'  '+sdTxt(l):'')+'</span><span>'+n2(l.line_total)+'</span></div>';
   });
@@ -2463,6 +2522,7 @@ function receiptHTML(s, paper){
   if(isRet && s.ref_bill) h += '<div class="ln"><span>Original bill</span><span>'+esc(s.ref_bill)+'</span></div>';
   h += '<div class="ln"><span>'+(isRet?'Refund by':'Paid by')+'</span><span>'+esc(PAYN[s.pay||'CASH'])+'</span></div>';
   if(!isRet && (s.pay||'CASH')==='CASH') h += '<div class="ln"><span>Tendered</span><span>'+n2(s.tendered)+'</span></div><div class="ln"><span>Change</span><span>'+n2(s.change)+'</span></div>';
+  if(s.cust_id) h += '<div class="ln"><span>'+(s.points<0?'VIP points removed':'VIP points earned')+'</span><span>'+n2(Math.abs(s.points||0))+'</span></div>';
   h += '<hr><div class="c">'+foot+'</div><div class="c" style="margin-top:6px">.</div>';
   return h;
 }
@@ -2536,7 +2596,7 @@ function renderHistory(){
   var list = A.bills.filter(function(b){
     if(f && b.date < f) return false; if(t && b.date > t) return false;
     if(sy==='p' && b.synced) return false; if(sy==='s' && !b.synced) return false;
-    if(q){ var hay = (b.bill_no+' '+b.bill_id+' '+b.items.map(function(l){ return l.name+' '+l.sku; }).join(' ')).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+    if(q){ var hay = (b.bill_no+' '+b.bill_id+' '+(b.cust_id||'')+' '+(b.cust_name||'')+' '+b.items.map(function(l){ return l.name+' '+l.sku; }).join(' ')).toLowerCase(); if(hay.indexOf(q)<0) return false; }
     return true;
   }).sort(function(a,b){ return a.created < b.created ? 1 : -1; });
   var sales = 0, rets = 0, cnt = 0;
@@ -2567,10 +2627,10 @@ function download(name, text, mime){
 }
 function csvCell(v){ v = String(v==null?'':v); return /[",\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
 function billsCsv(list){
-  var head = ['Bill_No','Bill_ID','Date','DateTime','Type','Mode','Subtotal','BillDisc_Pct','Discount_Amt','Tax_Amt','Total','Tendered','Change','Cashier','Pay_Method','Synced','Line','SKU','Item_Name','Qty','Unit_Price','Disc_Pct','Tax_Pct','Line_Total','Disc_Type','Disc_Value'];
+  var head = ['Bill_No','Bill_ID','Date','DateTime','Type','Mode','Subtotal','BillDisc_Pct','Discount_Amt','Tax_Amt','Total','Tendered','Change','Cashier','Pay_Method','Synced','Line','SKU','Item_Name','Qty','Unit_Price','Disc_Pct','Tax_Pct','Line_Total','Disc_Type','Disc_Value','VIP_No','VIP_Name','VIP_Points'];
   var out = [head.join(',')];
   list.forEach(function(b){ b.items.forEach(function(l){
-    out.push([b.bill_no,b.bill_id,b.date,b.created,b.type,b.mode,b.subtotal,b.bill_disc_pct,b.discount_amt,b.tax_amt,b.total,b.tendered,b.change,b.cashier,b.pay||'CASH',b.synced?'Y':'N',l.line,l.sku,l.name,l.qty,l.price,l.disc_pct,l.tax_pct,l.line_total,l.disc_type||'P',l.disc_val!=null?l.disc_val:l.disc_pct].map(csvCell).join(','));
+    out.push([b.bill_no,b.bill_id,b.date,b.created,b.type,b.mode,b.subtotal,b.bill_disc_pct,b.discount_amt,b.tax_amt,b.total,b.tendered,b.change,b.cashier,b.pay||'CASH',b.synced?'Y':'N',l.line,l.sku,l.name,l.qty,l.price,l.disc_pct,l.tax_pct,l.line_total,l.disc_type||'P',l.disc_val!=null?l.disc_val:l.disc_pct,b.cust_id||'',b.cust_name||'',b.cust_id?b.points:''].map(csvCell).join(','));
   }); });
   return '\ufeff'+out.join('\r\n');
 }
@@ -2777,16 +2837,16 @@ function testConnection(){
    NAVIGATION + EVENTS
    ===================================================================== */
 function showView(v){
-  if((v==='dash' || v==='users' || v==='backup' || v==='offers') && !isAdmin()) v = 'bill';
-  ['bill','hist','rep','backup','set','dash','users','offers'].forEach(function(n){ $('#v-'+n).classList.toggle('hidden', n!==v); });
+  if((v==='dash' || v==='users' || v==='backup' || v==='offers' || v==='vip') && !isAdmin()) v = 'bill';
+  ['bill','hist','rep','backup','set','dash','users','offers','vip'].forEach(function(n){ $('#v-'+n).classList.toggle('hidden', n!==v); });
   $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v || (b.dataset.v==='set' && (v==='users'||v==='backup'||v==='offers'))); });
-  $$('.stabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.s===v); });
+  $$('.stabs button[data-s]').forEach(function(b){ b.classList.toggle('on', b.dataset.s===v); });
   $('#mBar').classList.toggle('hidden', v!=='bill'); document.body.classList.toggle('onbill', v==='bill');
-  if(v==='dash') admLoad(); if(v==='users') usersLoad(); if(v==='offers') offersRender(); if(v==='hist') renderHistory(); if(v==='rep') repInit(); if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
+  if(v==='dash') admLoad(); if(v==='vip') vipLoad(); if(v==='users') usersLoad(); if(v==='offers') offersRender(); if(v==='hist') renderHistory(); if(v==='rep') repInit(); if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
 }
 function bindEvents(){
   $$('#nav button').forEach(function(b){ b.onclick = function(){ showView(b.dataset.v); }; });
-  $$('.stabs button').forEach(function(b){ b.onclick = function(){ showView(b.dataset.s); }; });
+  $$('.stabs button[data-s]').forEach(function(b){ b.onclick = function(){ showView(b.dataset.s); }; });
   $('#oAdd').onclick = function(){ offerDlg(null); }; $('#oRefresh').onclick = function(){ refreshCatalog(false).then(offersRender); };
   var en = $('#entry');
   en.addEventListener('input', ddUpdate);
@@ -2820,7 +2880,9 @@ function bindEvents(){
   $('#btnEditItem').onclick = function(){ var l = A.bill.lines[A.lastLine], it = l && A.bySku[l.sku.toLowerCase()]; if(it) itemDlg(it); };
   $('#modeSel').onchange = function(){ setMode(this.value); };
   $('#bOffer').onclick = function(){ A.bill.noOffer = !A.bill.noOffer; renderBill(); setStatus(A.bill.noOffer ? 'Offers are OFF for this bill.' : 'Offers are ON for this bill.', A.bill.noOffer); focusEntry(); };
-  $('#refBill').addEventListener('change', function(){ A.bill.refBill = this.value.trim(); A.bill.lines.forEach(refApply); renderBill(); });
+  $('#refBill').addEventListener('change', function(){ A.bill.refBill = this.value.trim(); A.bill.lines.forEach(refApply); refCust(); renderBill(); });
+  $('#custBtn').onclick = custPick; $('#custClear').onclick = function(){ setCust(null); };
+  vipBind();
   $('#grid').addEventListener('click', function(e){
     var tr = e.target.closest('tr[data-i]'); if(!tr) return;
     A.lastLine = Number(tr.dataset.i); $$('#grid tr').forEach(function(x){ x.classList.toggle('sel', x===tr); }); showLine(A.lastLine);
@@ -2887,7 +2949,7 @@ function loadBranchData(){
   }).then(function(r){
     A.bills = r[0]; A.held = r[1];
     A.lastBill = A.bills.slice().sort(function(a,b){ return a.created < b.created ? 1 : -1; })[0] || null;
-    A.catalog = []; A.settings = {}; A.catTs = null; A.stock = {}; A.alertShown = false;
+    A.catalog = []; A.settings = {}; A.vips = []; A.catTs = null; A.stock = {}; A.alertShown = false;
     A.draftReady = false;
     return draftToHold().then(function(no){ A.draftReady = true; if(no) A.restoredNo = no; return loadCachedCatalog(); });
   }).then(function(hasCat){
@@ -3023,7 +3085,7 @@ function logout(force){
   }
   clearInterval(BKA.timer); clearInterval(A.autoTimer); clearInterval(A.catTimer); clearInterval(A.chipTimer); clearTimeout(A.syncTimer); clearInterval(admTimer);
   if(A.db){ A.db.close(); A.db = null; }
-  A.draftReady = false; lsSet('pos_session', ''); A.session = null; A.bills = []; A.held = [];
+  A.draftReady = false; lsSet('pos_session', ''); A.session = null; A.bills = []; A.held = []; A.vips = []; VIPA.list = []; VIPA.open = false;
   A.bill = newBill('Retail'); $('#fAuto').checked = false;
   document.body.classList.remove('cashier'); renderChips(); showLogin();
 }
@@ -3635,7 +3697,240 @@ function userDelete(u){
   });
 }
 
+/* =====================================================================
+   VIP CUSTOMERS - billing selector, points, public form, admin page
+   ===================================================================== */
+function vipNum(k, d){ var v = Number(setting(k, d)); return isFinite(v) && v>=0 ? v : d; }
+function vipRules(){ return {r1:vipNum('VIP_Rate_Silver',1), r2:vipNum('VIP_Rate_Gold',2), r3:vipNum('VIP_Rate_Platinum',3), g:vipNum('VIP_Gold_From',50000), p:vipNum('VIP_Platinum_From',150000)}; }
+function vipById(id){ return (A.vips||[]).filter(function(v){ return v.id===id; })[0] || null; }
+function vipStats(id){                                  // server totals + bills of this PC not yet synced
+  var v = vipById(id) || {total:0, points:0}, total = v.total||0, points = v.points||0;
+  (A.bills||[]).forEach(function(b){ if(!b.synced && b.cust_id===id){ total += b.total; points += b.points||0; } });
+  var c = vipRules(), tier = total>=c.p ? 'Platinum' : total>=c.g ? 'Gold' : 'Silver';
+  return {total:rnd2(total), points:rnd2(points), tier:tier, rate: tier==='Platinum' ? c.r3 : tier==='Gold' ? c.r2 : c.r1};
+}
+function refBillOf(b){ if(b.mode!=='Return' || !b.refBill) return null; return A.bills.filter(function(x){ return x.type==='SALE' && String(x.bill_no).toLowerCase()===b.refBill.toLowerCase(); })[0] || null; }
+function vipPoints(b, grand){
+  if(!b.custId) return 0;
+  var o = refBillOf(b);                                 // return against a bill: take back the same share of its points
+  if(o && o.cust_id===b.custId && o.total>0) return -rnd2(Math.min(1, Math.abs(grand)/o.total) * (o.points||0));
+  return rnd2(grand * vipStats(b.custId).rate / 1000);
+}
+function refCust(){ var o = refBillOf(A.bill); if(o && o.cust_id){ A.bill.custId = o.cust_id; A.bill.custName = o.cust_name; } }
+function setCust(v){ A.bill.custId = v ? v.id : ''; A.bill.custName = v ? v.name : ''; renderBill(); setStatus(v ? 'VIP customer: '+v.name+' ('+v.id+')' : 'Walk-in customer.', false); focusEntry(); }
+function renderCust(){
+  var b = A.bill, on = !!b.custId;
+  $('#custBar').classList.toggle('on', on); $('#custClear').classList.toggle('hidden', !on);
+  if(!on){ $('#custTxt').textContent = 'Walk-in customer'; $('#custInfo').textContent = ''; return; }
+  var st = vipStats(b.custId), add = b.lines.length ? vipPoints(b, calcTotals(b).grand) : 0;
+  $('#custTxt').textContent = b.custName+' · '+b.custId;
+  $('#custInfo').textContent = st.tier+' · '+n2(st.points)+' pts'+(add ? '  ('+(add>0?'+':'')+n2(add)+' this bill)' : '');
+}
+function custPick(){
+  var list = (A.vips||[]).slice().sort(function(a,b){ return a.name.localeCompare(b.name); }), shown = [];
+  modal({title:'Select VIP customer', html:'<input id="cq" placeholder="Name / phone / VIP number" autocomplete="off" style="width:100%"><div class="pick" id="cl"></div>',
+    buttons:[{id:'walk',label:'Walk-in (no customer)'},{id:'cancel',label:'Close'}],
+    onOpen:function(root, close){
+      var q = $('#cq',root), box = $('#cl',root);
+      var draw = function(){
+        var t = q.value.trim().toLowerCase(), digits = t.replace(/\D/g,'');
+        shown = list.filter(function(v){ return !t || (v.name+' '+v.id+' '+v.phone).toLowerCase().indexOf(t)>=0 || (digits.length>=4 && v.phone.replace(/\D/g,'').indexOf(digits.replace(/^0/,''))>=0); }).slice(0,60);
+        box.innerHTML = shown.map(function(v,i){ var s = vipStats(v.id); return '<button type="button" data-i="'+i+'" class="'+(i===0&&t?'first':'')+'"><span><b>'+esc(v.name)+'</b><small>'+esc(v.id)+' · '+esc(v.phone)+'</small></span><span class="rt"><span class="tier '+s.tier+'">'+s.tier+'</span><small>'+n2(s.points)+' pts</small></span></button>'; }).join('')
+          || '<div style="padding:18px;text-align:center;color:var(--muted)">'+(list.length?'No match':'No approved VIP customers yet')+'</div>';
+        $$('button[data-i]',box).forEach(function(bt){ bt.onclick = function(){ var v = shown[Number(bt.dataset.i)]; close('pick'); setCust(v); }; });
+      };
+      q.addEventListener('input', draw);
+      q.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); if(shown[0]){ var v = shown[0]; close('pick'); setCust(v); } } });
+      draw();
+    }
+  }).then(function(r){ if(r.id==='walk') setCust(null); });
+}
+
+/* ---- public registration form (also opened from the admin page) ---- */
+function vipPost(obj){ return fetchJson(String(cfg.url).trim(), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(obj)}, 60000); }
+function vipForm(isPublic){
+  if($('#vipPub')) return;
+  if(isPublic){ $('#login').classList.add('hidden'); $('#app').classList.add('hidden'); document.title = 'VIP Registration'; }
+  var w = document.createElement('div'); w.id = 'vipPub';
+  w.innerHTML = '<div class="vbox"><div class="vtop">'+(isPublic?'':'<button type="button" class="vx">✕ Close</button>')+'<div>👑</div><h2 id="vShop">'+esc(isPublic ? 'VIP Membership' : setting('Store_Name','Our Shop'))+'</h2><small>VIP Customer Registration</small></div>'+
+    '<div class="vin"><form id="vStep1" novalidate>'+
+    '<label>Full name</label><input id="vName" maxlength="100" autocomplete="name">'+
+    '<label>Address</label><textarea id="vAddr" maxlength="300" rows="2"></textarea>'+
+    '<label>Phone number</label><input id="vPhone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel">'+
+    '<label>ID card number (NIC)</label><input id="vNic" placeholder="123456789V or 200012345678" maxlength="12">'+
+    '<label>Email</label><input id="vMail" type="email" autocomplete="email">'+
+    '<button class="vgo" id="vSend">Send verification code</button></form>'+
+    '<form id="vStep2" class="hidden" novalidate><p style="text-align:center">A 6-digit code was sent to<br><b id="vTo"></b></p><input id="vOtp" inputmode="numeric" maxlength="6" placeholder="······">'+
+    '<button class="vgo" id="vOk">Submit application</button><div style="text-align:center"><button type="button" class="vlink" id="vAgain">Resend code</button><button type="button" class="vlink" id="vBack">Edit details</button></div></form>'+
+    '<div id="vDone" class="hidden" style="text-align:center"><div style="font-size:52px">✅</div><h3>Application received</h3><p>Your number</p><div style="font-size:28px;font-weight:800;color:#0f1b33" id="vNo"></div><p>We will email you once it is approved.</p><button type="button" class="vgo" id="vNew">Register another</button></div>'+
+    '<div class="verr" id="vErr"></div></div></div>';
+  document.body.appendChild(w);
+  var g = function(id){ return $('#'+id, w); }, err = function(m){ g('vErr').textContent = m||''; }, data = null, cd = null;
+  var step = function(n){ g('vStep1').classList.toggle('hidden', n!==1); g('vStep2').classList.toggle('hidden', n!==2); g('vDone').classList.toggle('hidden', n!==3); err(''); };
+  var wait = function(){
+    var n = 30, b = g('vAgain'); clearInterval(cd); b.disabled = true;
+    cd = setInterval(function(){ n--; b.textContent = n>0 ? 'Resend code ('+n+'s)' : 'Resend code'; if(n<=0){ clearInterval(cd); b.disabled = false; } }, 1000);
+  };
+  var send = function(btn){
+    if(btn.disabled) return;
+    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; err('');
+    vipPost({action:'vip_otp', email:data.email}).then(function(r){
+      if(!r.ok) throw new Error(r.error);
+      btn.disabled = false; btn.textContent = label; g('vTo').textContent = data.email; step(2); wait(); g('vOtp').value = ''; g('vOtp').focus();
+    }).catch(function(e){ btn.disabled = false; btn.textContent = label; err(e.message || 'No internet. Please try again.'); });
+  };
+  g('vStep1').onsubmit = function(e){
+    e.preventDefault();
+    data = {name:g('vName').value.trim(), address:g('vAddr').value.trim(), phone:g('vPhone').value.replace(/[\s-]/g,''), nic:g('vNic').value.trim().toUpperCase(), email:g('vMail').value.trim().toLowerCase()};
+    if(!data.name || !data.address) return err('Please enter your name and address.');
+    if(!/^(0\d{9}|\+94\d{9})$/.test(data.phone)) return err('Invalid phone number.');
+    if(!/^(\d{9}[VX]|\d{12})$/.test(data.nic)) return err('Invalid ID card number.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return err('Please enter a valid email.');
+    send(g('vSend'));
+  };
+  g('vStep2').onsubmit = function(e){
+    e.preventDefault();
+    var otp = g('vOtp').value.trim(), btn = g('vOk');
+    if(!/^\d{6}$/.test(otp)) return err('Enter the 6-digit code.');
+    if(btn.disabled) return;
+    btn.disabled = true; btn.textContent = 'Submitting…'; err('');
+    var req = {action:'vip_register', otp:otp}; for(var k in data) req[k] = data[k];
+    vipPost(req).then(function(r){ if(!r.ok) throw new Error(r.error); g('vNo').textContent = r.vipNo; step(3); })
+      .catch(function(x){ err(x.message || 'No internet. Please try again.'); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Submit application'; });
+  };
+  g('vAgain').onclick = function(){ send(g('vAgain')); };
+  g('vBack').onclick = function(){ step(1); };
+  g('vNew').onclick = function(){ g('vStep1').reset(); step(1); };
+  var x = $('.vx', w); if(x) x.onclick = function(){ clearInterval(cd); w.remove(); if(VIPA.open) vipLoad(); };
+  if(isPublic && cfg.url) fetchJson(apiUrl({action:'vip_config'}), {}, 30000).then(function(r){ if(r.ok && r.shopName) g('vShop').textContent = r.shopName; }).catch(function(){});
+}
+
+/* ---- admin page ---- */
+var VIPA = {list:[], cfg:null, tab:'list', q:'', month:'', open:false, busy:false};
+function vipCall(obj, done){
+  if(!navigator.onLine){ toast('Offline - VIP management needs internet.'); return Promise.resolve(null); }
+  return postApi(obj).then(function(r){
+    if(!r.ok) throw new Error(r.error==='Unknown action' ? 'Update the Apps Script (Code.gs) and deploy a New version first.' : r.error);
+    if(done) done(r); return r;
+  }).catch(function(e){ info('VIP', e.message); return null; });
+}
+function vipTake(r){
+  VIPA.list = r.list||[]; VIPA.cfg = r.cfg; vipRender();
+  if(r.warn) info('VIP', r.warn);
+}
+function vipLoad(){
+  VIPA.open = true; if(!VIPA.month) VIPA.month = ymd().slice(0,7);
+  if(!VIPA.list.length) $('#vBody').innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">Loading…</div>';
+  return vipCall({action:'vip_list'}, vipTake).then(function(r){ if(!r && !VIPA.list.length) $('#vBody').innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">Could not load. Press Refresh.</div>'; });
+}
+function vipBind(){
+  $('#vReg').onclick = function(){ vipForm(false); };
+  $('#vRef').onclick = function(){ vipLoad().then(function(){ refreshCatalog(true); }); };
+  $('#vLink').onclick = vipLinkDlg; $('#vSet').onclick = vipSettingsDlg;
+  $$('.vipTabs button').forEach(function(b){ b.onclick = function(){ VIPA.tab = b.dataset.vt; vipRender(); }; });
+}
+function vipLinkDlg(){
+  var link = location.href.split('#')[0] + '#vip';
+  var warn = String(cfg.url).trim()!==DEFAULT_URL ? '<p style="color:var(--red)">This PC uses a different Apps Script URL from the one written in the HTML file. The link uses the one in the file (DEFAULT_URL).</p>' : '';
+  modal({title:'Registration form link', html:'<p>Send this link to customers. They can register from their own phone (no login).</p><input id="vl" readonly style="width:100%" value="'+esc(link)+'">'+warn,
+    buttons:[{id:'close',label:'Close'},{id:'wa',label:'Share on WhatsApp',cls:'b-green'},{id:'copy',label:'Copy link',primary:true}]}).then(function(r){
+    if(r.id==='copy'){ (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function(){ toast('Link copied'); }, function(){ prompt('Copy this link:', link); }); }
+    if(r.id==='wa') window.open('https://wa.me/?text='+encodeURIComponent('Join our VIP customer list: '+link), '_blank');
+  });
+}
+function vipSettingsDlg(){
+  var c = VIPA.cfg; if(!c){ toast('Load the list first (Refresh).'); return; }
+  var f = function(id,label,v,type){ return '<label>'+label+'</label><input id="'+id+'" type="'+(type||'number')+'" step="any" min="0" value="'+esc(v)+'">'; };
+  modal({title:'VIP points and e-mail', html:'<div class="form" style="grid-template-columns:200px 1fr">'+
+    f('s1','Silver: points per 1000',c.r1)+f('s2','Gold: points per 1000',c.r2)+f('s3','Platinum: points per 1000',c.r3)+
+    f('sg','Gold from total purchases',c.g)+f('sp','Platinum from total purchases',c.p)+f('se','Admin e-mail (new registrations)',c.email,'email')+'</div>',
+    buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save',cls:'b-green',primary:true}]}).then(function(r){
+    if(r.id!=='ok') return;
+    var v = function(id){ return $('#'+id, r.root).value.trim(); };
+    vipCall({action:'vip_settings', cfg:{r1:v('s1'), r2:v('s2'), r3:v('s3'), g:v('sg'), p:v('sp'), email:v('se')}}, function(x){ vipTake(x); refreshCatalog(true); toast('Saved'); });
+  });
+}
+function vipWa(v){
+  var n = v.phone.replace(/\D/g,''); if(n.charAt(0)==='0') n = '94'+n.slice(1);
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Assalamu Alaikum '+v.name+',\nYou are now a VIP member of '+setting('Store_Name','our shop')+'. Your VIP number: '+v.id), '_blank');
+}
+function vipDecide(v, approve){
+  askConfirm(approve?'Approve customer':'Reject application', (approve?'Approve ':'Reject ')+v.name+' ('+v.id+')?\nAn e-mail will be sent to '+v.email, approve?'Approve':'Reject', 'Cancel').then(function(y){
+    if(!y || VIPA.busy) return; VIPA.busy = true;
+    vipCall({action:approve?'vip_approve':'vip_reject', id:v.id}, function(r){ vipTake(r); refreshCatalog(true); toast(approve?'Approved':'Rejected'); }).then(function(){ VIPA.busy = false; });
+  });
+}
+function vipFind(id){ return VIPA.list.filter(function(v){ return v.id===id; })[0]; }
+function vipRender(){
+  var L = VIPA.list, ap = L.filter(function(v){ return v.status==='Approved'; }), pn = L.filter(function(v){ return v.status==='Pending'; });
+  var sum = function(k){ return ap.reduce(function(s,v){ return s+v[k]; }, 0); };
+  $('#vKpis').innerHTML = '<div>Approved VIPs<b>'+ap.length+'</b></div><div>Waiting approval<b>'+pn.length+'</b></div><div>Total VIP purchases<b>'+money(sum('total'))+'</b></div><div>Points given<b>'+n2(sum('points'))+'</b></div>';
+  $('#vPendN').textContent = pn.length || '';
+  $$('.vipTabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.vt===VIPA.tab); });
+  var box = $('#vBody');
+  if(VIPA.tab==='pend'){
+    box.innerHTML = pn.length ? '<div class="vipCards">'+pn.map(function(v){ return '<div class="card"><b>'+esc(v.name)+'</b> <small>'+esc(v.id)+' · '+esc(v.date)+'</small><p>'+esc(v.address)+'</p><p>📞 '+esc(v.phone)+'<br>🪪 '+esc(v.nic)+'<br>✉ '+esc(v.email)+'</p><div style="display:flex;gap:8px;margin-top:8px"><button class="b-green" data-ok="'+esc(v.id)+'">Approve</button><button class="b-red" data-no="'+esc(v.id)+'">Reject</button></div></div>'; }).join('')+'</div>'
+      : '<div class="card" style="text-align:center;color:var(--muted)">No applications are waiting.</div>';
+    $$('button[data-ok]',box).forEach(function(b){ b.onclick = function(){ vipDecide(vipFind(b.dataset.ok), true); }; });
+    $$('button[data-no]',box).forEach(function(b){ b.onclick = function(){ vipDecide(vipFind(b.dataset.no), false); }; });
+    return;
+  }
+  if(VIPA.tab==='month'){
+    box.innerHTML = '<div class="toolbar"><input type="month" id="vMon" value="'+esc(VIPA.month)+'"><button class="b-teal" id="vMonCsv">⬇ CSV</button><button class="b-ghost" id="vMonPr">🖨 Print</button></div><div class="card vScroll" id="vMonT">Loading…</div>';
+    var rows = [];
+    var load = function(){
+      var m = VIPA.month;
+      vipCall({action:'vip_report', month:m}, function(r){
+        if(m!==VIPA.month || !$('#vMonT')) return;
+        rows = r.rows.sort(function(a,b){ return b.total-a.total; });
+        var t = rows.reduce(function(s,x){ return s+x.total; }, 0), p = rows.reduce(function(s,x){ return s+x.points; }, 0);
+        $('#vMonT').innerHTML = '<table><thead><tr><th>VIP No</th><th>Name</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th></tr></thead><tbody>'+
+          (rows.map(function(x){ return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.name)+'</td><td class="num">'+x.bills+'</td><td class="num">'+money(x.total)+'</td><td class="num">'+n2(x.points)+'</td></tr>'; }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">No VIP purchases in this month</td></tr>')+
+          (rows.length?'<tr><td></td><td><b>Total</b></td><td></td><td class="num"><b>'+money(t)+'</b></td><td class="num"><b>'+n2(p)+'</b></td></tr>':'')+'</tbody></table>';
+      });
+    };
+    $('#vMon').onchange = function(){ VIPA.month = this.value || ymd().slice(0,7); load(); };
+    $('#vMonCsv').onclick = function(){ download('vip_'+VIPA.month+'.csv', '\ufeff'+['VIP_No,Name,Bills,Purchases,Points'].concat(rows.map(function(x){ return [x.id,x.name,x.bills,rnd2(x.total),rnd2(x.points)].map(csvCell).join(','); })).join('\r\n'), 'text/csv'); };
+    $('#vMonPr').onclick = function(){ printHtml('<h2>VIP purchases - '+esc(VIPA.month)+'</h2>'+$('#vMonT').innerHTML, 'A4'); };
+    load(); return;
+  }
+  box.innerHTML = '<div class="toolbar"><input id="vQ" placeholder="Search name / phone / VIP no / NIC" value="'+esc(VIPA.q)+'"></div><div class="card vScroll" style="padding:0" id="vT"></div>';
+  var draw = function(){
+    var q = VIPA.q.trim().toLowerCase();
+    var list = L.filter(function(v){ return v.status!=='Pending' && (!q || (v.name+' '+v.id+' '+v.phone+' '+v.nic).toLowerCase().indexOf(q)>=0); }).sort(function(a,b){ return b.total-a.total; });
+    $('#vT').innerHTML = '<table><thead><tr><th>VIP No</th><th>Name</th><th>Phone</th><th>Level</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th><th>Last visit</th><th></th></tr></thead><tbody>'+
+      (list.map(function(v){ return '<tr><td><b>'+esc(v.id)+'</b></td><td>'+esc(v.name)+'</td><td>'+esc(v.phone)+'</td><td>'+(v.status==='Approved'?'<span class="tier '+v.tier+'">'+v.tier+'</span>':'<span class="badge no">'+esc(v.status)+'</span>')+'</td><td class="num">'+v.bills+'</td><td class="num">'+money(v.total)+'</td><td class="num">'+n2(v.points)+'</td><td>'+esc(v.last||'-')+'</td><td><button class="b-blue" data-v1="'+esc(v.id)+'">View</button></td></tr>'; }).join('')
+        || '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">No customers yet</td></tr>')+'</tbody></table>';
+    $$('#vT button[data-v1]').forEach(function(b){ b.onclick = function(){ vipView(vipFind(b.dataset.v1)); }; });
+  };
+  $('#vQ').oninput = function(){ VIPA.q = this.value; draw(); };
+  draw();
+}
+function vipView(v){
+  vipCall({action:'vip_history', id:v.id}, function(r){
+    var bills = r.bills.sort(function(a,b){ return a.created<b.created?1:-1; }), M = {};
+    bills.forEach(function(b){ var k = b.date.slice(0,7), m = M[k] || (M[k] = {n:0,t:0,p:0}); m.n++; m.t += b.total; m.p += b.points; });
+    var tbl = '<h4>Month by month</h4><table><thead><tr><th>Month</th><th class="num">Bills</th><th class="num">Purchases</th><th class="num">Points</th></tr></thead><tbody>'+
+      (Object.keys(M).sort().reverse().map(function(k){ return '<tr><td>'+k+'</td><td class="num">'+M[k].n+'</td><td class="num">'+money(M[k].t)+'</td><td class="num">'+n2(M[k].p)+'</td></tr>'; }).join('') || '<tr><td colspan="4">No purchases yet</td></tr>')+'</tbody></table>'+
+      '<h4>Bills</h4><table><thead><tr><th>Bill</th><th>Date</th><th>Branch</th><th class="num">Total</th><th class="num">Points</th></tr></thead><tbody>'+
+      (bills.map(function(b){ return '<tr><td>'+esc(b.bill_no)+(b.type==='RETURN'?' (return)':'')+'</td><td>'+esc(b.created)+'</td><td>'+esc(b.branch)+'</td><td class="num">'+money(b.total)+'</td><td class="num">'+n2(b.points)+'</td></tr>'; }).join('') || '<tr><td colspan="5">-</td></tr>')+'</tbody></table>';
+    var det = '<div class="vDet"><span>Status</span><b>'+esc(v.status)+'</b><span>Phone</span><b>'+esc(v.phone)+'</b><span>NIC</span><b>'+esc(v.nic)+'</b><span>Email</span><b>'+esc(v.email)+'</b><span>Address</span><b>'+esc(v.address)+'</b><span>Total</span><b>'+money(v.total)+' · '+n2(v.points)+' points</b></div>';
+    var btns = [{id:'close',label:'Close',primary:true},{id:'del',label:'Delete',cls:'b-red'},{id:'print',label:'Print',cls:'b-teal'}];
+    if(v.status==='Approved'){ btns.splice(1,0,{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'mail',label:'Send e-mail again'}); }
+    else btns.splice(1,0,{id:'ok',label:'Approve',cls:'b-green'});
+    modal({title:v.name+' · '+v.id, wide:true, html:'<div style="max-height:56vh;overflow:auto">'+det+tbl+'</div>', buttons:btns}).then(function(x){
+      if(x.id==='print') printHtml('<h2>'+esc(v.name)+' ('+esc(v.id)+')</h2><p>'+esc(v.phone)+'</p>'+tbl, 'A4');
+      if(x.id==='wa') vipWa(v);
+      if(x.id==='ok') vipDecide(v, true);
+      if(x.id==='mail') vipCall({action:'vip_notify', id:v.id}, function(y){ vipTake(y); toast('E-mail sent'); });
+      if(x.id==='del') askConfirm('Delete VIP customer','Delete '+v.name+' ('+v.id+') permanently?\nOld bills stay in the sales records.','Delete','Keep').then(function(y){ if(y) vipCall({action:'vip_delete', id:v.id}, function(z){ vipTake(z); refreshCatalog(true); toast('Deleted'); }); });
+    });
+  });
+}
+
 function start(){
+  if(/^#vip/i.test(location.hash)){ initBrand(); vipForm(true); return; }     // customer registration page (no login)
   initBrand(); initFs(); A.bill = newBill('Retail'); bindEvents(); admBind(); bindLogin(); setMulti(lsGet('pos_multi','0')==='1'); setStatus('Ready.', false);
   if(NO_LOGIN){ enterApp({token:'open', role:'ADMIN', user:'admin', name:'Admin', exp:9e15, branches:[]}); return; }
   var s = loadSession();
