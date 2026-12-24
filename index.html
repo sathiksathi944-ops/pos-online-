@@ -745,6 +745,31 @@ button.vipGold{box-shadow:0 4px 14px rgba(201,163,78,.45);font-weight:800}
 .otpLock svg{width:32px;height:32px}
 #vipPub .otpH{text-align:center;margin:6px 0 4px;font-size:22px}
 #vipPub .otpP{text-align:center;color:#6f6250;margin:0 0 14px;overflow-wrap:anywhere}
+/* alerts window */
+.alx{display:flex;flex-direction:column;gap:12px}
+.k-all{--c:#4338ca;--bg:#eef2ff}.k-ex{--c:#dc2626;--bg:#fef2f2}.k-soon{--c:#d97706;--bg:#fffbeb}.k-low{--c:#7c3aed;--bg:#f5f3ff}
+.alCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.alCard{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid #e6e9f2;border-radius:16px;padding:12px 14px;color:#0f172a}
+.alCard>.ic{width:26px;height:26px;background:var(--c)}
+.alCard b{display:block;font-size:24px;line-height:1.1;color:var(--c)}.alCard small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.alCard.on{border-color:var(--c);background:var(--bg);box-shadow:0 6px 16px rgba(15,23,42,.10)}
+.alBar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.alBar .vfind{flex:1;min-width:200px;margin:0;font-weight:400}
+.alDaysBox{display:flex;align-items:center;gap:5px;background:#f1f5f9;border-radius:13px;padding:4px 10px;font-size:12.5px;font-weight:700;color:#475569}
+.alDaysBox button{background:transparent;color:#475569;border-radius:9px;padding:6px 9px;font-weight:800}
+.alDaysBox button.on{background:#312e81;color:#fff}
+.alDaysBox input{width:64px;padding:5px 7px;text-align:center;font-weight:800}
+.alOut{display:flex;gap:6px}
+.alList{display:flex;flex-direction:column;gap:8px;height:min(46vh,420px);overflow:auto;padding:2px}
+.alItem{display:flex;flex:none;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1px solid #e6e9f2;border-left:5px solid var(--c);border-radius:14px;padding:11px 14px;color:#0f172a;cursor:default}
+.alItem.can{cursor:pointer}.alItem.can:hover{background:var(--bg);border-color:var(--c)}
+.alIc{width:40px;height:40px;flex:none;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:21px;color:var(--c)}
+.alNm{flex:1;min-width:0}.alNm b{display:block;font-size:15px;overflow-wrap:anywhere}.alNm small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.alQty{text-align:right}.alQty b{display:block;font-size:19px;line-height:1.1}.alQty small{display:block;color:var(--muted);font-size:11px}
+.alTag{flex:none;min-width:96px;text-align:center;background:var(--c);color:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:800}
+.alNone{margin:auto;text-align:center;color:var(--muted)}.alNone .ic{font-size:52px;background:#16a34a}.alNone b{display:block;color:#0f172a;font-size:17px;margin-top:6px}.alNone span{font-size:13px}
+.alTip{font-size:12px;color:var(--muted)}
+@media (max-width:600px){ .alCards{grid-template-columns:1fr 1fr} .alItem{flex-wrap:wrap} .alIc{display:none} .alNm{flex-basis:60%} .alTag{margin-left:auto} .alList{height:40vh} .alDaysBox{flex-wrap:wrap} }
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -1518,22 +1543,45 @@ function updAlertBadge(){
   b.textContent = n ? (n>99?'99+':n) : ''; $('#btnAlerts').classList.toggle('ring', n>0);
   if(!A.alertShown && A.session && A.catalog.length && !$('#app').classList.contains('hidden')){ A.alertShown = true; if((L.ex.length + L.soon.length) > 0) setTimeout(function(){ if(!$('.mback')) alertsDlg(); }, 700); }     // shown once after every login
 }
+/* Alerts window. To add a new kind of alert later, add one entry here: rows(days) returns {c, tag, detail, rank} per item. */
+var ALERT_TYPES = [
+  {id:'ex', label:'Expired', icon:'x', rows:function(days){ return alertLists(days).ex.map(function(o){ return {c:o.c, rank:-o.d, tag:-o.d===1?'1 day ago':(-o.d)+' days ago', detail:'Expired on '+o.c.exp}; }); }},
+  {id:'soon', label:'Expiring soon', icon:'clock', rows:function(days){ return alertLists(days).soon.map(function(o){ return {c:o.c, rank:o.d, tag:o.d===0?'Today':o.d===1?'1 day left':o.d+' days left', detail:'Expires on '+o.c.exp}; }); }},
+  {id:'low', label:'Low stock', icon:'bag', rows:function(days){ return alertLists(days).low.map(function(o){ return {c:o.c, rank:0, tag:'Low stock', detail:'Minimum level '+o.c.minq}; }); }}
+];
 function alertsDlg(){
-  var days = Number(setting('Expiry_Warn_Days',30))||30;
-  var html = '<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:13px">Show items expiring within <input id="alDays" type="number" min="1" max="365" value="'+days+'" style="width:70px"> days</div><div id="alBody"></div>';
-  return modal({title:'⚠ Expiry & stock alerts', html:html, wide:true, buttons:[{id:'cancel',label:'Close'}], onOpen:function(root, close){
+  var days = Number(setting('Expiry_Warn_Days',30))||30, pick = 'all', q = '', shown = [];
+  var html = '<div class="alx"><div class="alCards" id="alCards"></div>'+
+    '<div class="alBar"><label class="vfind"><i class="ic search"></i><input id="alQ" placeholder="Search item, SKU or batch" autocomplete="off"></label>'+
+    '<div class="alDaysBox"><span>Expiring within</span>'+[7,30,60,90].map(function(n){ return '<button type="button" data-d="'+n+'">'+n+'</button>'; }).join('')+'<input id="alDays" type="number" min="1" max="365" value="'+days+'" aria-label="days"><span>days</span></div>'+
+    '<div class="alOut"><button type="button" class="b-ghost" id="alPrint"><i class="ic print"></i> Print</button><button type="button" class="b-ghost" id="alCsv"><i class="ic down"></i> CSV</button></div></div>'+
+    '<div id="alBody" class="alList"></div><div class="alTip">'+(isAdmin() ? 'Tap an item to edit it. Set Expiry date and Min stock in Add/Edit Item or in the Excel import.' : 'Please check these items before selling. Tell the admin about expired items.')+'</div></div>';
+  return modal({title:'Alerts', html:html, wide:true, buttons:[{id:'cancel',label:'Close',primary:true}], onOpen:function(root, close){
+    dlgHead(root, 'clock', 'Expiry and stock alerts', 'Items that need your attention', 860);
     var draw = function(){
-      var d = Math.max(1, Number($('#alDays',root).value)||30), L = alertLists(d);
-      var tbl = function(rows, cols){ return rows.length ? '<table class="alT"><thead><tr>'+cols.map(function(c){ return '<th>'+c+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>' : '<div class="hint">None 👍</div>'; };
-      var row = function(o, extra){ return '<tr class="alR" data-sku="'+esc(o.c.sku)+'"><td>'+esc(o.c.name)+'<div class="hint">'+esc(o.c.sku)+(o.c.batch?' · batch '+esc(o.c.batch):'')+'</div></td>'+extra+'</tr>'; };
-      $('#alBody',root).innerHTML =
-        '<div class="alH r">Expired ('+L.ex.length+')</div>'+tbl(L.ex.map(function(o){ return row(o,'<td>'+esc(o.c.exp)+'</td><td>'+(-o.d)+' days ago</td><td>'+stockOf(o.c.sku)+'</td>'); }), ['Item','Expiry','Expired','In stock'])+
-        '<div class="alH o">Expiring within '+d+' days ('+L.soon.length+')</div>'+tbl(L.soon.map(function(o){ return row(o,'<td>'+esc(o.c.exp)+'</td><td>'+o.d+' days left</td><td>'+stockOf(o.c.sku)+'</td>'); }), ['Item','Expiry','Left','In stock'])+
-        '<div class="alH o">Low stock ('+L.low.length+')</div>'+tbl(L.low.map(function(o){ return row(o,'<td>'+stockOf(o.c.sku)+'</td><td>'+o.c.minq+'</td>'); }), ['Item','In stock','Min level'])+
-        '<div class="hint">'+(isAdmin() ? 'Tap a row to edit that item. Set Expiry date / Min stock in Add/Edit Item, or in the Excel import.' : 'Please check these items before selling. Tell the admin about expired items.')+'</div>';
-      Array.prototype.forEach.call(root.querySelectorAll('tr.alR'), function(tr){ tr.style.cursor = isAdmin() ? 'pointer' : 'default'; tr.onclick = function(){ if(!isAdmin()) return; var it = A.bySku[tr.getAttribute('data-sku').toLowerCase()]; if(it){ close('x'); setTimeout(function(){ itemDlg(it); }, 50); } }; });
+      var d = Math.max(1, Number($('#alDays',root).value)||30), all = [];
+      var groups = ALERT_TYPES.map(function(t){ var rows = t.rows(d); rows.forEach(function(r){ r.t = t; }); all = all.concat(rows); return {t:t, n:rows.length}; });
+      $('#alCards',root).innerHTML = [{t:{id:'all', label:'All alerts', icon:'view'}, n:all.length}].concat(groups).map(function(g){
+        return '<button type="button" class="alCard k-'+g.t.id+(pick===g.t.id?' on':'')+'" data-k="'+g.t.id+'"><i class="ic '+g.t.icon+'"></i><span><b>'+g.n+'</b><small>'+g.t.label+'</small></span></button>'; }).join('');
+      $$('#alCards button',root).forEach(function(b){ b.onclick = function(){ pick = b.dataset.k; draw(); }; });
+      $$('.alDaysBox button',root).forEach(function(b){ b.classList.toggle('on', Number(b.dataset.d)===d); });
+      var s = q.trim().toLowerCase();
+      shown = all.filter(function(r){ return (pick==='all' || r.t.id===pick) && (!s || (r.c.name+' '+r.c.sku+' '+(r.c.bar||'')+' '+(r.c.batch||'')).toLowerCase().indexOf(s)>=0); });
+      $('#alBody',root).innerHTML = shown.length ? shown.map(function(r,i){
+        return '<button type="button" class="alItem k-'+r.t.id+(isAdmin()?' can':'')+'" data-i="'+i+'"><span class="alIc"><i class="ic '+r.t.icon+'"></i></span>'+
+          '<span class="alNm"><b>'+esc(r.c.name)+'</b><small>'+esc(r.c.sku)+(r.c.batch?' · batch '+esc(r.c.batch):'')+'</small><small>'+esc(r.detail)+'</small></span>'+
+          '<span class="alQty"><b>'+stockOf(r.c.sku)+'</b><small>in stock</small></span><span class="alTag">'+esc(r.tag)+'</span></button>'; }).join('')
+        : '<div class="alNone"><i class="ic check"></i><b>'+(s ? 'Nothing matches your search' : 'All clear')+'</b><span>'+(s ? 'Try another name or SKU.' : 'There are no items in this list.')+'</span></div>';
+      $$('#alBody .alItem',root).forEach(function(b){ b.onclick = function(){ if(!isAdmin()) return; var it = A.bySku[shown[Number(b.dataset.i)].c.sku.toLowerCase()]; if(it){ close('x'); setTimeout(function(){ itemDlg(it); }, 50); } }; });
     };
-    $('#alDays',root).oninput = draw; draw();
+    var data = function(){ return shown.map(function(r){ return [r.t.label, r.c.sku, r.c.name, r.c.batch||'', r.c.exp||'', stockOf(r.c.sku), r.tag]; }); };
+    var head = ['Alert','SKU','Item','Batch','Expiry','In stock','Status'];
+    $('#alQ',root).oninput = function(){ q = this.value; draw(); };
+    $('#alDays',root).oninput = draw;
+    $$('.alDaysBox button',root).forEach(function(b){ b.onclick = function(){ $('#alDays',root).value = b.dataset.d; draw(); }; });
+    $('#alCsv',root).onclick = function(){ if(!shown.length){ toast('Nothing to export'); return; } download('alerts_'+ymd()+'.csv', '\ufeff'+[head].concat(data()).map(function(r){ return r.map(csvCell).join(','); }).join('\r\n'), 'text/csv'); };
+    $('#alPrint').onclick = function(){ if(!shown.length){ toast('Nothing to print'); return; } printHtml('<h2>Expiry and stock alerts - '+ymd()+'</h2><table><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+data().map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>', 'A4'); };
+    draw();
   }});
 }
 function pendingQtyBySku(){
