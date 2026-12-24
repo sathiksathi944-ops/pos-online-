@@ -1056,7 +1056,14 @@ section>.ip-m{margin-top:7px;border-radius:8px;padding:5px 10px}
 .payRow .pc.cash{border-color:#16a34a;color:#166534}.payRow .pc.card{border-color:#2563eb;color:#1e40af}.payRow .pc.other{border-color:#d97706;color:#92400e}.payRow .pc.tot{border-color:#312e81;color:#312e81;background:#eef2ff}
 td.pm{white-space:nowrap}
 </style>
-<style id="pageStyle">@page{size:auto;margin:0}</style>
+<style id="pageStyle">@page{size:auto;margin:0}.ctrB{white-space:nowrap;font-weight:800;font-size:17px;letter-spacing:.5px;color:#fff;background:#2563eb;border-radius:10px;padding:6px 16px}
+.ctrB.c2{background:#16a34a}.ctrB.c3{background:#ea580c}.ctrB.c4{background:#7c3aed}
+#ctrBadge{margin-left:auto;align-self:center}
+#ctrBadge.hidden,#ctrBadge2.hidden{display:none}
+/* PC: no quantity box / ADD button (Enter adds the item); the counter name stands in their place. Phone: unchanged. */
+@media (min-width:701px){ #qtyIn,#btnAdd,#ctrBadge{display:none!important} #ctrBadge2.ctrB{display:flex;align-items:center;align-self:stretch} }
+@media (max-width:700px){ #ctrBadge2{display:none!important} }
+</style>
 </head>
 <body>
 <div id="login" class="hidden">
@@ -1139,7 +1146,7 @@ td.pm{white-space:nowrap}
   <div class="view" id="v-bill">
     <div>
       <div class="card">
-        <div id="custBar"><button type="button" id="custBtn" title="Choose a VIP customer for this bill"><span class="cr"><i class="ic crown"></i></span><span id="custTxt">Walk-in customer</span><span class="ca">▾</span></button><span id="custInfo"></span><button type="button" id="custVer" class="hidden">Verify</button><button type="button" id="custOff" class="hidden" title="See this customer's VIP offers"></button><button type="button" id="custClear" class="hidden" title="Back to walk-in">✕</button></div>
+        <div id="custBar"><button type="button" id="custBtn" title="Choose a VIP customer for this bill"><span class="cr"><i class="ic crown"></i></span><span id="custTxt">Walk-in customer</span><span class="ca">▾</span></button><span id="custInfo"></span><button type="button" id="custVer" class="hidden">Verify</button><button type="button" id="custOff" class="hidden" title="See this customer's VIP offers"></button><button type="button" id="custClear" class="hidden" title="Back to walk-in">✕</button><span id="ctrBadge" class="hidden" title="Counter of this PC"></span></div>
         <div class="entryRow">
           <select id="modeSel" title="Bill mode"><option>Retail</option><option>Wholesale</option><option>Return</option></select>
           <input id="refBill" class="hidden" placeholder="Original bill no. (optional)" autocomplete="off" style="width:176px"><input id="entry" autocomplete="off" placeholder="Scan barcode / type code + Enter   (F4 = search by name · 5*code = qty 5)">
@@ -1147,7 +1154,7 @@ td.pm{white-space:nowrap}
           <button id="btnNew" class="multiBtn newBtn" type="button" title="New bill (F2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg><small>New<br>F2</small></button>
           <button id="btnMulti" class="multiBtn" type="button" title="Quantity mode: Single = adds 1 automatically, Multiple = asks the quantity in a popup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 4h10a3 3 0 0 1 3 3v10"/><path d="M9.5 14.5h4M11.5 12.5v4"/></svg><small id="multiLbl">Single<br>qty</small></button>
           <input id="qtyIn" type="number" step="any" value="1" title="Quantity for the next item">
-          <button class="b-blue" id="btnAdd">ADD</button>
+          <button class="b-blue" id="btnAdd">ADD</button><span id="ctrBadge2" class="hidden" title="Counter of this PC"></span>
           <div id="dd" class="hidden"></div>
         </div>
         <div class="gridWrap">
@@ -2155,6 +2162,8 @@ function renderUser(){
   var ini = (String(u.name||u.user||'?').trim()[0]||'?').toUpperCase();
   $('#userChip').className = 'uchip'+(u.role==='ADMIN'?'':' cash');
   $('#userChip').innerHTML = '<span class="av">'+esc(ini)+'</span><span><b>'+esc(u.name||u.user)+'</b><small>'+(u.role==='ADMIN' ? 'Admin · '+esc(branchName()) : esc(branchName()))+(counterId() ? ' · '+counterId() : '')+'</small></span>';
+  var c = counterId();
+  ['#ctrBadge','#ctrBadge2'].forEach(function(id){ var cb = $(id); cb.textContent = c ? 'COUNTER '+c.slice(1) : ''; cb.className = c ? 'ctrB c'+c.slice(1) : 'hidden'; });
 }
 function branchName(){ var b = A.branches.filter(function(x){ return x.Branch_ID===A.branchId; })[0]; return b ? b.Branch_Name : A.branchId; }
 
