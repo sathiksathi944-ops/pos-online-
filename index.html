@@ -1268,6 +1268,8 @@ td.pm{white-space:nowrap}
         <div class="card">
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
+        <label class="adminOnly">Counter of this PC</label>
+        <select id="sCounter" class="adminOnly"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -1454,9 +1456,9 @@ function openDb(name){
     r.onerror = function(){ rej(r.error); };
   });
 }
-function dbTx(stores, mode, fn){
+function dbTx(stores, mode, fn, opts){
   return new Promise(function(res, rej){
-    var t = A.db.transaction(stores, mode), out;
+    var t = A.db.transaction(stores, mode, opts), out;
     t.oncomplete = function(){ res(out); };
     t.onerror = t.onabort = function(){ rej(t.error || new Error('tx failed')); };
     out = fn(t);
@@ -2152,7 +2154,7 @@ function renderUser(){
   var u = A.session; if(!u){ $('#userChip').innerHTML = ''; return; }
   var ini = (String(u.name||u.user||'?').trim()[0]||'?').toUpperCase();
   $('#userChip').className = 'uchip'+(u.role==='ADMIN'?'':' cash');
-  $('#userChip').innerHTML = '<span class="av">'+esc(ini)+'</span><span><b>'+esc(u.name||u.user)+'</b><small>'+(u.role==='ADMIN' ? 'Admin · '+esc(branchName()) : esc(branchName()))+'</small></span>';
+  $('#userChip').innerHTML = '<span class="av">'+esc(ini)+'</span><span><b>'+esc(u.name||u.user)+'</b><small>'+(u.role==='ADMIN' ? 'Admin · '+esc(branchName()) : esc(branchName()))+(counterId() ? ' · '+counterId() : '')+'</small></span>';
 }
 function branchName(){ var b = A.branches.filter(function(x){ return x.Branch_ID===A.branchId; })[0]; return b ? b.Branch_Name : A.branchId; }
 
@@ -2838,14 +2840,15 @@ function commit(tn, chg, pay){
   var b = A.bill, isRet = b.mode==='Return';
   var problem = stockProblem(b); if(problem){ info('Checkout', problem); return; }
   var snap = snapshot(b, tn, chg, b.billId || newId(), null, pay);
+  var ctr = counterId(); if(ctr) snap.counter = ctr;
   dbTx(['bills','kv'],'readwrite',function(t){
     var kv = t.objectStore('kv'), rq = kv.get('billSeq');
     rq.onsuccess = function(){
       var n = ((rq.result && rq.result.v) || 0) + 1;
-      snap.bill_no = A.branchId+'-'+pad(n,5);
+      snap.bill_no = A.branchId+(ctr?'-'+ctr:'')+'-'+pad(n,5);        // counter in the number: two PCs never print the same one
       kv.put({k:'billSeq', v:n}); t.objectStore('bills').put(snap);
     };
-  }).then(function(){
+  }, {durability:'strict'}).then(function(){        // written to disk before "Saved" (power cut)
     A.bills.push(snap); A.lastBill = snap; A.saveErr = null; updWarn();
     snap.items.forEach(function(l){ A.stock[l.sku] = stockOf(l.sku) - l.qty; });
     var msg = (isRet ? 'Refund / credit: '+money(Math.abs(snap.total)) : (snap.pay==='CASH' ? 'Change due: '+money(snap.change) : 'Paid by '+PAYN[snap.pay]+': '+money(snap.total)))+(isRet && snap.pay!=='CASH' ? '  ('+PAYN[snap.pay]+')' : '');
@@ -3347,13 +3350,14 @@ function loadSettingsForm(){
     };
     ask('');
   };
-  $('#sPaper').value = cfg.paper||'80'; $('#sAuto').value = cfg.print||'ask'; $('#sInt').value = cfg.interval||'60'; $('#sRow').value = lsGet('pos_rows','n');
+  $('#sPaper').value = cfg.paper||'80'; $('#sCounter').value = counterId(); $('#sAuto').value = cfg.print||'ask'; $('#sInt').value = cfg.interval||'60'; $('#sRow').value = lsGet('pos_rows','n');
   var inf = 'Branch of this PC: '+branchName()+' ('+A.branchId+')   ·   Storage: IndexedDB "pos_'+A.branchId+'"';
   if(navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(function(p){ $('#sInfo').textContent = inf+'   ·   Persistent storage: '+(p?'yes':'no (browser may clear data when disk is full)'); });
   else $('#sInfo').textContent = inf;
 }
 function saveSettingsForm(){
   cfg.url = $('#sUrl').value.trim();
+  lsSet('pos_counter', $('#sCounter').value); renderUser();
   cfg.paper = $('#sPaper').value; cfg.print = $('#sAuto').value; cfg.interval = $('#sInt').value;
   lsSet('pos_cfg', JSON.stringify(cfg)); lsSet('pos_rows', $('#sRow').value); applyRows(); startTimers(); toast('Settings saved');
 }
@@ -3531,6 +3535,7 @@ function sha256(msg){
 /* NO_LOGIN=true: no login screen, everyone is Admin. Set false to bring the login back (also set REQUIRE_LOGIN=true in Code.gs). */
 var NO_LOGIN = false;
 function tok(){ return A.session ? A.session.token : ''; }
+function counterId(){ var c = lsGet('pos_counter',''); return /^C[1-4]$/.test(c) ? c : ''; }   // remembered by each PC
 function isAdmin(){ return !!A.session && A.session.role==='ADMIN'; }
 function localUsers(){ try{ return JSON.parse(lsGet('pos_users','{}')); }catch(e){ return {}; } }
 function localHash(user, pass){ return sha256('pos-local|'+user.toLowerCase()+'|'+pass); }
