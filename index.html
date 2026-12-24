@@ -770,6 +770,56 @@ button.vipGold{box-shadow:0 4px 14px rgba(201,163,78,.45);font-weight:800}
 .alNone{margin:auto;text-align:center;color:var(--muted)}.alNone .ic{font-size:52px;background:#16a34a}.alNone b{display:block;color:#0f172a;font-size:17px;margin-top:6px}.alNone span{font-size:13px}
 .alTip{font-size:12px;color:var(--muted)}
 @media (max-width:600px){ .alCards{grid-template-columns:1fr 1fr} .alItem{flex-wrap:wrap} .alIc{display:none} .alNm{flex-basis:60%} .alTag{margin-left:auto} .alList{height:40vh} .alDaysBox{flex-wrap:wrap} }
+#receipt img.logo{display:inline-block;max-width:70%;height:auto;object-fit:contain;margin-bottom:3px}
+#receipt img.logo.s{max-height:12mm}#receipt img.logo.m{max-height:18mm}#receipt img.logo.l{max-height:26mm}
+#receipt .rt{text-align:center;font-weight:700;border:1px solid #000;border-radius:4px;padding:4px 5px;margin:5px 0}
+#receipt svg.qrs{display:block;flex:none;width:18mm;height:18mm}#receipt.p58 svg.qrs{width:16mm;height:16mm}
+#receipt .rt.q{display:flex;align-items:center;gap:2mm;text-align:left;padding:3px 4px}#receipt .rt.q>div{flex:1;min-width:0}#receipt .rt small{display:block;font-weight:400;font-size:.85em;margin-top:2px}
+#receipt .bcw{text-align:center;margin:8px auto 0;max-width:68mm}#receipt .bcw svg{display:block;width:100%;height:11mm}#receipt .bcw div{letter-spacing:2px;font-size:.95em}
+#receipt.pA4 .bcw{margin-top:16px}
+/* bill design page */
+.bdWrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:14px;align-items:start}
+.bdForm{display:flex;flex-direction:column;gap:12px}.bdForm .card{margin:0}.bdForm h3{margin:0 0 8px}
+.bdF{display:block;margin:8px 0}.bdF>span{display:block;font-weight:700;font-size:12.5px;color:#475569;margin-bottom:3px}.bdF input,.bdF textarea,.bdF select{width:100%}
+.bdC{display:flex;flex-direction:row;align-items:center;gap:8px;margin:8px 0;font-size:13.5px}.bdC input{width:18px;height:18px;flex:none}
+.bdLogoRow{display:flex;gap:14px;flex-wrap:wrap}
+.bdLogo{width:150px;height:110px;border:2px dashed #cbd5e1;border-radius:14px;display:grid;place-items:center;color:var(--muted);background:#fff;overflow:hidden}.bdLogo img{max-width:100%;max-height:100%}
+.bdLogoBtns{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.bdBtns{display:flex;flex-wrap:wrap;gap:8px}
+.bdSide{margin:0;position:sticky;top:8px}.bdHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.bdHead h3{margin:0}
+#bdPaper{display:flex;gap:4px;background:#f1f5f9;border-radius:11px;padding:3px}#bdPaper button{background:transparent;color:#475569;border-radius:9px;padding:5px 10px}#bdPaper button.on{background:#312e81;color:#fff}
+.bdScroll{margin-top:10px;background:#e2e8f0;border-radius:12px;padding:14px;max-height:calc(100vh - 210px);min-height:320px;overflow:auto}
+.bpv{background:#fff;margin:0 auto;padding:12px 10px;box-shadow:0 6px 18px rgba(15,23,42,.18);box-sizing:content-box}
+.bpv th{position:static}
+@media (max-width:900px){ .bdWrap{grid-template-columns:1fr} .bdSide{position:static} .bdScroll{max-height:none} }
+.bpv{color:#000;font-family:"Courier New",ui-monospace,monospace}
+.bpv.p58{width:52mm;font-size:10.5px} .bpv.p80{width:72mm;font-size:12px}
+.bpv .c{text-align:center} .bpv .sh{font-size:1.35em;font-weight:700}
+.bpv .ln{display:flex;justify-content:space-between;gap:6px}
+.bpv .it{font-weight:700;word-break:break-word}
+.bpv .tt{font-size:1.25em;font-weight:700}
+.bpv.pA4{width:100%;font-family:"Segoe UI",Arial,sans-serif;font-size:13px}
+.bpv.pA4 table{width:100%;border-collapse:collapse;margin-top:14px}
+.bpv.pA4 th{background:#312e81!important;color:#fff!important;padding:7px;text-align:left;position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bpv.pA4 td{border-bottom:1px solid #ccc;padding:6px 7px}
+.bpv.pA4 .tl{width:300px;margin:14px 0 0 auto}
+.bpv.pA4 .tl div{display:flex;justify-content:space-between;padding:3px 0}
+.bpv.pA4 .tl .g{font-size:1.4em;font-weight:700;border-top:2px solid #000;margin-top:4px;padding-top:6px}
+.bpv .rt{text-align:center;font-weight:700;border:1px solid #000;border-radius:4px;padding:4px 5px;margin:5px 0}
+.bpv .bcw{text-align:center;margin:8px auto 0;max-width:68mm}.bpv .bcw svg{display:block;width:100%;height:11mm}.bpv .bcw div{letter-spacing:2px;font-size:.95em}
+.bpv.pA4 .bcw{margin-top:16px}
+.bpv img.logo{display:inline-block;max-width:70%;height:auto;object-fit:contain;margin-bottom:3px}
+.bpv img.logo.s{max-height:12mm}.bpv img.logo.m{max-height:18mm}.bpv img.logo.l{max-height:26mm}
+.bpv svg.qrs{display:block;flex:none;width:18mm;height:18mm}.bpv.p58 svg.qrs{width:16mm;height:16mm}
+.bpv .rt.q{display:flex;align-items:center;gap:2mm;text-align:left;padding:3px 4px}.bpv .rt.q>div{flex:1;min-width:0}.bpv .rt small{display:block;font-weight:400;font-size:.85em;margin-top:2px}
+.bpv.pA4{width:560px;padding:18px;font-size:12px;zoom:.6}
+@media (max-width:480px){.bpv.pA4{zoom:.48}}
+.bdHint{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.rrBox{max-width:520px!important;grid-template-columns:1fr!important}
+#vipPub .rrBox .vtop{text-align:center;align-items:center;padding:22px 16px}
+.rrTop{font-weight:800;text-align:center;border:1.5px solid #c9a34e;background:#fdf8e8;border-radius:12px;padding:10px;margin:0 0 12px}
+.rrRow{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #eee3cc}.rrRow b{color:#5c3620;flex:1}.rrRow span{flex:1;text-align:right}
+.rrEnd{text-align:center;color:#6f6250;font-size:13.5px;margin-bottom:0}
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -1171,7 +1221,7 @@ td.pm{white-space:nowrap}
 
   <!-- ================= BACKUP ================= -->
   <div class="view hidden" id="v-backup">
-    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button></div>
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button><button data-s="billset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Bill design</button></div>
         <div class="card bkCard adminOnly" id="bkSrvCard" style="max-width:760px">
       <div class="bkHd"><span class="bkIco" style="background:linear-gradient(135deg,#4285f4,#1a56c4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5H7z"/></svg></span><div><h3>Automatic backup &mdash; Google Drive</h3><small>Daily copy of the whole Google Sheet. Month over &rarr; one monthly copy is kept, that month's daily copies are removed.</small></div></div>
       <div id="bkSrv" class="bkBody">Loading&hellip;</div>
@@ -1198,7 +1248,7 @@ td.pm{white-space:nowrap}
 
   <!-- ================= SETTINGS ================= -->
   <div class="view hidden" id="v-set">
-    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button></div>
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button><button data-s="billset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Bill design</button></div>
         <div class="card">
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
@@ -1217,6 +1267,18 @@ td.pm{white-space:nowrap}
         </div>
         <div></div><div id="sInfo" class="help"></div>
       </div>
+    </div>
+  </div>
+  <div class="view hidden" id="v-billset">
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button><button data-s="billset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Bill design</button></div>
+    <div class="bdWrap">
+      <div class="bdForm">
+        <div class="card"><h3>Logo</h3><div class="bdLogoRow"><div class="bdLogo" id="bdLogo"></div><div class="bdLogoBtns"><button type="button" class="b-blue" id="bdPick">Choose logo</button><button type="button" class="b-ghost" id="bdDel">Remove</button><input type="file" id="bdFile" accept="image/*" class="hidden"><label class="bdF"><span>Size</span><select data-k="Bill_Logo_Size"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label></div></div></div>
+        <div class="card"><h3>Top of the bill</h3><label class="bdF"><span>Shop name</span><input data-k="Store_Name" maxlength="120" placeholder="My Shop"></label><label class="bdF"><span>Line under the name (optional)</span><input data-k="Bill_Tagline" maxlength="120" placeholder="Wholesale and retail"></label><label class="bdF"><span>Address</span><textarea data-k="Store_Address" rows="2" maxlength="300" placeholder="No 12, Main Street, Town"></textarea></label><label class="bdF"><span>Phone numbers</span><input data-k="Store_Phone" maxlength="120" placeholder="Tel: 077 123 4567"></label><label class="bdC"><input type="checkbox" data-k="Bill_Branch_Addr"><span>Use each branch's own address and phone (Users &amp; Branches)</span></label><label class="bdC"><input type="checkbox" data-k="Bill_Show_Branch"><span>Show branch name</span></label><label class="bdC"><input type="checkbox" data-k="Bill_Show_Cashier"><span>Show cashier name</span></label></div>
+        <div class="card"><h3>Bottom of the bill</h3><label class="bdC"><input type="checkbox" data-k="Bill_Show_Return"><span>Show return rule</span></label><label class="bdF"><span>Short note on the bill</span><textarea data-k="Bill_Return_Text" rows="2" maxlength="300" placeholder="Goods can be returned within 3 days with this bill."></textarea></label><label class="bdC"><input type="checkbox" data-k="Bill_Show_QR"><span>Small QR on the bill that opens the full rules</span></label><label class="bdF"><span>Full rules shown after scanning (one per line, item : rule)</span><textarea data-k="Bill_Rules" rows="6" maxlength="1500"></textarea></label><div class="bdHint" id="bdQrNote"></div><label class="bdF"><span>Thank-you message</span><textarea data-k="Footer_Text" rows="2" maxlength="300" placeholder="Thank you! Please come again."></textarea></label><label class="bdC"><input type="checkbox" data-k="Bill_Show_Barcode"><span>Show invoice number barcode</span></label></div>
+        <div class="bdBtns"><button class="b-green" id="bdSave">Save for all branches</button><button class="b-teal" id="bdTest">Test print</button><button class="b-ghost" id="bdReset">Undo changes</button></div>
+      </div>
+      <div class="card bdSide"><div class="bdHead"><h3>Preview</h3><div id="bdPaper"><button type="button" data-p="80">80 mm</button><button type="button" data-p="58">58 mm</button><button type="button" data-p="A4">A4</button></div></div><div class="bdScroll"><div id="bdView"></div></div></div>
     </div>
   </div>
   <!-- ================= DASHBOARD (admin) ================= -->
@@ -1254,7 +1316,7 @@ td.pm{white-space:nowrap}
 
   <!-- ================= OFFERS (admin) ================= -->
   <div class="view hidden" id="v-offers">
-    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button></div>
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button><button data-s="billset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Bill design</button></div>
     <div class="toolbar">
       <button class="b-green" id="oAdd">+ New offer</button>
       <button class="b-ghost" id="oRefresh">&#8635; Refresh</button>
@@ -1269,7 +1331,7 @@ td.pm{white-space:nowrap}
   <!-- ================= USERS (admin) ================= -->
   <!-- ================= VIP CUSTOMERS (admin) ================= -->
   <div class="view hidden" id="v-vip">
-    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button></div>
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button><button data-s="billset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Bill design</button></div>
     <div class="custSw" id="custSw"><button type="button" data-ct="vip" class="on"><span class="vMed"></span><span><b>VIP Customers</b><small>Full details · admin approval · offers</small></span></button><button type="button" data-ct="mem"><span class="swIc"><i class="ic user"></i></span><span><b>Normal Customers</b><small>Name · phone · e-mail · points</small></span></button></div>
     <div id="vipPane">
     <div class="vipHead">
@@ -1289,7 +1351,7 @@ td.pm{white-space:nowrap}
   </div>
 
   <div class="view hidden" id="v-users">
-    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button></div>
+    <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button><button data-s="billset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Bill design</button></div>
         <div class="toolbar">
       <button class="b-green" id="uAdd">+ Add user</button>
       <button class="b-ghost" id="uRefresh">⟳ Refresh</button>
@@ -2765,7 +2827,7 @@ function commit(tn, chg, pay){
     if(cfg.print==='auto'){ printBill(snap); toast('Saved '+snap.bill_no+' — printing'); }
     else if(cfg.print==='ask'){
       modal({title:'Bill saved', html:'<div style="font-size:16px"><b>'+esc(snap.bill_no)+'</b> saved.<div class="big" style="margin-top:6px">'+esc(msg)+'</div></div>',
-        buttons:[{id:'no',label:'Close'},{id:'print',label:'Print receipt',cls:'b-teal',primary:true}]}).then(function(r){ if(r.id==='print') printBill(snap); });
+        buttons:[{id:'no',label:'Close'},{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'print',label:'Print receipt',cls:'b-teal',primary:true}]}).then(function(r){ if(r.id==='print') printBill(snap); if(r.id==='wa') waBill(snap); });
     } else toast('Saved '+snap.bill_no);
   }).catch(function(e){ info('Checkout failed','The sale could not be completed - nothing was saved.\n'+e.message); });
 }
@@ -2776,21 +2838,21 @@ function commit(tn, chg, pay){
 function receiptHTML(s, paper){
   var sym = cur(), inc = s.incl!=null ? s.incl : setBool('Prices_Include_Tax', false);
   var m = function(x){ return (x<0?'-':'')+sym+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
-  var title = esc(setting('Store_Name','My Store')), addr = esc(setting('Store_Address','')), ph = esc(setting('Store_Phone','')), foot = esc(setting('Footer_Text',''));
+  var P = billParts(s), title = P.title, addr = P.addr, ph = P.ph, foot = P.foot;
   var isRet = s.type==='RETURN';
   if(paper==='A4'){
     var rows = s.items.map(function(l,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(l.name)+'<div style="color:#666;font-size:11px">'+esc(l.sku)+'</div></td><td style="text-align:right">'+l.qty+'</td><td style="text-align:right">'+n2(l.price)+'</td><td style="text-align:right">'+(sdTxt(l)||'')+'</td><td style="text-align:right">'+n2(l.line_total)+'</td></tr>'; }).join('');
-    return '<div style="display:flex;justify-content:space-between"><div><div style="font-size:26px;font-weight:800;color:#312e81">'+title+'</div><div>'+addr+'</div><div>'+ph+'</div><div style="margin-top:2px">Branch: '+esc(s.branch_name)+'</div></div>'+
-      '<div style="text-align:right"><div style="font-size:22px;font-weight:800">'+(isRet?'CREDIT NOTE':'INVOICE')+'</div><div>No: <b>'+esc(s.bill_no)+'</b></div><div>Date: '+esc(s.created)+'</div><div>Mode: '+esc(s.mode)+'</div>'+(s.cashier?'<div>Cashier: '+esc(s.cashier)+'</div>':'')+(s.cust_id?'<div>'+custKind(s.cust_id)+': <b>'+esc(s.cust_name)+'</b> ('+esc(s.cust_id)+')</div><div>Points this bill: '+n2(s.points||0)+'</div>'+'':'')+'</div></div>'+
+    return '<div style="display:flex;justify-content:space-between;gap:16px"><div style="display:flex;gap:14px">'+P.logo+'<div><div style="font-size:26px;font-weight:800;color:#312e81">'+title+'</div>'+(P.tag?'<div>'+P.tag+'</div>':'')+'<div>'+addr+'</div><div>'+ph+'</div>'+(P.branch?'<div style="margin-top:2px">Branch: '+P.branch+'</div>':'')+'</div></div>'+
+      '<div style="text-align:right"><div style="font-size:22px;font-weight:800">'+(isRet?'CREDIT NOTE':'INVOICE')+'</div><div>No: <b>'+esc(s.bill_no)+'</b></div><div>Date: '+esc(s.created)+'</div><div>Mode: '+esc(s.mode)+'</div>'+(P.cashier?'<div>Cashier: '+P.cashier+'</div>':'')+(s.cust_id?'<div>'+custKind(s.cust_id)+': <b>'+esc(s.cust_name)+'</b> ('+esc(s.cust_id)+')</div><div>Points this bill: '+n2(s.points||0)+'</div>'+'':'')+'</div></div>'+
       '<table><thead><tr><th>#</th><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Disc</th><th style="text-align:right">Total ('+esc(sym.trim())+')</th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<div class="tl"><div><span>Subtotal</span><span>'+n2(s.subtotal)+'</span></div>'+(rnd2(s.discount_amt-(s.redeem||0))?'<div><span>Discount '+s.bill_disc_pct+'%</span><span>-'+n2(s.discount_amt-(s.redeem||0))+'</span></div>':'')+(s.redeem>0?'<div><span>Paid with points</span><span>-'+n2(s.redeem)+'</span></div>':'')+
       '<div><span>'+(inc?'Tax included':'Tax')+'</span><span>'+n2(s.tax_amt)+'</span></div><div class="g"><span>'+(isRet?'REFUND':'TOTAL')+'</span><span>'+m(s.total)+'</span></div>'+
       (s.saved>0&&!isRet?'<div><span>You saved (offers)</span><span>'+n2(s.saved)+'</span></div>':'')+(isRet&&s.ref_bill?'<div><span>Original bill</span><span>'+esc(s.ref_bill)+'</span></div>':'')+'<div><span>'+(isRet?'Refund by':'Paid by')+'</span><span>'+esc(PAYN[s.pay||'CASH'])+'</span></div>'+(!isRet&&(s.pay||'CASH')==='CASH'?'<div><span>Tendered</span><span>'+n2(s.tendered)+'</span></div><div><span>Change</span><span>'+n2(s.change)+'</span></div>':'')+'</div>'+
-      '<div style="text-align:center;margin-top:30px;color:#444">'+foot+'</div>';
+      (P.ret?'<div style="margin-top:26px">'+P.retBox()+'</div>':'')+'<div style="text-align:center;margin-top:12px;color:#444">'+foot+'</div>'+P.barcode;
   }
-  var h = '<div class="c sh">'+title+'</div>'+(addr?'<div class="c">'+addr+'</div>':'')+(ph?'<div class="c">'+ph+'</div>':'')+
-    '<div class="c">'+esc(s.branch_name)+'</div><hr>'+
-    '<div>'+(isRet?'CREDIT NOTE ':'Bill ')+'<b>'+esc(s.bill_no)+'</b></div><div>'+esc(s.created)+'  ('+esc(s.mode)+')</div>'+(s.cashier?'<div>Cashier: '+esc(s.cashier)+'</div>':'')+(s.cust_id?'<div>'+custKind(s.cust_id)+': <b>'+esc(s.cust_name)+'</b> ('+esc(s.cust_id)+')</div>':'')+'<hr>';
+  var h = (P.logo?'<div class="c">'+P.logo+'</div>':'')+'<div class="c sh">'+title+'</div>'+(P.tag?'<div class="c">'+P.tag+'</div>':'')+(addr?'<div class="c">'+addr+'</div>':'')+(ph?'<div class="c">'+ph+'</div>':'')+
+    (P.branch?'<div class="c">'+P.branch+'</div>':'')+'<hr>'+
+    '<div>'+(isRet?'CREDIT NOTE ':'Bill ')+'<b>'+esc(s.bill_no)+'</b></div><div>'+esc(s.created)+'  ('+esc(s.mode)+')</div>'+(P.cashier?'<div>Cashier: '+P.cashier+'</div>':'')+(s.cust_id?'<div>'+custKind(s.cust_id)+': <b>'+esc(s.cust_name)+'</b> ('+esc(s.cust_id)+')</div>':'')+'<hr>';
   s.items.forEach(function(l){
     h += '<div class="it">'+esc(l.name)+'</div><div class="ln"><span>'+l.qty+' x '+n2(l.price)+(sdTxt(l)?'  '+sdTxt(l):'')+'</span><span>'+n2(l.line_total)+'</span></div>';
   });
@@ -2804,7 +2866,7 @@ function receiptHTML(s, paper){
   h += '<div class="ln"><span>'+(isRet?'Refund by':'Paid by')+'</span><span>'+esc(PAYN[s.pay||'CASH'])+'</span></div>';
   if(!isRet && (s.pay||'CASH')==='CASH') h += '<div class="ln"><span>Tendered</span><span>'+n2(s.tendered)+'</span></div><div class="ln"><span>Change</span><span>'+n2(s.change)+'</span></div>';
   if(s.cust_id) h += '<div class="ln"><span>'+(s.points<0?'Points removed':'Points earned')+'</span><span>'+n2(Math.abs(s.points||0))+'</span></div>';
-  h += '<hr><div class="c">'+foot+'</div><div class="c" style="margin-top:6px">.</div>';
+  h += '<hr>'+P.retBox()+(foot?'<div class="c">'+foot+'</div>':'')+P.barcode+'<div class="c" style="margin-top:6px">.</div>';
   return h;
 }
 function printBill(s){
@@ -2813,7 +2875,8 @@ function printBill(s){
   r.className = paper==='A4' ? 'pA4' : (paper==='58' ? 'p58' : 'p80');
   r.innerHTML = receiptHTML(s, paper);
   $('#pageStyle').textContent = paper==='A4' ? '@page{size:A4;margin:14mm}' : '@page{size:auto;margin:2mm}';
-  setTimeout(function(){ window.print(); }, 80);
+  var ready = $$('img', r).map(function(i){ return i.decode ? i.decode().catch(function(){}) : null; });
+  Promise.all(ready).then(function(){ setTimeout(function(){ window.print(); }, 80); });
 }
 function printLast(){
   var b = A.bill;
@@ -2892,10 +2955,10 @@ function renderHistory(){
 }
 function viewBill(id){
   var b = A.bills.filter(function(x){ return x.bill_id===id; })[0]; if(!b) return;
-  modal({title:'Bill '+b.bill_no, wide:true, html:'<div style="max-width:420px;margin:auto;background:#fff;border:1px dashed #94a3b8;padding:12px;font-family:\'Courier New\',monospace;font-size:13px" id="rcpPrev"></div><div style="margin-top:8px;color:var(--muted);font-size:12px;text-align:center">ID: '+esc(b.bill_id)+' · '+(b.synced?'synced '+esc(b.synced_at):'pending sync')+'</div>',
-    buttons:[{id:'close',label:'Close'},{id:'print',label:'Print',cls:'b-teal',primary:true}],
+  modal({title:'Bill '+b.bill_no, wide:true, html:'<div style="width:72mm;max-width:100%;box-sizing:border-box;margin:auto;border:1px dashed #94a3b8" class="bpv p80" id="rcpPrev"></div><div style="margin-top:8px;color:var(--muted);font-size:12px;text-align:center">ID: '+esc(b.bill_id)+' · '+(b.synced?'synced '+esc(b.synced_at):'pending sync')+'</div>',
+    buttons:[{id:'close',label:'Close'},{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'print',label:'Print',cls:'b-teal',primary:true}],
     onOpen:function(root){ $('#rcpPrev',root).innerHTML = receiptHTML(b,'80'); $$('.ln',root).forEach(function(e){ e.style.display='flex'; e.style.justifyContent='space-between'; }); }
-  }).then(function(r){ if(r.id==='print') printBill(b); });
+  }).then(function(r){ if(r.id==='wa') waBill(b); if(r.id==='print') printBill(b); });
 }
 
 /* =====================================================================
@@ -3118,12 +3181,12 @@ function testConnection(){
    NAVIGATION + EVENTS
    ===================================================================== */
 function showView(v){
-  if((v==='dash' || v==='users' || v==='backup' || v==='offers' || v==='vip') && !isAdmin()) v = 'bill';
-  ['bill','hist','rep','backup','set','dash','users','offers','vip'].forEach(function(n){ $('#v-'+n).classList.toggle('hidden', n!==v); });
-  $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v || (b.dataset.v==='set' && (v==='users'||v==='backup'||v==='offers'||v==='vip'))); });
+  if((v==='dash' || v==='users' || v==='backup' || v==='offers' || v==='vip' || v==='billset') && !isAdmin()) v = 'bill';
+  ['bill','hist','rep','backup','set','dash','users','offers','vip','billset'].forEach(function(n){ $('#v-'+n).classList.toggle('hidden', n!==v); });
+  $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v || (b.dataset.v==='set' && (v==='users'||v==='backup'||v==='offers'||v==='vip'||v==='billset'))); });
   $$('.stabs button[data-s]').forEach(function(b){ b.classList.toggle('on', b.dataset.s===v); });
   $('#mBar').classList.toggle('hidden', v!=='bill'); document.body.classList.toggle('onbill', v==='bill');
-  if(v==='dash') admLoad(); if(v==='vip') custTabLoad(); if(v==='users') usersLoad(); if(v==='offers') offersRender(); if(v==='hist') renderHistory(); if(v==='rep') repInit(); if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
+  if(v==='dash') admLoad(); if(v==='vip') custTabLoad(); if(v==='billset') billLoadForm(); if(v==='users') usersLoad(); if(v==='offers') offersRender(); if(v==='hist') renderHistory(); if(v==='rep') repInit(); if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
 }
 function bindEvents(){
   $$('#nav button').forEach(function(b){ b.onclick = function(){ showView(b.dataset.v); }; });
@@ -3163,7 +3226,7 @@ function bindEvents(){
   $('#bOffer').onclick = function(){ A.bill.noOffer = !A.bill.noOffer; renderBill(); setStatus(A.bill.noOffer ? 'Offers are OFF for this bill.' : 'Offers are ON for this bill.', A.bill.noOffer); focusEntry(); };
   $('#refBill').addEventListener('change', function(){ A.bill.refBill = this.value.trim(); A.bill.lines.forEach(refApply); refCust(); renderBill(); });
   $('#custVer').onclick = function(){ verifyDlg(A.bill.custId); }; $('#custOff').onclick = custOffersDlg; $('#custBtn').onclick = custPick; $('#custClear').onclick = function(){ setCust(null); };
-  vipBind(); memBind(); setInterval(unredFlush, 60000);
+  vipBind(); memBind(); billBind(); setInterval(unredFlush, 60000);
   $('#grid').addEventListener('click', function(e){
     var tr = e.target.closest('tr[data-i]'); if(!tr) return;
     A.lastLine = Number(tr.dataset.i); $$('#grid tr').forEach(function(x){ x.classList.toggle('sel', x===tr); }); showLine(A.lastLine);
@@ -4658,9 +4721,198 @@ function otpBoxes(inp, errEl){
   paint();
 }
 var LOCK_SVG = '<div class="otpLock"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg></div>';
+/* =====================================================================
+   BILL DESIGN  (logo, shop header, return note, invoice barcode)
+   ===================================================================== */
+var RETURN_TEXT = '3 நாட்களுக்குள் return (நிபந்தனைகள் உண்டு)\nIce cream, food பொருட்கள் return இல்லை';
+var C128 = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112').split(' ');
+/* Code 128 (set B): the bar widths that a scanner reads */
+function code128(text){
+  var codes = [104], sum = 104, i, t = String(text).replace(/[^\x20-\x7e]/g,'');
+  for(i=0;i<t.length;i++){ var v = t.charCodeAt(i)-32; codes.push(v); sum += v*(i+1); }
+  codes.push(sum%103, 106);
+  return codes.map(function(c){ return C128[c]; }).join('');
+}
+function barcodeSVG(text){
+  var w = code128(text), x = 10, r = '';
+  for(var i=0;i<w.length;i++){ var n = Number(w.charAt(i)); if(i%2===0) r += '<rect x="'+x+'" y="0" width="'+n+'" height="46"/>'; x += n; }
+  return '<svg class="bc" viewBox="0 0 '+(x+10)+' 46" preserveAspectRatio="none" fill="#000" shape-rendering="crispEdges">'+r+'</svg>';
+}
+/* everything the bill header / footer needs, from the settings */
+function billParts(s){
+  var br = setBool('Bill_Branch_Addr', false) ? (A.branches||[]).filter(function(b){ return b.Branch_ID===s.branch_id; })[0] : null;
+  var lines = function(t){ return esc(t).replace(/\r?\n/g,'<br>'); };
+  var logo = String(setting('Bill_Logo',''));
+  return {
+    logo: /^data:image\/(png|jpe?g);base64,[A-Za-z0-9+\/=]+$/.test(logo) ? '<img class="logo '+esc(setting('Bill_Logo_Size','m'))+'" alt="" src="'+logo+'">' : '',
+    title: esc(setting('Store_Name','My Store')),
+    tag: lines(setting('Bill_Tagline','')),
+    addr: lines((br && br.Address) || setting('Store_Address','')),
+    ph: lines((br && br.Phone) || setting('Store_Phone','')),
+    branch: setBool('Bill_Show_Branch', true) ? esc(s.branch_name) : '',
+    cashier: setBool('Bill_Show_Cashier', true) && s.cashier ? esc(s.cashier) : '',
+    ret: s.type!=='RETURN' && setBool('Bill_Show_Return', true) ? lines(setting('Bill_Return_Text', RETURN_TEXT)) : '',
+    foot: lines(setting('Footer_Text','')),
+    retBox: function(){
+      if(!this.ret) return '';
+      var qr = setBool('Bill_Show_QR', true) && returnsLink() ? qrSVG(returnsLink()) : '';
+      return qr ? '<div class="rt q">'+qr+'<div>'+this.ret+'<small>Scan: return விதிகள்</small></div></div>' : '<div class="rt">'+this.ret+'</div>';
+    },
+    barcode: setBool('Bill_Show_Barcode', true) && s.bill_no && s.bill_no!=='DRAFT' ? '<div class="bcw">'+barcodeSVG(s.bill_no)+'<div>'+esc(s.bill_no)+'</div></div>' : ''
+  };
+}
+
+var BILL_KEYS = ['Store_Name','Bill_Tagline','Store_Address','Store_Phone','Bill_Return_Text','Footer_Text','Bill_Show_Return','Bill_Show_Barcode','Bill_Show_QR','Bill_Rules','Bill_Show_Branch','Bill_Show_Cashier','Bill_Branch_Addr','Bill_Logo','Bill_Logo_Size'];
+var BILL = {draft:null, paper:''};
+function billDraftFromSettings(){
+  var d = {};
+  BILL_KEYS.forEach(function(k){ d[k] = A.settings[k]==null ? '' : String(A.settings[k]); });
+  if(!d.Bill_Return_Text) d.Bill_Return_Text = RETURN_TEXT;
+  if(!d.Bill_Rules) d.Bill_Rules = RETURN_RULES;
+  if(!d.Bill_Logo_Size) d.Bill_Logo_Size = 'm';
+  ['Bill_Show_Return','Bill_Show_Barcode','Bill_Show_QR','Bill_Show_Branch','Bill_Show_Cashier'].forEach(function(k){ d[k] = setBool(k, true) ? 'TRUE' : 'FALSE'; });
+  d.Bill_Branch_Addr = setBool('Bill_Branch_Addr', false) ? 'TRUE' : 'FALSE';
+  return d;
+}
+/* run fn as if the draft were already saved (for the preview and test print) */
+function withDraft(fn){
+  var keep = A.settings, merged = {}, k;
+  for(k in keep) merged[k] = keep[k];
+  for(k in BILL.draft) merged[k] = BILL.draft[k];
+  A.settings = merged;
+  try{ return fn(); } finally { A.settings = keep; }
+}
+function sampleSale(){
+  return {bill_no:A.branchId+'-00001', branch_id:A.branchId, branch_name:branchName(), created:ymd()+' 10:30', date:ymd(), type:'SALE', mode:'Retail', cashier:(A.session&&A.session.name)||'Cashier', pay:'CASH',
+    subtotal:850, bill_disc_pct:0, discount_amt:0, tax_amt:0, total:850, tendered:1000, change:150,
+    items:[{sku:'001',name:'Sample item one',qty:2,price:300,disc_pct:0,tax_pct:0,line_total:600},{sku:'002',name:'Sample item two',qty:1,price:250,disc_pct:0,tax_pct:0,line_total:250}]};
+}
+function billPreview(){
+  var box = $('#bdView'); if(!box || !BILL.draft) return;
+  var paper = BILL.paper || cfg.paper || '80';
+  $$('#bdPaper button').forEach(function(b){ b.classList.toggle('on', b.dataset.p===paper); });
+  box.className = 'bpv ' + (paper==='A4' ? 'pA4' : paper==='58' ? 'p58' : 'p80');
+  box.innerHTML = withDraft(function(){ return receiptHTML(sampleSale(), paper); });
+}
+function billLoadForm(){
+  BILL.draft = billDraftFromSettings();
+  $$('#v-billset [data-k]').forEach(function(el){ var v = BILL.draft[el.dataset.k]; if(el.type==='checkbox') el.checked = v==='TRUE'; else el.value = v; });
+  billLogoBox(); billPreview();
+  $('#bdQrNote').innerHTML = returnsLink() ? 'Scan page: <a href="'+esc(returnsLink())+'" target="_blank" rel="noopener">'+esc(returnsLink())+'</a> (shows the saved rules)' : '<b style="color:var(--red)">This page is opened from a file, so the QR is not printed. Open the system from your web address.</b>';
+}
+function billLogoBox(){
+  var has = !!BILL.draft.Bill_Logo;
+  $('#bdLogo').innerHTML = has ? '<img alt="logo" src="'+esc(BILL.draft.Bill_Logo)+'">' : '<span>No logo</span>';
+  $('#bdDel').classList.toggle('hidden', !has);
+}
+/* shrink the picture so that it fits in one Google Sheet cell and prints quickly */
+function billLogoFile(file){
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ toast('Choose a picture file (PNG or JPG).'); return; }
+  var url = URL.createObjectURL(file), img = new Image();
+  img.onload = function(){
+    URL.revokeObjectURL(url);
+    var out = '', w = Math.min(360, img.width);
+    while(w>=60){
+      var c = document.createElement('canvas'); c.width = w; c.height = Math.max(1, Math.round(img.height*w/img.width));
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+      out = c.toDataURL('image/png'); if(out.length>40000) out = c.toDataURL('image/jpeg', 0.85);
+      if(out.length<=40000) break;
+      w = Math.floor(w*0.8);
+    }
+    if(!out || out.length>40000){ toast('This picture is too detailed. Use a simpler logo.'); return; }
+    BILL.draft.Bill_Logo = out; billLogoBox(); billPreview();
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast('Could not read this picture.'); };
+  img.src = url;
+}
+function billSave(){
+  if(!navigator.onLine){ toast('Saving the bill design needs internet.'); return; }
+  if(!BILL.draft.Store_Name.trim()){ toast('Enter the shop name.'); return; }
+  var btn = $('#bdSave'); btn.disabled = true;
+  var sent = {}; BILL_KEYS.forEach(function(k){ sent[k] = BILL.draft[k]; });
+  postApi({action:'bill_save', cfg:sent}).then(function(r){
+    btn.disabled = false;
+    if(!r.ok){ info('Bill design', r.error==='Unknown action' ? 'Update the Apps Script (Code.gs) and deploy a New version first.' : r.error); return; }
+    BILL_KEYS.forEach(function(k){ A.settings[k] = sent[k]; });
+    toast('Bill design saved for all branches'); refreshCatalog(true);
+  }, function(){ btn.disabled = false; toast('No internet. Not saved.'); });
+}
+function billBind(){
+  $$('#v-billset [data-k]').forEach(function(el){ el[el.type==='checkbox' ? 'onchange' : 'oninput'] = function(){ BILL.draft[el.dataset.k] = el.type==='checkbox' ? (el.checked?'TRUE':'FALSE') : el.value; billPreview(); }; });
+  $('#bdPick').onclick = function(){ $('#bdFile').click(); };
+  $('#bdFile').onchange = function(){ billLogoFile(this.files[0]); this.value = ''; };
+  $('#bdDel').onclick = function(){ BILL.draft.Bill_Logo = ''; billLogoBox(); billPreview(); };
+  $$('#bdPaper button').forEach(function(b){ b.onclick = function(){ BILL.paper = b.dataset.p; billPreview(); }; });
+  $('#bdSave').onclick = billSave;
+  $('#bdReset').onclick = function(){ billLoadForm(); toast('Changes undone'); };
+  $('#bdTest').onclick = function(){
+    var paper = BILL.paper || cfg.paper || '80', keep = cfg.paper;
+    withDraft(function(){ cfg.paper = paper; try{ printBill(sampleSale()); } finally { cfg.paper = keep; } });
+  };
+}
+
+/* =====================================================================
+   RETURN RULES (small QR on the bill -> public page)  ·  BILL BY WHATSAPP
+   ===================================================================== */
+var RETURN_RULES = ['Ice cream, fresh, frozen, food : Return இல்லை', 'Toys : 3 நாள், பாவிக்காமல், box உடன்', 'Books : 3 நாள், சேதமில்லாமல்',
+  'மற்ற பொருட்கள் : 3 நாள், பாவிக்காமல், original pack உடன்', 'பழுதான பொருள் : எங்களிடம் தெரிவிக்கவும்'].join('\n');
+/* phones can open the rules only when the system is on a web address */
+function returnsLink(){ return /^https?:/i.test(location.protocol) ? location.href.split('#')[0] + '#returns' : ''; }
+var QR_MEMO = {};
+function qrSVG(text){
+  if(QR_MEMO[text]) return QR_MEMO[text];
+  var M = qrMatrix(text); if(!M) return '';
+  var n = M.length, q = 2, d = '';
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(M[r][c]) d += 'M'+(c+q)+' '+(r+q)+'h1v1h-1z';
+  return (QR_MEMO[text] = '<svg class="qrs" viewBox="0 0 '+(n+2*q)+' '+(n+2*q)+'" shape-rendering="crispEdges"><path fill="#000" d="'+d+'"/></svg>');
+}
+function returnsPage(){
+  $('#login').classList.add('hidden'); $('#app').classList.add('hidden'); document.title = 'Return rules';
+  var w = document.createElement('div'); w.id = 'vipPub';
+  w.innerHTML = '<div class="vbox rrBox"><div class="vtop"><h2 id="rrShop">Return rules</h2><small>Return and exchange rules · return விதிகள்</small></div><div class="vin" id="rrBody"><p style="text-align:center">Loading…</p></div></div>';
+  document.body.appendChild(w);
+  var show = function(r){
+    if(r.shopName) $('#rrShop').textContent = r.shopName;
+    var rows = String(r.rules || RETURN_RULES).split(/\r?\n/).filter(function(x){ return x.trim(); }).map(function(x){
+      var i = x.search(/[:|]/), a = i<0 ? x : x.slice(0,i), b = i<0 ? '' : x.slice(i+1);
+      return '<div class="rrRow'+(b?'':' one')+'"><b>'+esc(a.trim())+'</b>'+(b?'<span>'+esc(b.trim())+'</span>':'')+'</div>'; }).join('');
+    $('#rrBody').innerHTML = '<p class="rrTop">'+esc(r.note || RETURN_TEXT).replace(/\r?\n/g,'<br>')+'</p>'+rows+'<p class="rrEnd">Return செய்யும்போது bill-ஐக் கொண்டு வாருங்கள்.'+(r.phone?'<br>'+esc(r.phone):'')+(r.date?'<br><small>Last updated: '+esc(r.date)+'</small>':'')+'</p>';
+  };
+  fetchJson(apiUrl({action:'return_rules'}), {}, 30000).then(function(r){ if(!r.ok) throw new Error(r.error); show(r); })
+    .catch(function(){ $('#rrBody').innerHTML = '<p style="text-align:center">Could not load the rules. Please check your internet and try again, or ask at the counter.</p>'; });
+}
+function billText(s){
+  var sym = cur(), m = function(x){ return (x<0?'-':'')+sym+n2(Math.abs(x)); }, L = ['*'+setting('Store_Name','My Store')+'*', (s.type==='RETURN'?'Credit note ':'Bill ')+s.bill_no, s.created, ''];
+  s.items.forEach(function(l){ L.push(l.name, '  '+l.qty+' x '+n2(l.price)+' = '+n2(l.line_total)); });
+  L.push('');
+  var disc = rnd2((s.discount_amt||0) - (s.redeem||0));
+  if(disc) L.push('Discount: -'+n2(disc));
+  if(s.redeem>0) L.push('Paid with points: -'+n2(s.redeem));
+  L.push('*'+(s.type==='RETURN'?'REFUND':'TOTAL')+': '+m(s.total)+'*');
+  if(s.cust_id) L.push((s.points<0?'Points removed: ':'Points earned: ')+n2(Math.abs(s.points||0)));
+  if(s.type!=='RETURN' && setBool('Bill_Show_Return', true)){
+    L.push('', String(setting('Bill_Return_Text', RETURN_TEXT)));
+    if(setBool('Bill_Show_QR', true) && returnsLink()) L.push('Return விதிகள்: '+returnsLink());
+  }
+  var thanks = setting('Footer_Text',''); if(thanks) L.push('', thanks);
+  return L.join('\n');
+}
+function waNumber(p){ var n = String(p||'').replace(/\D/g,''); if(n.length===10 && n.charAt(0)==='0') n = '94'+n.slice(1); else if(n.length===9) n = '94'+n; return n.length>=11 && n.length<=15 ? n : ''; }
+function waBill(s){
+  var go = function(phone){
+    var n = waNumber(phone); if(!n){ toast('Enter a valid WhatsApp number.'); return; }
+    window.open('https://wa.me/'+n+'?text='+encodeURIComponent(billText(s)), '_blank');
+  };
+  var c = s.cust_id ? vipById(s.cust_id) : null;
+  if(c && waNumber(c.phone)){ go(c.phone); return; }
+  askInput('Send bill by WhatsApp', 'Customer WhatsApp number', '', 'tel').then(function(v){ if(v) go(v); });
+}
+
 function start(){
   if(/^#vip/i.test(location.hash)){ initBrand(); vipForm(true); return; }     // customer registration page (no login)
   if(/^#join/i.test(location.hash)){ initBrand(); joinForm(); return; }
+  if(/^#returns/i.test(location.hash)){ initBrand(); returnsPage(); return; }
   initBrand(); initFs(); A.bill = newBill('Retail'); bindEvents(); admBind(); bindLogin(); setMulti(lsGet('pos_multi','0')==='1'); setStatus('Ready.', false);
   if(NO_LOGIN){ enterApp({token:'open', role:'ADMIN', user:'admin', name:'Admin', exp:9e15, branches:[]}); return; }
   var s = loadSession();
