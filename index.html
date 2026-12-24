@@ -820,6 +820,21 @@ button.vipGold{box-shadow:0 4px 14px rgba(201,163,78,.45);font-weight:800}
 .rrTop{font-weight:800;text-align:center;border:1.5px solid #c9a34e;background:#fdf8e8;border-radius:12px;padding:10px;margin:0 0 12px}
 .rrRow{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #eee3cc}.rrRow b{color:#5c3620;flex:1}.rrRow span{flex:1;text-align:right}
 .rrEnd{text-align:center;color:#6f6250;font-size:13.5px;margin-bottom:0}
+#sysWarn{background:#dc2626;color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14px;flex:none}
+#sysWarn.hidden{display:none}#sysWarn small{opacity:.9;font-size:12px}#sysWarn button{background:#fff;color:#b91c1c;flex:none;font-weight:800}
+.syA{display:flex;gap:10px;align-items:flex-start;flex:none;background:#fff5f5;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:14px;padding:10px 13px;text-align:left}
+.syA.rd{background:#fff;border-color:#e6e9f2;border-left-color:#94a3b8}.syA .syTx{flex:1;min-width:0}.syA .ta{white-space:pre-line;font-size:13.5px;font-weight:600}
+.syA .en{white-space:pre-line;font-size:12px;color:#475569;margin-top:6px}.syA small{color:#94a3b8}.syA button{flex:none;font-size:12px;padding:5px 10px}
+.k-sys{--c:#be123c;--bg:#fff1f2}
+#dHealth{margin-bottom:12px}.hsTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hsTop h3{margin:0}
+.hsTest{background:#7c3aed;color:#fff;border-radius:10px;padding:8px 12px;margin-top:8px;font-weight:700}
+.hsUse{display:flex;justify-content:space-between;margin:10px 0 4px;font-weight:600}
+.pbar{position:relative;height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%}.pbar s{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.hsGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.hsGrid>div{border:1px solid #e6e9f2;border-radius:12px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+.hsGrid span{display:block;font-size:12px;color:#64748b}.hsGrid b{display:block;font-size:15px}.hsGrid small{color:#94a3b8;font-size:11.5px}
+.hsNote{color:#64748b;font-size:12.5px;margin:6px 0}.bad,.hsGrid b.bad{color:#dc2626}.hsAlerts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.stRep{max-height:68vh;overflow:auto}.stRep h4{margin:14px 0 6px}.stRep td{vertical-align:top}
+@media (max-width:800px){.hsGrid{grid-template-columns:1fr 1fr}.syA{flex-wrap:wrap}#sysWarn{flex-wrap:wrap}}
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -1117,6 +1132,7 @@ td.pm{white-space:nowrap}
   <div id="mBar" class="hidden"><div><small id="mLbl">Total</small><b id="mTot">0.00</b></div><button class="b-green" id="mTender" type="button">TENDER</button></div>
   <div id="banner" class="hidden"></div>
   <div id="bkBanner" class="hidden"></div>
+  <div id="sysWarn" class="hidden" role="alert"></div>
   <div id="status">Ready.</div>
 
   <!-- ================= BILLING ================= -->
@@ -1299,6 +1315,7 @@ td.pm{white-space:nowrap}
         <button class="b-teal" id="dPrint">Print report</button>
       </div>
     </div>
+    <div class="card" id="dHealth"></div>
     <div class="kpis" id="kpis"></div>
     <div class="charts" id="dCharts"></div>
     <div class="card insCard" id="dIns"></div>
@@ -1602,8 +1619,10 @@ function alertLists(days){
 function updAlertBadge(){
   var b = $('#alBd'); if(!b) return;
   var L = alertLists(Number(setting('Expiry_Warn_Days',30))||30), n = L.ex.length + L.soon.length + L.low.length;
+  var sy = sysUnread() + localProblems().length; n += sy;
   b.textContent = n ? (n>99?'99+':n) : ''; $('#btnAlerts').classList.toggle('ring', n>0);
   if(!A.alertShown && A.session && A.catalog.length && !$('#app').classList.contains('hidden')){ A.alertShown = true; if((L.ex.length + L.soon.length) > 0) setTimeout(function(){ if(!$('.mback')) alertsDlg(); }, 700); }     // shown once after every login
+  if(!A.sysShown && sysUnread()>0 && !$('.mback') && !$('#app').classList.contains('hidden') && !(A.bill && A.bill.lines.length)){ A.sysShown = true; setTimeout(function(){ if(!$('.mback')) alertsDlg('sys'); }, 900); }
 }
 /* Alerts window. To add a new kind of alert later, add one entry here: rows(days) returns {c, tag, detail, rank} per item. */
 var ALERT_TYPES = [
@@ -1611,39 +1630,46 @@ var ALERT_TYPES = [
   {id:'soon', label:'Expiring soon', icon:'clock', rows:function(days){ return alertLists(days).soon.map(function(o){ return {c:o.c, rank:o.d, tag:o.d===0?'Today':o.d===1?'1 day left':o.d+' days left', detail:'Expires on '+o.c.exp}; }); }},
   {id:'low', label:'Low stock', icon:'bag', rows:function(days){ return alertLists(days).low.map(function(o){ return {c:o.c, rank:0, tag:'Low stock', detail:'Minimum level '+o.c.minq}; }); }}
 ];
-function alertsDlg(){
-  var days = Number(setting('Expiry_Warn_Days',30))||30, pick = 'all', q = '', shown = [];
+function alertsDlg(start){
+  var days = Number(setting('Expiry_Warn_Days',30))||30, pick = start || 'all', q = '', shown = [], syShown = [];
   var html = '<div class="alx"><div class="alCards" id="alCards"></div>'+
     '<div class="alBar"><label class="vfind"><i class="ic search"></i><input id="alQ" placeholder="Search item, SKU or batch" autocomplete="off"></label>'+
     '<div class="alDaysBox"><span>Expiring within</span>'+[7,30,60,90].map(function(n){ return '<button type="button" data-d="'+n+'">'+n+'</button>'; }).join('')+'<input id="alDays" type="number" min="1" max="365" value="'+days+'" aria-label="days"><span>days</span></div>'+
     '<div class="alOut"><button type="button" class="b-ghost" id="alPrint"><i class="ic print"></i> Print</button><button type="button" class="b-ghost" id="alCsv"><i class="ic down"></i> CSV</button></div></div>'+
     '<div id="alBody" class="alList"></div><div class="alTip">'+(isAdmin() ? 'Tap an item to edit it. Set Expiry date and Min stock in Add/Edit Item or in the Excel import.' : 'Please check these items before selling. Tell the admin about expired items.')+'</div></div>';
   return modal({title:'Alerts', html:html, wide:true, buttons:[{id:'cancel',label:'Close',primary:true}], onOpen:function(root, close){
-    dlgHead(root, 'clock', 'Expiry and stock alerts', 'Items that need your attention', 860);
+    dlgHead(root, 'clock', 'Alerts', 'System, expiry and stock', 860);
     var draw = function(){
       var d = Math.max(1, Number($('#alDays',root).value)||30), all = [];
       var groups = ALERT_TYPES.map(function(t){ var rows = t.rows(d); rows.forEach(function(r){ r.t = t; }); all = all.concat(rows); return {t:t, n:rows.length}; });
-      $('#alCards',root).innerHTML = [{t:{id:'all', label:'All alerts', icon:'view'}, n:all.length}].concat(groups).map(function(g){
+      var syNew = sysRows(false).length;
+      $('#alCards',root).innerHTML = [{t:{id:'all', label:'All alerts', icon:'view'}, n:all.length+syNew}, {t:{id:'sys', label:'System', icon:'clock'}, n:syNew}].concat(groups).map(function(g){
         return '<button type="button" class="alCard k-'+g.t.id+(pick===g.t.id?' on':'')+'" data-k="'+g.t.id+'"><i class="ic '+g.t.icon+'"></i><span><b>'+g.n+'</b><small>'+g.t.label+'</small></span></button>'; }).join('');
       $$('#alCards button',root).forEach(function(b){ b.onclick = function(){ pick = b.dataset.k; draw(); }; });
       $$('.alDaysBox button',root).forEach(function(b){ b.classList.toggle('on', Number(b.dataset.d)===d); });
       var s = q.trim().toLowerCase();
       shown = all.filter(function(r){ return (pick==='all' || r.t.id===pick) && (!s || (r.c.name+' '+r.c.sku+' '+(r.c.bar||'')+' '+(r.c.batch||'')).toLowerCase().indexOf(s)>=0); });
-      $('#alBody',root).innerHTML = shown.length ? shown.map(function(r,i){
+      syShown = (pick==='all'||pick==='sys') ? sysRows(pick==='sys').filter(function(a){ return !s || (a.ta+' '+a.en).toLowerCase().indexOf(s)>=0; }) : [];
+      var syHtml = syShown.map(sysRowHtml).join('');
+      if(pick==='sys' && sysUnread()) syHtml = '<div style="text-align:right;flex:none"><button type="button" class="b-ghost" id="alAllRead">Mark all read</button></div>'+syHtml;
+      $('#alBody',root).innerHTML = syHtml + (shown.length ? shown.map(function(r,i){
         return '<button type="button" class="alItem k-'+r.t.id+(isAdmin()?' can':'')+'" data-i="'+i+'"><span class="alIc"><i class="ic '+r.t.icon+'"></i></span>'+
           '<span class="alNm"><b>'+esc(r.c.name)+'</b><small>'+esc(r.c.sku)+(r.c.batch?' · batch '+esc(r.c.batch):'')+'</small><small>'+esc(r.detail)+'</small></span>'+
           '<span class="alQty"><b>'+stockOf(r.c.sku)+'</b><small>in stock</small></span><span class="alTag">'+esc(r.tag)+'</span></button>'; }).join('')
-        : '<div class="alNone"><i class="ic check"></i><b>'+(s ? 'Nothing matches your search' : 'All clear')+'</b><span>'+(s ? 'Try another name or SKU.' : 'There are no items in this list.')+'</span></div>';
+        : (syShown.length ? '' : '<div class="alNone"><i class="ic check"></i><b>'+(s ? 'Nothing matches your search' : 'All clear')+'</b><span>'+(s ? 'Try another name or SKU.' : 'There is nothing in this list.')+'</span></div>'));
+      $$('#alBody [data-sm]',root).forEach(function(b){ b.onclick = function(){ sysMark([b.dataset.sm], b.dataset.to==='1').then(draw); }; });
+      var ar = $('#alAllRead',root); if(ar) ar.onclick = function(){ sysMark('all', true).then(draw); };
       $$('#alBody .alItem',root).forEach(function(b){ b.onclick = function(){ if(!isAdmin()) return; var it = A.bySku[shown[Number(b.dataset.i)].c.sku.toLowerCase()]; if(it){ close('x'); setTimeout(function(){ itemDlg(it); }, 50); } }; });
     };
-    var data = function(){ return shown.map(function(r){ return [r.t.label, r.c.sku, r.c.name, r.c.batch||'', r.c.exp||'', stockOf(r.c.sku), r.tag]; }); };
+    var data = function(){ return syShown.map(function(a){ return ['System', '', a.en, '', a.at||'', '', a.read?'Read':'Unread']; }).concat(shown.map(function(r){ return [r.t.label, r.c.sku, r.c.name, r.c.batch||'', r.c.exp||'', stockOf(r.c.sku), r.tag]; })); };
     var head = ['Alert','SKU','Item','Batch','Expiry','In stock','Status'];
     $('#alQ',root).oninput = function(){ q = this.value; draw(); };
     $('#alDays',root).oninput = draw;
     $$('.alDaysBox button',root).forEach(function(b){ b.onclick = function(){ $('#alDays',root).value = b.dataset.d; draw(); }; });
-    $('#alCsv',root).onclick = function(){ if(!shown.length){ toast('Nothing to export'); return; } download('alerts_'+ymd()+'.csv', '\ufeff'+[head].concat(data()).map(function(r){ return r.map(csvCell).join(','); }).join('\r\n'), 'text/csv'); };
-    $('#alPrint').onclick = function(){ if(!shown.length){ toast('Nothing to print'); return; } printHtml('<h2>Expiry and stock alerts - '+ymd()+'</h2><table><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+data().map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>', 'A4'); };
+    $('#alCsv',root).onclick = function(){ if(!data().length){ toast('Nothing to export'); return; } download('alerts_'+ymd()+'.csv', '\ufeff'+[head].concat(data()).map(function(r){ return r.map(csvCell).join(','); }).join('\r\n'), 'text/csv'); };
+    $('#alPrint').onclick = function(){ if(!data().length){ toast('Nothing to print'); return; } printHtml('<h2>Expiry and stock alerts - '+ymd()+'</h2><table><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+data().map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>', 'A4'); };
     draw();
+    sysFetch().then(function(){ if(document.body.contains(root)) draw(); });
   }});
 }
 function pendingQtyBySku(){
@@ -1684,13 +1710,14 @@ function fetchJson(url, opt, ms){
 function refreshCatalog(silent){
   if(!cfg.url || !tok()){ if(!silent) setStatus('Not logged in, or server URL missing.', true); return Promise.resolve(false); }
   if(!navigator.onLine){ if(!silent) setStatus('Offline - using cached catalog.', true); return Promise.resolve(false); }
-  var url; try{ url = apiUrl({action:'catalog', token:tok()}); }catch(e){ setStatus(e.message,true); return Promise.resolve(false); }
+  var url; try{ var hb = hbData(); url = apiUrl({action:'catalog', token:tok(), dev:hb.dev, branch:hb.branch, pend:hb.pend, age:hb.age, sync:hb.sync}); }catch(e){ setStatus(e.message,true); return Promise.resolve(false); }
   return fetchJson(url, {}, 40000).then(function(p){
     if(!p.ok) throw new Error(p.error || 'catalog failed');
+    if(p.sys){ A.sys = p.sys.alerts; delete p.sys; }          // admin alerts are not stored with the catalog
     return kvSet('catalog', p).then(function(){
       applyCatalogPayload(p);
       if(!silent) setStatus('Catalog updated: '+p.count+' items.', false);
-      renderBill(); return true;
+      renderBill(); updAlertBadge(); return true;
     });
   }).catch(function(e){ if(!silent) setStatus('Catalog refresh failed: '+e.message, true); return false; });
 }
@@ -2819,7 +2846,7 @@ function commit(tn, chg, pay){
       kv.put({k:'billSeq', v:n}); t.objectStore('bills').put(snap);
     };
   }).then(function(){
-    A.bills.push(snap); A.lastBill = snap;
+    A.bills.push(snap); A.lastBill = snap; A.saveErr = null; updWarn();
     snap.items.forEach(function(l){ A.stock[l.sku] = stockOf(l.sku) - l.qty; });
     var msg = (isRet ? 'Refund / credit: '+money(Math.abs(snap.total)) : (snap.pay==='CASH' ? 'Change due: '+money(snap.change) : 'Paid by '+PAYN[snap.pay]+': '+money(snap.total)))+(isRet && snap.pay!=='CASH' ? '  ('+PAYN[snap.pay]+')' : '');
     resetBill(); renderChips(); setStatus('Saved '+snap.bill_no+'.   '+msg, false);
@@ -2829,7 +2856,7 @@ function commit(tn, chg, pay){
       modal({title:'Bill saved', html:'<div style="font-size:16px"><b>'+esc(snap.bill_no)+'</b> saved.<div class="big" style="margin-top:6px">'+esc(msg)+'</div></div>',
         buttons:[{id:'no',label:'Close'},{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'print',label:'Print receipt',cls:'b-teal',primary:true}]}).then(function(r){ if(r.id==='print') printBill(snap); if(r.id==='wa') waBill(snap); });
     } else toast('Saved '+snap.bill_no);
-  }).catch(function(e){ info('Checkout failed','The sale could not be completed - nothing was saved.\n'+e.message); });
+  }).catch(function(e){ A.saveErr = e.message; queueAlert('SAVEFAIL', {n:1, err:String(e.message).slice(0,200)}); updWarn(); flushAlerts(); info('Checkout failed','The sale could not be completed - nothing was saved.\n'+e.message); });
 }
 
 /* =====================================================================
@@ -2887,6 +2914,159 @@ function printLast(){
 }
 
 /* =====================================================================
+   SYSTEM HEALTH: red warning, admin alerts, dashboard storage card, Storage Report
+   ===================================================================== */
+function devId(){ var d = lsGet('pos_dev',''); if(!d){ d = Math.random().toString(36).slice(2,10); lsSet('pos_dev', d); } return d; }
+function pendInfo(){
+  var n = 0, old = 0, rej = 0, why = '';
+  (A.bills||[]).forEach(function(b){
+    if(b.synced) return; n++;
+    var t = new Date(String(b.created||'').replace(' ','T')).getTime(); if(t && (!old || t<old)) old = t;
+    if(b.sync_error){ rej++; why = b.sync_error; }
+  });
+  return {n:n, age: old ? Math.max(0, Math.floor((Date.now()-old)/60000)) : 0, rej:rej, why:why};
+}
+function lastSync(){ return lsGet('pos_lastsync_'+A.branchId, ''); }
+function hbData(){ var p = pendInfo(); return {dev:devId(), branch:A.branchId, pend:p.n, age:p.age, sync:lastSync()}; }
+function lsJson(k){ try{ return JSON.parse(lsGet(k,'{}'))||{}; }catch(e){ return {}; } }
+/* problems noticed by this PC: kept until the server has them (also works offline) */
+function queueAlert(type, data){
+  var key = type+'|'+A.branchId;
+  if(lsJson('pos_alsent')[key]===ymd()) return;              // once a day is enough
+  var q = lsJson('pos_alq'); data.type = type; data.branch = A.branchId; q[key] = data; lsSet('pos_alq', JSON.stringify(q));
+}
+var alqBusy = false;
+function flushAlerts(){
+  if(alqBusy || !navigator.onLine || !tok() || !cfg.url) return;
+  var q = lsJson('pos_alq'), key = Object.keys(q)[0]; if(!key) return;
+  alqBusy = true;
+  var o = JSON.parse(JSON.stringify(q[key])); o.action = 'client_alert';
+  postApi(o).then(function(r){
+    if(!r.ok) return;
+    var q2 = lsJson('pos_alq'), s = lsJson('pos_alsent'); delete q2[key]; s[key] = ymd();
+    lsSet('pos_alq', JSON.stringify(q2)); lsSet('pos_alsent', JSON.stringify(s));
+  }).catch(function(){}).then(function(){ alqBusy = false; });
+}
+function localProblems(){
+  var out = []; if(!A.session) return out;
+  var p = pendInfo();
+  if(A.saveErr) out.push({ta:'கடைசி bill இந்த PC-ல் சேமிக்கப்படவில்லை. History-ல் பார்த்து, இல்லையென்றால் மீண்டும் போடுங்கள்.', en:'The last bill was NOT saved on this PC ('+A.saveErr+'). Check History and enter it again.'});
+  if(p.rej) out.push({ta:p.rej+' bill-ஐ Google ஏற்கவில்லை. Admin-இடம் சொல்லுங்கள்.', en:p.rej+' bill(s) were rejected: '+p.why+'. Tell the Admin.'});
+  if(p.n && A.syncErr){
+    var login = /login|expired|disabled/i.test(A.syncErr);
+    out.push({ta:p.n+' bill Google-ல் சேமிக்கப்படவில்லை. '+(login?'Logout செய்து மீண்டும் login செய்யுங்கள்.':'Browser data-வை அழிக்க வேண்டாம்; தானாக மீண்டும் முயலும்.'), en:p.n+' bill(s) not saved to Google: '+A.syncErr+'. They are safe on this PC.'});
+  } else if(p.n && p.age>=10 && p.n>p.rej) out.push({ta:p.n+' bill '+p.age+' நிமிடமாக Pending. Internet பாருங்கள்.', en:p.n+' bill(s) Pending for '+p.age+' minutes. Check the internet.'});
+  return out;
+}
+function updWarn(){
+  var w = $('#sysWarn'); if(!w) return;
+  var L = localProblems();
+  w.classList.toggle('hidden', !L.length);
+  if(!L.length){ w.innerHTML = ''; return; }
+  var h = '<div>'+L.map(function(x){ return '<div><b>⚠ '+esc(x.ta)+'</b> <small>'+esc(x.en)+'</small></div>'; }).join('')+'</div><button type="button" id="swSync">Sync now</button>';
+  if(w.innerHTML!==h){ w.innerHTML = h; $('#swSync').onclick = function(){ syncNow(true); }; }
+}
+var healthN = 0;
+function healthTick(){
+  if(!A.session) return;
+  var p = pendInfo();
+  if(p.n && p.age>=10) queueAlert('PENDING10', {n:p.n, age:p.age});
+  updWarn(); flushAlerts(); updAlertBadge();
+  if(++healthN % 6 === 0 && isAdmin()) sysFetch();            // every 3 minutes
+}
+function sysFetch(){
+  if(!isAdmin() || !navigator.onLine || !tok() || !cfg.url) return Promise.resolve();
+  return postApi({action:'alerts_list'}).then(function(r){ if(r.ok){ A.sys = r.alerts; updAlertBadge(); } }).catch(function(){});
+}
+function sysUnread(){ return (isAdmin() && A.sys) ? A.sys.unread : 0; }
+function sysMark(ids, read){
+  return postApi({action:'alerts_mark', ids:ids, read:read}).then(function(r){
+    if(!r.ok) throw new Error(r.error||'failed'); A.sys = r.alerts; updAlertBadge();
+  }).catch(function(e){ toast('Could not update: '+e.message); });
+}
+function sysRows(all){
+  var out = localProblems().map(function(x){ return {local:true, ta:x.ta, en:x.en, at:'', read:false}; });
+  if(isAdmin() && A.sys) out = out.concat(A.sys.list.filter(function(a){ return all || !a.read; }));
+  return out;
+}
+function sysRowHtml(a){
+  return '<div class="syA'+(a.read?' rd':'')+'"><div class="syTx"><div class="ta">'+esc(a.ta)+'</div><div class="en">'+esc(a.en)+'</div>'+
+    (a.local ? '<small>This PC</small>' : '<small>'+(a.email==='sent'?'E-mail sent':'E-mail not sent yet')+'</small>')+'</div>'+
+    (a.local ? '' : '<button type="button" class="b-ghost" data-sm="'+esc(a.id)+'" data-to="'+(a.read?0:1)+'">'+(a.read?'Mark unread':'Mark read')+'</button>')+'</div>';
+}
+
+/* ---------------- Dashboard card ---------------- */
+var HS = null, hsAt = 0;
+function pctBar(p){
+  var c = p>=80?'#dc2626':p>=70?'#ea580c':p>=60?'#d97706':'#16a34a';
+  return '<div class="pbar"><i style="width:'+Math.min(100,Math.max(p,0.6))+'%;background:'+c+'"></i><s style="left:60%"></s><s style="left:70%"></s><s style="left:80%"></s></div>';
+}
+function healthLoad(force){
+  if(!isAdmin()) return;
+  if(HS && !force && Date.now()-hsAt < 300000){ healthRender(); return; }
+  if(!navigator.onLine){ $('#dHealth').innerHTML = '<h3>System health</h3><div class="hsNote">Needs internet. Pending on this PC: <b>'+pendInfo().n+'</b></div>'; return; }
+  if(!HS) $('#dHealth').innerHTML = '<h3>System health</h3><div class="hsNote">Checking the storage…</div>';
+  postApi({action:'storage_status'}).then(function(r){
+    if(!r.ok) throw new Error(r.error||'failed');
+    HS = r; hsAt = Date.now(); A.sys = r.alerts; updAlertBadge(); healthRender();
+  }).catch(function(e){ $('#dHealth').innerHTML = '<h3>System health</h3><div class="hsNote bad">Could not check: '+esc(e.message)+(/Unknown action/.test(e.message)?' - deploy the new Code.gs first.':'')+'</div><button type="button" class="b-ghost" id="hsRe">Try again</button>'; $('#hsRe').onclick = function(){ healthLoad(true); }; });
+}
+function pendAll(){
+  var other = 0, me = devId(), mine = pendInfo().n;
+  ((HS&&HS.devices)||[]).forEach(function(d){ if(!(d.key&&d.key.indexOf(me)>=0)) other += d.pend; });
+  return mine + other;
+}
+function healthRender(){
+  if(!HS) return;
+  var c = HS.current, f = HS.files.filter(function(x){ return x.no===c.no; })[0] || {};
+  var ls = (HS.devices||[]).map(function(d){ return d.sync; }).filter(String).sort().pop() || lastSync();
+  var bk = HS.backup.err ? '<b class="bad">Failed</b><small>'+esc(HS.backup.err)+'</small>' : '<b>'+esc(HS.backup.at||'Never')+'</b><small>'+(HS.backup.auto?'Automatic daily is ON':'Automatic is OFF')+'</small>';
+  var pend = pendAll();
+  var h = '<div class="hsTop"><h3>System health</h3><span style="flex:1"></span><button type="button" class="b-ghost" id="hsRe">&#8635; Check</button><button type="button" class="b-blue" id="hsRep">Storage Report</button><button type="button" class="b-ghost" id="hsAl">Alerts'+(HS.alerts&&A.sys&&A.sys.unread?' ('+A.sys.unread+')':'')+'</button><button type="button" class="b-ghost" id="hsMail">Alert e-mail</button></div>';
+  if(HS.test) h += '<div class="hsTest">TEST MODE - small limit ('+HS.limit+' cells). This must be a copy, not the live file.</div>';
+  h += '<div class="hsUse"><span>Storage of the current file</span><b>'+c.pct+'%</b></div>'+pctBar(c.pct)+
+    '<div class="hsGrid"><div><span>Current file</span><b>'+(f.url?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(c.name)+'</a>':esc(c.name))+'</b><small>'+HS.files.length+' data file(s)</small></div>'+
+    '<div><span>Pending bills</span><b class="'+(pend?'bad':'')+'">'+pend+'</b><small>as last reported by the branches</small></div>'+
+    '<div><span>Last sync</span><b>'+esc(ls||'-')+'</b><small>'+esc(HS.email)+' gets the alerts</small></div>'+
+    '<div><span>Last backup</span>'+bk+'</div></div>';
+  if(HS.devices.length) h += '<div class="scroll" style="max-height:180px"><table><thead><tr><th>Branch</th><th>User</th><th class="num">Pending</th><th>Last sync</th><th>Last seen</th></tr></thead><tbody>'+
+    HS.devices.slice(0,10).map(function(d){ return '<tr><td>'+esc(d.branch)+'</td><td>'+esc(d.user)+'</td><td class="num'+(d.pend?' neg':'')+'">'+d.pend+(d.pend&&d.age?' ('+d.age+' min)':'')+'</td><td>'+esc(d.sync||'-')+'</td><td>'+esc(d.at)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  var un = ((A.sys&&A.sys.list)||[]).filter(function(a){ return !a.read; });
+  if(un.length) h += '<div class="hsAlerts">'+un.slice(0,3).map(sysRowHtml).join('')+(un.length>3?'<small>'+(un.length-3)+' more in Alerts</small>':'')+'</div>';
+  var box = $('#dHealth'); box.innerHTML = h;
+  $('#hsRe').onclick = function(){ healthLoad(true); };
+  $('#hsRep').onclick = storageReport;
+  $('#hsAl').onclick = function(){ alertsDlg('sys'); };
+  $('#hsMail').onclick = function(){
+    askInput('Alert e-mail', 'Admin e-mail that receives the alerts', HS.email, 'email').then(function(v){
+      if(!v) return;
+      postApi({action:'alert_email', email:v}).then(function(r){ if(!r.ok) throw new Error(r.error); HS.email = r.email; healthRender(); toast('Saved'); }).catch(function(e){ info('Alert e-mail', e.message); });
+    });
+  };
+  $$('#dHealth [data-sm]').forEach(function(b){ b.onclick = function(){ sysMark([b.dataset.sm], b.dataset.to==='1').then(healthRender); }; });
+}
+
+/* ---------------- Storage Report ---------------- */
+var FAIL_TYPES = {SYNCFAIL:'Save / sync failed', PENDING10:'Pending over 10 min', SAVEFAIL:'Save failed on a PC', BACKUPFAIL:'Backup failed', CREATEFAIL:'New file not created', FILEOPEN:'File cannot be opened'};
+function repDays(f){ return f.status==='FULL' ? 'Full' : f.status==='NEXT' ? 'Waiting' : f.status==='REMOVED' ? 'Removed' : f.days==null ? '-' : f.days+(f.days===1?' day':' days'); }
+function storageReport(){
+  if(!HS) return;
+  var files = HS.files, list = (A.sys&&A.sys.list)||HS.alerts.list, fails = list.filter(function(a){ return FAIL_TYPES[a.type]; });
+  var head = ['File','Status','From','To','Bills','% full','Until full'];
+  var row = function(f){ return [f.name, f.status, f.from||'-', f.to||'-', f.bills, f.pct+'%', repDays(f)]; };
+  var table = '<div class="scroll"><table><thead><tr>'+head.map(function(x){ return '<th>'+x+'</th>'; }).join('')+'</tr></thead><tbody>'+files.map(function(f){
+    return '<tr><td><b>'+(f.url?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name)+'</a>':esc(f.name))+'</b>'+(f.error?'<div class="bad">'+esc(f.error)+'</div>':'')+'</td><td>'+esc(f.status)+'</td><td>'+esc(f.from||'-')+'</td><td>'+esc(f.to||'-')+'</td><td class="num">'+f.bills+'</td><td style="min-width:120px">'+f.pct+'%'+pctBar(f.pct)+'</td><td>'+repDays(f)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  var hist = function(a){ return '<tr><td>'+esc(a.at)+'</td><td>'+esc(a.branch||'All')+'</td><td style="white-space:pre-line">'+esc(a.ta)+'</td><td style="white-space:pre-line">'+esc(a.en)+'</td><td>'+(a.read?'Read':'<b>Unread</b>')+'</td></tr>'; };
+  var tbl = function(rows){ return rows.length ? '<div class="scroll" style="max-height:320px"><table><thead><tr><th>Date / time</th><th>Branch</th><th>தமிழ்</th><th>English</th><th></th></tr></thead><tbody>'+rows.map(hist).join('')+'</tbody></table></div>' : '<div class="hsNote">None.</div>'; };
+  var html = '<div class="stRep">'+table+'<p class="hsNote">"Until full" = days until the 80% switch at the speed of the last 30 days.</p><h4>Failures ('+fails.length+')</h4>'+tbl(fails)+'<h4>Alert history ('+list.length+')</h4>'+tbl(list)+'</div>';
+  modal({title:'Storage Report', wide:true, html:html, buttons:[{id:'csv',label:'CSV'},{id:'print',label:'Print',cls:'b-teal'},{id:'cancel',label:'Close',primary:true}], onOpen:function(root){ dlgHead(root, 'clock', 'Storage Report', 'Data files, failures and alert history · '+HS.now, 1040); }}).then(function(r){
+    var alerts = list.map(function(a){ return [a.at, a.branch||'All', a.type, a.file, a.read?'Read':'Unread', a.en]; });
+    if(r.id==='csv') download('storage_report_'+ymd()+'.csv', '\ufeff'+[head.concat(['Link'])].concat(files.map(function(f){ return row(f).concat([f.url]); })).concat([[],['Date / time','Branch','Type','File','Read','Message']]).concat(alerts).map(function(x){ return x.map(csvCell).join(','); }).join('\r\n'), 'text/csv');
+    if(r.id==='print') printHtml('<h2>Storage Report - '+esc(HS.now)+'</h2><table><thead><tr>'+head.map(function(x){ return '<th>'+x+'</th>'; }).join('')+'</tr></thead><tbody>'+files.map(function(f){ return '<tr>'+row(f).map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table><h3>Alerts</h3><table><tbody>'+alerts.map(function(x){ return '<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td style="white-space:pre-line">'+esc(x[5])+'</td><td>'+x[4]+'</td></tr>'; }).join('')+'</tbody></table>', 'A4');
+  });
+}
+
+/* =====================================================================
    SYNC  (pending queue -> Apps Script doPost, in the background)
    ===================================================================== */
 function scheduleSync(ms){ clearTimeout(A.syncTimer); A.syncTimer = setTimeout(function(){ syncNow(false); }, ms); }
@@ -2903,10 +3083,11 @@ function syncNow(manual){
     if(k>=chunks.length) return Promise.resolve();
     var chunk = chunks[k];
     return fetchJson(String(cfg.url).trim(), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({token:tok(), branch:A.branchId, bills:chunk.map(stripForSync)})}, 60000)
+        body:JSON.stringify({token:tok(), branch:A.branchId, bills:chunk.map(stripForSync), hb:hbData()})}, 90000)
       .then(function(r){
         if(!r.ok) throw new Error(r.error || 'sync failed');
         var done = (r.accepted||[]).concat(r.duplicates||[]), now = ymd()+' '+hms(), puts = [];
+        A.syncErr = null; lsSet('pos_lastsync_'+A.branchId, now);
         chunk.forEach(function(b){ if(done.indexOf(b.bill_id)>=0){ b.synced = true; b.synced_at = now; b.sync_error = null; puts.push(billPut(b)); okCount++; } });
         (r.rejected||[]).forEach(function(x){ chunk.forEach(function(b){ if(b.bill_id===x.bill_id){ b.sync_error = x.reason; puts.push(billPut(b)); failMsg = x.reason; } }); });
         return Promise.all(puts);
@@ -2914,22 +3095,28 @@ function syncNow(manual){
   };
   return step(0).then(function(){
     if(manual || okCount) setStatus(okCount+' bill(s) synced to Google Sheet.'+(failMsg?'  Rejected: '+failMsg:''), !!failMsg);
+    A.syncFails = 0;
     return okCount ? refreshCatalog(true) : null;
   }).catch(function(e){
+    if(navigator.onLine){                                    // offline is normal; anything else is a real failure
+      A.syncErr = e.message; A.syncFails = (A.syncFails||0) + 1;
+      if(A.syncFails>=2) queueAlert('SYNCFAIL', {n:pendInfo().n, err:String(e.message).slice(0,200)});
+    }
     if(/login|expired|disabled/i.test(e.message)) setStatus('Login expired or user disabled - Logout and login again (internet needed). Bills are safe, still pending.', true);
     else if(manual) setStatus('Sync failed: '+e.message+' (bills are safe, still pending)', true);
   }).then(function(){
     A.syncing = false; $('#btnSync').disabled = false; $('#btnSync').textContent = '⟳ Sync';
-    recomputeStock(); renderChips(); if(!$('#v-hist').classList.contains('hidden')) renderHistory();
+    recomputeStock(); renderChips(); updWarn(); flushAlerts(); if(!$('#v-hist').classList.contains('hidden')) renderHistory();
   });
 }
 function stripForSync(b){ var o = {}; for(var k in b) if(k!=='synced' && k!=='synced_at' && k!=='sync_error' && k!=='incl') o[k]=b[k]; return o; }
 function startTimers(){
   clearInterval(A.autoTimer); clearInterval(A.catTimer);
   var s = parseInt(cfg.interval,10);
-  if(s>0) A.autoTimer = setInterval(function(){ if(A.bills.some(function(b){ return !b.synced; })) syncNow(false); }, s*1000);
+  if(!(s>0)) s = 120;                                   // pending bills are always retried
+  A.autoTimer = setInterval(function(){ if(A.bills.some(function(b){ return !b.synced; })) syncNow(false); }, s*1000);
   A.catTimer = setInterval(function(){ if(!A.syncing) refreshCatalog(true).then(renderChips); }, 10*60*1000);
-  clearInterval(A.chipTimer); A.chipTimer = setInterval(renderChips, 30000);
+  clearInterval(A.chipTimer); A.chipTimer = setInterval(function(){ renderChips(); healthTick(); }, 30000);
 }
 
 /* =====================================================================
@@ -3099,6 +3286,7 @@ function bkRenderSrv(){
   }
   if(!r.ok){ el.innerHTML = '<div class="bkNote full">'+esc(r.error||'Could not read backup status')+'</div>'; return; }
   var h = '<span class="k">Schedule</span><span>'+(r.trigger ? '<span class="bkPill bkOn">ON &middot; every night ~1 AM</span>' : '<span class="bkPill bkOff">OFF</span> &nbsp;press "Turn ON"')+'</span>';
+  if(r.data_files) h += '<span class="k">Data files</span><span><b>'+r.data_files+'</b> &nbsp;<small>(every file is copied and checked)</small></span>';
   h += '<span class="k">Last daily copy</span><span>'+(r.daily_last ? '<b>'+esc(r.daily_last)+'</b> &nbsp;<small>('+r.daily_count+' daily copies kept)</small>' : 'none yet')+'</span>';
   h += '<span class="k">Monthly copies</span><span>'+(r.monthly_count ? r.monthly.map(function(m){ return '<span class="bkPill bkOn" style="margin-right:4px">'+esc(m)+'</span>'; }).join('') : 'none yet (the first one is made when a month ends)')+'</span>';
   h += '<span class="k">Last run</span><span>'+esc(r.last_run||'-')+'</span>';
@@ -3186,7 +3374,7 @@ function showView(v){
   $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v || (b.dataset.v==='set' && (v==='users'||v==='backup'||v==='offers'||v==='vip'||v==='billset'))); });
   $$('.stabs button[data-s]').forEach(function(b){ b.classList.toggle('on', b.dataset.s===v); });
   $('#mBar').classList.toggle('hidden', v!=='bill'); document.body.classList.toggle('onbill', v==='bill');
-  if(v==='dash') admLoad(); if(v==='vip') custTabLoad(); if(v==='billset') billLoadForm(); if(v==='users') usersLoad(); if(v==='offers') offersRender(); if(v==='hist') renderHistory(); if(v==='rep') repInit(); if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
+  if(v==='dash'){ healthLoad(false); admLoad(); } if(v==='vip') custTabLoad(); if(v==='billset') billLoadForm(); if(v==='users') usersLoad(); if(v==='offers') offersRender(); if(v==='hist') renderHistory(); if(v==='rep') repInit(); if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
 }
 function bindEvents(){
   $$('#nav button').forEach(function(b){ b.onclick = function(){ showView(b.dataset.v); }; });
@@ -3418,6 +3606,7 @@ function enterApp(s){
     if(A.restoredNo){ var rn = A.restoredNo; A.restoredNo = null; setStatus('Your unfinished bill was saved to Hold as '+rn+'. Press Recall (F6) to continue it.', false); toast('Unfinished bill saved to Hold: '+rn); }
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
     refreshCatalog(true).then(function(){ renderChips(); renderBill(); });
+    updWarn(); setTimeout(flushAlerts, 3000);
     bkStart();
     if(A.bills.some(function(b){ return !b.synced; })) scheduleSync(4000);
   }).catch(function(e){ setStatus('Storage error: '+e.message+'  (use Chrome/Edge, not private mode)', true); });
@@ -3429,7 +3618,7 @@ function logout(force){
   }
   clearInterval(BKA.timer); clearInterval(A.autoTimer); clearInterval(A.catTimer); clearInterval(A.chipTimer); clearTimeout(A.syncTimer); clearInterval(admTimer);
   if(A.db){ A.db.close(); A.db = null; }
-  A.draftReady = false; lsSet('pos_session', ''); A.session = null; A.bills = []; A.held = []; A.vips = []; A.members = []; VIPA.list = []; VIPA.open = false; MEM.list = []; MEM.tab = 'vip';
+  A.draftReady = false; lsSet('pos_session', ''); A.session = null; A.sys = null; A.syncErr = null; A.syncFails = 0; A.saveErr = null; A.sysShown = false; HS = null; updWarn(); A.bills = []; A.held = []; A.vips = []; A.members = []; VIPA.list = []; VIPA.open = false; MEM.list = []; MEM.tab = 'vip';
   A.bill = newBill('Retail'); $('#fAuto').checked = false;
   document.body.classList.remove('cashier'); renderChips(); showLogin();
 }
@@ -3468,12 +3657,12 @@ function admBranches(list){
 function admLoad(){
   if(!isAdmin()) return;
   if(!navigator.onLine){ setStatus('The dashboard needs internet.', true); return; }
-  var url; try{ url = apiUrl({action:'sales', token:tok(), branch:$('#fBranch').value, from:$('#fFrom').value, to:$('#fTo').value, items:'1'}); }catch(e){ return setStatus(e.message, true); }
+  var url; try{ url = apiUrl({action:'sales', token:tok(), branch:$('#fBranch').value, from:$('#fFrom').value, to:$('#fTo').value, items:'1', limit:'20000'}); }catch(e){ return setStatus(e.message, true); }
   $('#dLoad').disabled = true; setStatus('Loading dashboard…');
   fetchJson(url, {}, 60000).then(function(r){
     if(!r.ok) throw new Error(r.error || 'failed');
     ADM = r; admBranches(r.branches || []); admRender(); admGrowth();
-    setStatus('Dashboard: '+r.count+' bill(s) · '+new Date().toLocaleTimeString(), false);
+    setStatus('Dashboard: '+r.count+' bill(s) · '+new Date().toLocaleTimeString()+(r.truncated?' · ONLY THE NEWEST 20000 BILLS ARE COUNTED - choose a shorter period':''), !!r.truncated);
   }).catch(function(e){ setStatus('Dashboard error: '+e.message, true); }).then(function(){ $('#dLoad').disabled = false; });
 }
 
@@ -3721,7 +3910,7 @@ function admGrowth(){
   var d1 = new Date(f+'T00:00:00'), d2 = new Date(t+'T00:00:00'), n = Math.round((d2-d1)/864e5)+1; if(!(n>0)) return;
   var pt = new Date(d1); pt.setDate(pt.getDate()-1); var pf = new Date(pt); pf.setDate(pf.getDate()-(n-1));
   var cur = (ADM.bills||[]).reduce(function(a, b){ return a+b.total; }, 0), tag = ++admGrowth.id, url;
-  try{ url = apiUrl({action:'sales', token:tok(), branch:$('#fBranch').value, from:ymd(pf), to:ymd(pt)}); }catch(e){ return; }
+  try{ url = apiUrl({action:'sales', token:tok(), branch:$('#fBranch').value, from:ymd(pf), to:ymd(pt), limit:'20000'}); }catch(e){ return; }
   fetchJson(url, {}, 30000).then(function(r){
     if(tag!==admGrowth.id || !r.ok) return; var e2 = $('#chGrow'); if(!e2) return;
     var prev = (r.bills||[]).reduce(function(a, b){ return a+b.total; }, 0), lab = n===1 ? (ymd(pt)===ymd(new Date(Date.now()-864e5)) ? 'yesterday' : ymd(pt)) : 'previous '+n+' days';
