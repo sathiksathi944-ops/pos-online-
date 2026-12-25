@@ -922,6 +922,13 @@ button.vipGold{box-shadow:0 4px 14px rgba(201,163,78,.45);font-weight:800}
 @keyframes popUp{0%,100%{transform:translateY(1.2px)}50%{transform:translateY(-1.2px)}}
 @media (max-height:600px){.pHero{height:112px}.pOrb{width:66px;height:66px}.pOrb svg{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.sysModal.modal,.pOrb::before,.pOrb::after,.pOrb svg .up{animation:none}}
+#receipt .rt{font-family:'Nirmala UI','Noto Sans Tamil',Arial,sans-serif;font-size:10px;font-weight:600;line-height:1.35}
+#receipt .rt.q{gap:2.2mm;padding:2px 4px 2px 2px}#receipt .rt.q svg.qrs{width:16mm;height:16mm}#receipt .rt small{font-size:8.5px;margin-top:1px}
+#receipt.p58 .rt{font-size:9px}#receipt.p58 .rt.q{gap:1.5mm}#receipt.p58 .rt.q svg.qrs{width:15mm;height:15mm}#receipt.p58 .rt small{font-size:8px}
+.bpv .rt{font-family:'Nirmala UI','Noto Sans Tamil',Arial,sans-serif;font-size:10px;font-weight:600;line-height:1.35}
+.bpv .rt.q{gap:2.2mm;padding:2px 4px 2px 2px}.bpv .rt.q svg.qrs{width:16mm;height:16mm}.bpv .rt small{font-size:8.5px;margin-top:1px}
+.bpv.p58 .rt{font-size:9px}.bpv.p58 .rt.q{gap:1.5mm}.bpv.p58 .rt.q svg.qrs{width:15mm;height:15mm}.bpv.p58 .rt small{font-size:8px}
+#receipt.pA4 .rt,.bpv.pA4 .rt{font-size:12px}
 </style>
 <style id="loginStyle">
 .lfoot span{display:inline-flex;align-items:center;gap:5px}.lfoot svg{width:14px;height:14px;color:#4f46e5}
@@ -1355,7 +1362,7 @@ td.pm{white-space:nowrap}
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
         <label class="adminOnly">Counter of this PC</label>
-        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 25-12 / 9</small></div>
+        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 25-12 / 12</small></div>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -2038,7 +2045,7 @@ function setSearch(mode){
 function searchOnceDone(){ if(A.search==='once') setSearch(false); }
 /* ---- Single / Multiple quantity mode + the quantity popup ---- */
 function setMulti(on){
-  A.multi = !!on; lsSet('pos_multi', on ? '1' : '0');
+  A.multi = !!on;
   var b = $('#btnMulti'); b.classList.toggle('on', A.multi);
   $('#multiLbl').innerHTML = A.multi ? 'Multiple<br>qty' : 'Single<br>qty';
   setStatus(A.multi ? 'Multiple mode: a popup asks the quantity for every item.' : 'Single mode: each scan adds the quantity box value (1) automatically.', false);
@@ -2177,6 +2184,7 @@ function newBillAsk(){
 }
 function resetBill(){
   setSearch(false);                                   // bill finished / new bill: search switches itself off
+  if(A.multi) setMulti(false);                        // ... and quantity mode goes back to Single
   var m = A.bill ? A.bill.mode : 'Retail';
   A.bill = newBill(m); A.lastLine = -1; $('#modeSel').value = m; $('#billDisc').value = 0; renderBill(); focusEntry();
 }
@@ -2930,11 +2938,15 @@ function commit(tn, chg, pay){
   var snap = snapshot(b, tn, chg, b.billId || newId(), null, pay);
   var ctr = counterId(); if(ctr) snap.counter = ctr;
   dbTx(['bills','kv'],'readwrite',function(t){
-    var kv = t.objectStore('kv'), rq = kv.get('billSeq');
+    var seqKey = ctr ? 'billSeq_'+ctr : 'billSeq', pre = A.branchId+(ctr?'-'+ctr:'')+'-';
+    var kv = t.objectStore('kv'), rq = kv.get(seqKey);
     rq.onsuccess = function(){
-      var n = ((rq.result && rq.result.v) || 0) + 1;
+      // every counter counts by itself from 00001; bills already on this PC (also restored ones) are never numbered again
+      var n = (rq.result && rq.result.v) || 0;
+      if(ctr) A.bills.forEach(function(x){ var no = String(x.bill_no||''); if(no.indexOf(pre)===0) n = Math.max(n, parseInt(no.slice(pre.length),10)||0); });
+      n++;
       snap.bill_no = A.branchId+(ctr?'-'+ctr:'')+'-'+pad(n,5);        // counter in the number: two PCs never print the same one
-      kv.put({k:'billSeq', v:n}); t.objectStore('bills').put(snap);
+      kv.put({k:seqKey, v:n}); t.objectStore('bills').put(snap);
     };
   }, {durability:'strict'}).then(function(){        // written to disk before "Saved" (power cut)
     A.bills.push(snap); A.lastBill = snap; A.saveErr = null; updWarn();
@@ -5230,7 +5242,7 @@ function start(){
   if(/^#vip/i.test(location.hash)){ initBrand(); vipForm(true); return; }     // customer registration page (no login)
   if(/^#join/i.test(location.hash)){ initBrand(); joinForm(); return; }
   if(/^#returns/i.test(location.hash)){ initBrand(); returnsPage(); return; }
-  initBrand(); initFs(); A.bill = newBill('Retail'); bindEvents(); admBind(); bindLogin(); setMulti(lsGet('pos_multi','0')==='1'); setStatus('Ready.', false);
+  initBrand(); initFs(); A.bill = newBill('Retail'); bindEvents(); admBind(); bindLogin(); setMulti(false); setStatus('Ready.', false);
   if(NO_LOGIN){ enterApp({token:'open', role:'ADMIN', user:'admin', name:'Admin', exp:9e15, branches:[]}); return; }
   var s = loadSession();
   if(s) enterApp(s); else showLogin();
