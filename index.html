@@ -1362,7 +1362,7 @@ td.pm{white-space:nowrap}
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
         <label class="adminOnly">Counter of this PC</label>
-        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 25-12 / 12</small></div>
+        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 25-12 / 13</small></div>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -5193,8 +5193,12 @@ function qrSVG(text){
   if(QR_MEMO[text]) return QR_MEMO[text];
   var M = qrMatrix(text); if(!M) return '';
   var n = M.length, q = 2, d = '';
-  for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(M[r][c]) d += 'M'+(c+q)+' '+(r+q)+'h1v1h-1z';
-  return (QR_MEMO[text] = '<svg class="qrs" viewBox="0 0 '+(n+2*q)+' '+(n+2*q)+'" shape-rendering="crispEdges"><path fill="#000" d="'+d+'"/></svg>');
+  // the three corner squares get slightly rounded corners (more than this stops some scanners); the small dots stay square (easy to scan)
+  var corner = function(r,c){ return (r<7 && (c<7 || c>=n-7)) || (r>=n-7 && c<7); };
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(M[r][c] && !corner(r,c)) d += 'M'+(c+q)+' '+(r+q)+'h1v1h-1z';
+  var box = function(x,y,w,rx,f){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" rx="'+rx+'" fill="'+f+'"/>'; };
+  var eyes = [[0,0],[n-7,0],[0,n-7]].map(function(e){ var x = e[0]+q, y = e[1]+q; return box(x,y,7,0.6,'#000')+box(x+1,y+1,5,0.35,'#fff')+box(x+2,y+2,3,0.9,'#000'); }).join('');
+  return (QR_MEMO[text] = '<svg class="qrs" viewBox="0 0 '+(n+2*q)+' '+(n+2*q)+'"><path fill="#000" shape-rendering="crispEdges" d="'+d+'"/>'+eyes+'</svg>');
 }
 function returnsPage(){
   $('#login').classList.add('hidden'); $('#app').classList.add('hidden'); document.title = 'Return rules';
