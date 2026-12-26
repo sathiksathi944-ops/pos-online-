@@ -145,6 +145,15 @@ body.cashier .adminOnly{display:none!important}
 .stoGrid{flex:1;min-width:240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .stoT{border:1px solid #e2e8f0;border-radius:11px;padding:9px 11px;background:#f8fafc}
 .stoT span,.stoT small{display:block;font-size:11px;color:#64748b}.stoT b{display:block;font-size:17px;color:#0f172a;margin:2px 0}.stoT b.bad{color:#dc2626}
+.actHd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actHd h3{margin:0;flex:1}.actHd h3 small{display:block;font-size:11px;font-weight:400;color:#64748b}
+.actScroll{max-height:360px;overflow:auto;margin-top:10px}
+.actTag{display:inline-block;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:700;white-space:nowrap}.actTag.bad{background:#fee2e2;color:#b91c1c}
+.tplRow{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-weight:700}.tplRow select{flex:1}
+.ip-sup{display:flex;gap:6px}.ip-sup input{flex:1;min-width:0}.ip-sup button{flex:none;width:38px;padding:0;border:0;border-radius:9px;background:#16a34a;color:#fff;font-size:18px;font-weight:800;cursor:pointer}.ip-sup button#fSupList{background:#4f46e5;font-size:15px}
+.spNoteHd{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px}.spNoteHd button{font-size:12px;padding:3px 10px}
+#spNote{width:100%;box-sizing:border-box;resize:vertical;font:inherit;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px}
+.spHist{margin-top:10px;max-height:120px;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px}.spHist div{display:flex;gap:10px;align-items:center;font-size:13px;padding:2px 0}.spHist em{font-style:normal;font-weight:700;color:#15803d;flex:1}.spHist small{color:#64748b}
+.slList{max-height:320px;overflow:auto;margin-top:10px}.slRow{display:flex;gap:6px;align-items:center;padding:8px 2px;border-bottom:1px solid #e2e8f0}.slRow>div{flex:1;min-width:0}.slRow small{display:block;color:#64748b;font-size:12px}.slRow em{font-style:normal;font-size:12px;font-weight:700;color:#15803d;background:#dcfce7;border-radius:99px;padding:1px 8px}
 .permBox{margin-top:14px;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
 .permBox h4{margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .permBox h4 span{flex:1}
@@ -1388,7 +1397,7 @@ td.pm{white-space:nowrap}
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
         <label class="adminOnly">Counter of this PC</label>
-        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 18</small></div>
+        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 22</small></div>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -1505,6 +1514,10 @@ td.pm{white-space:nowrap}
     </div>
     <div class="card" id="bCard" style="padding:0;overflow:auto">
       <table><thead><tr><th>Branch ID</th><th>Name</th><th>Address</th><th>Phone</th><th>Cashiers</th><th>Status</th><th></th></tr></thead><tbody id="bBody"></tbody></table>
+    </div>
+    <div class="card" id="actCard" style="margin-top:18px">
+      <div class="actHd"><h3>Activity log <small id="actWho"></small></h3><input id="actQ" type="search" placeholder="Search user, item, bill..." autocomplete="off"><button type="button" class="b-blue" id="actLoad">Show</button></div>
+      <div id="actList"></div>
     </div>
   </div>
 
@@ -1741,6 +1754,10 @@ function normKey(s){
   if(/^\d+$/.test(s)) s = s.replace(/^0+(?=\d)/,'');
   return s;
 }
+function setSuppliers(list){
+  A.suppliers = list || []; A.supDisc = {};
+  A.suppliers.forEach(function(s){ A.supDisc[String(s.name).trim().toLowerCase()] = s; });
+}
 function indexCatalog(list){
   A.catalog = list; setTimeout(updAlertBadge, 0); A.bySku = {}; A.byBar = {}; A.byNorm = {};
   list.forEach(function(it){
@@ -1831,6 +1848,7 @@ function stockOf(sku){ return A.stock[sku] || 0; }
 function applyCatalogPayload(p){
   indexCatalog(p.catalog || []);
   A.settings = p.settings || {};
+  setSuppliers(p.suppliers);
   A.catTs = p.ts || null; A.offers = (p.offers || []).concat(p.voffers || []); A.vipOfferOk = !!p.vip_offers; A.dangerSet = !!p.danger_set; A.vips = p.vips || []; A.members = p.members || []; A.custOk = !!p.cust_ok; A.redeemMax = p.redeem_max; A.memberRate = p.member_rate;
   if(p.branches && p.branches.length) A.branches = p.branches;
   recomputeStock(); renderBranchSel(); renderChips();
@@ -2006,7 +2024,11 @@ function priceFor(it, mode){ var p = it.retail; if(mode==='Wholesale' && it.whol
 /* ---- item-level RETAIL discount: % (dt 'P') or amount off each unit (dt 'A') ---- */
 function effPct(l){ if(l.offOn) return l.offDisc; if(l.dt!=='A') return l.disc; return l.price>0 ? Math.min(100, Math.round(l.disc/l.price*1e6)/1e4) : 0; }
 function discUnit(l){ return l.dt==='A' ? (cur().trim() || 'Rs') : '%'; }
+function supOf(name){ return (A.supDisc||{})[String(name||'').trim().toLowerCase()] || null; }
 function itemDisc(it, mode){
+  if(mode==='Retail' && !(it.dval>0 && it.dtype)){                 // no discount of its own: the supplier's discount applies
+    var s = supOf(it.sup); if(s && s.dval>0 && s.dtype) it = {retail:it.retail, whole:it.whole, dtype:s.dtype, dval:s.dval};
+  }
   if(mode!=='Retail' || !(it.dval>0) || !it.dtype) return {disc:0, dt:'P'};
   var price = priceFor(it, 'Retail');
   return it.dtype==='AMT' ? {disc:Math.min(it.dval, price), dt:'A'} : {disc:Math.min(100, it.dval), dt:'P'};
@@ -2715,7 +2737,7 @@ function itemDlg(it, updated){
     '</section>'+
     '<section class="ip-c cT"><h3>'+ico('#0d9488','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>')+'Stock &amp; expiry</h3>'+
       '<div class="ip-g g3">'+fld('fStk','Stock qty',it.stock,'number')+fld('fMinq','Min stock',it.minq==null?'':it.minq,'number',{ph:'alert at'})+fld('fExp','Expiry date <span id="ipExpS" class="ip-du"></span>',it.exp||'','date')+'</div>'+
-      '<div class="ip-g" style="grid-template-columns:1fr 1.5fr">'+fld('fBatch','Batch no',it.batch||'')+fld('fSup','Supplier',it.sup||'','text',{list:'dlSup'})+'</div>'+
+      '<div class="ip-g" style="grid-template-columns:1fr 1.5fr">'+fld('fBatch','Batch no',it.batch||'')+'<div class="ip-f"><label for="fSup">Supplier</label><div class="ip-sup"><input id="fSup" type="text" value="'+v(it.sup||'')+'" autocomplete="off" list="dlSup"><button type="button" id="fSupAdd" title="Add a new supplier / edit this supplier">\uFF0B</button><button type="button" id="fSupList" title="All suppliers">\u2630</button></div></div></div>'+
     '</section>'+
   '</div><div class="ip-col">'+
     '<section class="ip-c cO"><h3>'+ico('#ea580c','<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>')+'Retail discount<small>Retail bills only</small></h3>'+
@@ -2751,7 +2773,11 @@ function itemDlg(it, updated){
     $$('#ipSeg button', root).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===t); });
     g('fDV').disabled = !t; du.textContent = t==='PCT' ? '(0-100 %)' : t==='AMT' ? '(Rs each)' : '';
     if(t && dv>0 && r>0){ var d = t==='PCT' ? r*dv/100 : dv; dp.className = 'ip-m ok'; dp.innerHTML = money(r)+' → customer pays <b>'+money(Math.max(0,r-d))+'</b> each (bill shows <b>'+(t==='PCT'?dv+'%':'Rs '+dv)+'</b>)'; }
-    else { dp.className = 'ip-m'; dp.innerHTML = t ? 'Enter the discount value.' : 'No discount on this item.'; }
+    else {
+      var sd = supOf(g('fSup').value);
+      if(!t && sd && sd.dval>0){ var x = sd.dtype==='AMT' ? sd.dval : r*sd.dval/100; dp.className = 'ip-m ok'; dp.innerHTML = 'Supplier discount <b>'+(sd.dtype==='AMT'?'Rs '+sd.dval:sd.dval+'%')+'</b> applies'+(r>0?': customer pays <b>'+money(Math.max(0,r-x))+'</b>':''); }
+      else { dp.className = 'ip-m'; dp.innerHTML = t ? 'Enter the discount value.' : 'No discount on this item.'; }
+    }
     var ex = g('fExp').value, es = g('ipExpS'); es.textContent = ''; es.style.color = '';
     if(ex){ var xi = expInfo({exp:ex}); if(xi){ es.textContent = xi.days<0 ? '⚠ EXPIRED '+(-xi.days)+' days ago' : xi.days===0 ? '⚠ expires today' : 'expires in '+xi.days+' days'; es.style.color = xi.days<0 ? '#dc2626' : xi.days<=(Number(setting('Expiry_Warn_Days',30))||30) ? '#d97706' : '#16a34a'; } }
   };
@@ -2836,6 +2862,12 @@ function itemDlg(it, updated){
         .catch(function(e){ busy = false; g('ipDel').disabled = false; err(e.message); });
     });
   };
+  var useSup = function(name){ g('fSup').value = name; dirty = true; refresh(); };
+  g('fSupAdd').onclick = function(){
+    var n = g('fSup').value.trim();
+    supLoad().then(function(){ supDlg(supFind(n) || {name:n}, useSup); }).catch(function(e){ info('Supplier', e.message); });
+  };
+  g('fSupList').onclick = function(){ supLoad().then(function(){ supListDlg(useSup); }).catch(function(e){ info('Suppliers', e.message); }); };
   /* load bar: find an existing item and open it for editing */
   var ld = g('ipLoad'), dd = g('ipLoadDd'), ddi = [], dds = 0;
   var ddShow = function(){
@@ -2866,6 +2898,92 @@ function itemDlg(it, updated){
   im.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(show, 400); }); show(); refresh();
   if(updated){ okMsg('Successfully updated: '+updated); setTimeout(function(){ ld.focus(); }, 80); }   // cursor in the search box
   else if(au && au.checked) g('fBar').focus(); else g('fSku').focus();
+}
+
+/* ---------------- suppliers ---------------- */
+var SUPS = [];
+function supFind(n){ n = String(n||'').trim().toLowerCase(); return n ? SUPS.filter(function(s){ return String(s.name).toLowerCase()===n; })[0] || null : null; }
+function supLoad(){
+  if(!navigator.onLine) return Promise.reject(new Error('Needs internet.'));
+  return postApi({action:'supplier_list'}).then(function(r){ if(!r.ok) throw new Error(r.error||'failed'); SUPS = r.suppliers; setSuppliers(SUPS); });
+}
+function supItems(n){ n = String(n||'').trim().toLowerCase(); return n ? A.catalog.filter(function(c){ return String(c.sup||'').trim().toLowerCase()===n; }) : []; }
+function supDlg(s, done){
+  var isNew = !supFind(s.name), may = can('discount');
+  var f = function(id, label, val, ph, type){ return '<label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'" autocomplete="off">'; };
+  modal({title: isNew ? 'Add supplier' : 'Edit supplier', html:
+    '<div class="form" style="grid-template-columns:130px 1fr">'+
+    f('spName','Supplier name *',s.name,'Company name')+f('spPhone','Phone',s.phone,'07XXXXXXXX','tel')+f('spContact','Contact person',s.contact)+f('spAddr','Address',s.address)+f('spMail','Email',s.email,'','email')+'</div>'+
+    '<div class="spNoteHd"><b>Notes</b><button type="button" class="b-ghost" id="spToday">\uFF0B Today\u2019s note</button></div>'+
+    '<textarea id="spNote" rows="5" maxlength="2000" placeholder="Example: this month they gave 5%, from next month 7%...">'+esc(s.note||'')+'</textarea>'+
+    '<div class="permBox"><h4><span>Discount for ALL items of this supplier</span></h4>'+
+      '<div style="display:flex;gap:8px"><select id="spDT"'+(may?'':' disabled')+' style="width:120px"><option value="PCT">% Off</option><option value="AMT">Rs Off</option></select><input id="spDV" type="number" min="0" step="any" value="'+(s.dval||'')+'" placeholder="0 = no discount"'+(may?'':' disabled')+' style="flex:1"></div>'+
+      '<small style="display:block;margin-top:6px;color:#64748b">Retail bills only. An item with its own discount keeps its own.</small>'+
+      '<label id="spClrL" style="display:none;gap:8px;margin-top:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="spClr" style="width:17px;height:17px;flex:none"><span id="spClrT"></span></label></div>'+
+    (s.history ? '<div class="spHist"><b>Discount history</b>'+s.history.split('\n').map(function(l){ var p = l.split('|'); return '<div><span>'+esc(p[0])+'</span><em>'+esc(p[1]||'')+'</em><small>'+esc(p[2]||'')+'</small></div>'; }).join('')+'</div>' : '')+
+    '<div id="spErr" style="color:var(--red);font-weight:600;margin-top:10px;min-height:20px"></div>',
+    buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save supplier',cls:'b-green',primary:true,validate:function(root){
+      var q = function(id){ return $('#'+id, root); }, err = '', dv = Number(q('spDV').value||0);
+      if(!q('spName').value.trim()) err = 'Enter the supplier name';
+      else if(!isFinite(dv) || dv<0) err = 'Discount must be 0 or more';
+      else if(q('spDT').value==='PCT' && dv>100) err = 'Discount % cannot exceed 100';
+      q('spErr').textContent = err; if(err) return false;
+    }}],
+    onOpen:function(root){
+      var q = function(id){ return $('#'+id, root); };
+      q('spDT').value = s.dtype || 'PCT';
+      q('spToday').onclick = function(){                                 // newest note goes on top, with the date
+        var t = q('spNote'), old = t.value.replace(/^\s+/, ''), head = ymd()+' : ';
+        t.value = (head + (old ? '\n'+old : '')).slice(0, 2000); t.focus(); t.setSelectionRange(head.length, head.length);
+      };
+      var own = may ? supItems(s.name).filter(function(c){ return c.dval>0 && c.dtype; }) : [];
+      if(own.length){ q('spClrL').style.display = 'flex'; q('spClrT').innerHTML = '<b>'+own.length+' item(s) have their own discount.</b> Tick to remove it, so this discount applies to them too (cannot be undone).'; }
+      q('spName').focus();
+    }
+  }).then(function(r){
+    if(r.id!=='ok') return;
+    var q = function(id){ return $('#'+id, r.root); };
+    var d = {name:q('spName').value.trim(), phone:q('spPhone').value.trim(), contact:q('spContact').value.trim(), address:q('spAddr').value.trim(), email:q('spMail').value.trim(), note:q('spNote').value.trim(), dtype:q('spDT').value, dval:Number(q('spDV').value||0)};
+    postApi({action:'supplier_save', s:d, orig: isNew ? '' : s.name, clearOwn:q('spClr').checked}).then(function(x){
+      if(!x.ok) throw new Error(x.error||'failed');
+      SUPS = x.suppliers; setSuppliers(SUPS);
+      toast('Supplier saved: '+d.name+(x.cleared ? ' ('+x.cleared+' item discounts removed)' : ''));
+      if(done) done(d.name);
+      refreshCatalog(true);
+    }).catch(function(e){ info('Supplier not saved', e.message); });
+  });
+}
+function supListDlg(done){
+  var names = {}; SUPS.forEach(function(s){ names[s.name.toLowerCase()] = s; });
+  A.catalog.forEach(function(c){ var n = String(c.sup||'').trim(); if(n && !names[n.toLowerCase()]) names[n.toLowerCase()] = {name:n, unsaved:true}; });
+  var all = Object.keys(names).sort().map(function(k){ return names[k]; }), pick = null;
+  modal({title:'Suppliers', html:'<input id="slQ" type="search" placeholder="Search name or phone..." autocomplete="off" style="width:100%"><div id="slList" class="slList"></div>',
+    buttons:[{id:'new',label:'\uFF0B New supplier',cls:'b-green'},{id:'cancel',label:'Close'}],
+    onOpen:function(root){
+      var box = $('#slList', root), shut = function(x){ pick = x; $('.mf button:last-child', root).click(); };
+      var draw = function(){
+        var w = $('#slQ', root).value.trim().toLowerCase();
+        var rows = all.filter(function(s){ return !w || (s.name+' '+(s.phone||'')).toLowerCase().indexOf(w)>=0; });
+        box.innerHTML = rows.map(function(s){
+          var d = s.dval>0 ? '<em>'+(s.dtype==='AMT'?'Rs '+s.dval:s.dval+'%')+' off</em>' : '';
+          return '<div class="slRow" data-n="'+esc(s.name)+'"><div><b>'+esc(s.name)+'</b> '+d+'<small>'+(s.unsaved ? 'Details not saved yet' : esc([s.phone, s.contact].filter(Boolean).join(' \u00B7 ')||'-'))+' \u00B7 '+supItems(s.name).length+' item(s)</small></div>'+
+            '<button type="button" class="b-blue" data-a="use">Select</button><button type="button" class="b-ghost" data-a="edit">Edit</button>'+
+            (!s.unsaved && can('item_delete') ? '<button type="button" class="b-red" data-a="del">Delete</button>' : '')+'</div>';
+        }).join('') || '<div style="padding:14px;color:var(--muted)">No suppliers.</div>';
+      };
+      box.onclick = function(e){ var b = e.target.closest('button[data-a]'); if(b) shut({a:b.dataset.a, n:b.closest('.slRow').dataset.n}); };
+      $('#slQ', root).oninput = draw; draw(); $('#slQ', root).focus();
+    }
+  }).then(function(r){
+    if(r.id==='new') return supDlg({name:''}, done);
+    if(!pick) return;
+    if(pick.a==='use') return done && done(pick.n);
+    if(pick.a==='edit') return supDlg(supFind(pick.n) || {name:pick.n}, done);
+    askConfirm('Delete supplier', 'Delete supplier "'+pick.n+'"?\nItems keep the name, but this supplier discount stops.', 'Delete', 'Keep').then(function(y){
+      if(!y) return;
+      postApi({action:'supplier_delete', name:pick.n}).then(function(x){ if(!x.ok) throw new Error(x.error||'failed'); SUPS = x.suppliers; setSuppliers(SUPS); toast('Supplier deleted'); refreshCatalog(true); }).catch(function(e){ info('Supplier', e.message); });
+    });
+  });
 }
 
 /* =====================================================================
@@ -3777,7 +3895,7 @@ function isAdmin(){ return !!A.session && A.session.role==='ADMIN'; }
 function isMain(){ return !!A.session && (A.session.perms ? !!A.session.main : isAdmin()); }
 function can(p){ return !!A.session && (A.session.perms ? (!!A.session.main || A.session.perms.indexOf(p)>=0) : isAdmin()); }
 var VIEW_PERM = {dash:'dash', users:'users', backup:'backup', offers:'offers', vip:'customers', billset:'billset'};
-function canView(v){ if(v==='users') return can('users') || can('branches'); if(v==='backup') return can('backup') || can('drivebackup'); return !VIEW_PERM[v] || can(VIEW_PERM[v]); }
+function canView(v){ if(v==='users') return can('users') || can('branches') || can('activity'); if(v==='backup') return can('backup') || can('drivebackup'); return !VIEW_PERM[v] || can(VIEW_PERM[v]); }
 function applyPerms(){
   var set = function(sel, ok){ $$(sel).forEach(function(e){ e.classList.remove('adminOnly'); e.classList.toggle('noperm', !ok); }); };
   set('.stabs', true);
@@ -3788,7 +3906,9 @@ function applyPerms(){
   set('#bkSrvCard', isMain() || can('drivebackup')); set('#bkSrvOn', isMain()); set('#bkLocCard, #bkData', can('backup')); set('#dHealth', isMain() || can('storage')); set('#sTest', isMain());
   var u = $('#sUrlLock'); if(u){ var box = u.closest('div.adminOnly, div[data-url]'); if(box){ box.setAttribute('data-url','1'); box.classList.remove('adminOnly'); box.classList.toggle('noperm', !isMain()); var l = box.previousElementSibling; if(l){ l.classList.remove('adminOnly'); l.classList.toggle('noperm', !isMain()); } } }
   if(!isMain()){ $('#sUrl').value = ''; }
-  set('#uBar, #uCard', can('users')); set('#bBar, #bCard', can('branches'));
+  set('#uBar, #uCard', can('users')); set('#actCard', can('activity'));
+  var an = $('#actWho'); if(an) an.textContent = isMain() ? 'everybody - you are the Main Admin' : 'cashiers and you';
+  if(!can('activity')){ ACT = []; $('#actList').innerHTML = ''; } set('#bBar, #bCard', can('branches'));
   if(A.bill){ var bd = $('#billDisc'); if(bd) bd.readOnly = !can('discount'); }
 }
 function setMe(me){
@@ -4256,11 +4376,28 @@ function admBind(){
     var tr = e.target.closest('tr.bill'); if(!tr) return; var id = tr.dataset.id;
     if(admExp[id]) delete admExp[id]; else admExp[id] = 1; admRender();
   });
-  $('#bAdd').onclick = function(){ branchDlg(null); }; $('#uAdd').onclick = function(){ userDlg(null); }; $('#uRefresh').onclick = usersLoad;
+  $('#bAdd').onclick = function(){ branchDlg(null); }; $('#uAdd').onclick = function(){ userDlg(null); }; $('#uRefresh').onclick = usersLoad; $('#actLoad').onclick = actLoad; $('#actQ').oninput = function(){ if(ACT.length) actDraw(); };
 }
 
 /* ---------------- users (admin) ---------------- */
-var USERS = [], USR_BR = [];
+var USERS = [], USR_BR = [], ACT = [];
+/* ready-made ticks: [name, role, keys] */
+var ROLE_TPL = [['Manager','ADMIN',['dash','items','import','discount','offers','customers','users','alerts','drivebackup','storage','activity','roletpl']],
+  ['Stock Keeper','CASHIER',['items','import']], ['Senior Cashier','CASHIER',['discount','customers']], ['Cashier','CASHIER',[]]];
+function actDraw(){
+  var q = $('#actQ').value.trim().toLowerCase();
+  var rows = ACT.filter(function(a){ return !q || (a.at+' '+a.by+' '+a.action+' '+a.details).toLowerCase().indexOf(q)>=0; });
+  $('#actList').innerHTML = rows.length ? '<div class="actScroll"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr></thead><tbody>'+rows.map(function(a){
+    var bad = /delete|clear/i.test(a.action);
+    return '<tr><td style="white-space:nowrap">'+esc(a.at)+'</td><td><b>'+esc(a.by)+'</b></td><td><span class="actTag'+(bad?' bad':'')+'">'+esc(a.action.replace(/_/g,' ').toLowerCase())+'</span></td><td>'+esc(a.details)+'</td></tr>';
+  }).join('')+'</tbody></table></div>' : '<div style="padding:12px;color:var(--muted)">Nothing found.</div>';
+}
+function actLoad(){
+  if(!can('activity')) return;
+  $('#actList').innerHTML = '<div style="padding:12px">Loading...</div>';
+  postApi({action:'audit_list'}).then(function(r){ if(!r.ok) throw new Error(r.error||'failed'); ACT = r.list; actDraw(); })
+    .catch(function(e){ $('#actList').innerHTML = '<div style="padding:12px;color:var(--red)">'+esc(e.message)+'</div>'; });
+}
 /* [key, title, what it allows, may be given to a cashier]  - the same keys as in Code.gs */
 var PERMS = [
   ['dash','Dashboard &amp; sales reports','See sales totals and bills (cashier: own branch)',1],
@@ -4277,7 +4414,9 @@ var PERMS = [
   ['backup','Backup on this PC','Download / restore bills on this PC',0],
   ['alerts','System alerts','Sync / storage / backup warnings',0],
   ['drivebackup','Google Drive backup','See backup status and press Back up now (no Drive link)',0],
-  ['storage','Storage status','How full the storage is, pending bills (no Sheet link)',0]
+  ['storage','Storage status','How full the storage is, pending bills (no Sheet link)',0],
+  ['activity','Activity log','See what cashiers changed or deleted (not the admins)',0],
+  ['roletpl','Role templates','Pick a ready-made role when adding a cashier (needs Manage cashiers)',0]
 ];
 var PERM_ADMIN_DEFAULT = ['dash','items','discount','offers','customers','alerts','drivebackup','storage'];
 function usersLoad(){
@@ -4567,8 +4706,16 @@ function userDlg(u){
         var on = (!isNew && u.role===role && u.perms) ? u.perms : (role==='ADMIN' ? PERM_ADMIN_DEFAULT : []);
         var list = PERMS.filter(function(x){ return (role==='ADMIN' || x[3]) && can(x[0]); });
         box.innerHTML = '<h4><span>Access - tick what this user may do</span><button type="button" class="b-ghost" data-all="1">Tick all</button><button type="button" class="b-ghost" data-all="0">Clear</button></h4>'+
+          (!can('roletpl') ? '' : '<label class="tplRow">Template <select id="fuTpl"><option value="">Choose a ready-made role...</option>'+ROLE_TPL.map(function(t, i){ return (isMain() || t[1]==='CASHIER') ? '<option value="'+i+'">'+t[0]+'</option>' : ''; }).join('')+'</select></label>')+
           (role==='CASHIER' ? '<small style="display:block;margin-bottom:6px;color:#64748b">Billing is always allowed.</small>' : '')+
           '<div class="permGrid">'+list.map(function(x){ return '<label><input type="checkbox" data-perm="'+x[0]+'"'+(on.indexOf(x[0])>=0?' checked':'')+'><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></label>'; }).join('')+'</div>';
+        if(q('fuTpl')) q('fuTpl').onchange = function(){
+          var t = ROLE_TPL[this.value]; if(this.value==='' || !t) return;
+          var n = this.value;
+          if(q('fuRole').value!==t[1]){ q('fuRole').value = t[1]; sync(); drawPerm(); }
+          q('fuTpl').value = n;
+          $$('input[data-perm]', box).forEach(function(c){ c.checked = t[2].indexOf(c.dataset.perm)>=0; });
+        };
         $$('button[data-all]', box).forEach(function(b){ b.onclick = function(){ $$('input[data-perm]', box).forEach(function(c){ c.checked = b.dataset.all==='1'; }); }; });
       };
       q('fuRole').onchange = function(){ sync(); drawPerm(); };
