@@ -135,6 +135,26 @@ td{padding:6px 8px;border-bottom:1px solid #eef2f7}
 
 /* ---- role visibility ---- */
 body.cashier .adminOnly{display:none!important}
+.noperm{display:none!important}
+.stoHd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stoHd h3{margin:0;flex:1}
+.stoPill{color:#fff;font-weight:700;font-size:12px;padding:4px 12px;border-radius:99px}
+.stoBody{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.stoRing{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;margin:0 auto;flex:none}
+.stoRing>div{width:102px;height:102px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stoRing b{font-size:26px;color:#0f172a}.stoRing small{color:#64748b}
+.stoGrid{flex:1;min-width:240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stoT{border:1px solid #e2e8f0;border-radius:11px;padding:9px 11px;background:#f8fafc}
+.stoT span,.stoT small{display:block;font-size:11px;color:#64748b}.stoT b{display:block;font-size:17px;color:#0f172a;margin:2px 0}.stoT b.bad{color:#dc2626}
+.permBox{margin-top:14px;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.permBox h4{margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.permBox h4 span{flex:1}
+.permBox h4 button{font-size:12px;padding:3px 10px}
+.permGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px}
+.permGrid label{display:flex;gap:8px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:9px;padding:7px 9px;cursor:pointer;margin:0}
+.permGrid label:has(input:checked){border-color:#16a34a;background:#f0fdf4}
+.permGrid input{width:17px;height:17px;flex:none;margin:1px 0 0}
+.permGrid b{display:block;font-size:13px}
+.permGrid small{display:block;font-size:11px;color:#64748b;font-weight:400}
 /* ---- login ---- */
 #login{position:fixed;inset:0;z-index:500;background:linear-gradient(135deg,#312e81,#4338ca 55%,#2563eb);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .lcard{background:#fff;border-radius:16px;padding:26px;width:min(400px,100%);box-shadow:0 25px 60px rgba(0,0,0,.4)}
@@ -1347,7 +1367,7 @@ td.pm{white-space:nowrap}
       <div id="bkLoc" class="bkBody">&hellip;</div>
       <div class="btnRow"><button class="b-green" id="bkLocPick">Choose folder</button><button class="b-blue" id="bkLocNow">Back up now</button></div>
     </div>
-        <div class="card" style="max-width:760px">
+        <div class="card" id="bkData" style="max-width:760px">
       <h3 style="margin-top:0">Data safety</h3>
       <p>All bills of this branch live in this browser. Take a backup every day. (Synced bills are also safe in Google Sheet.)</p>
       <div class="btnRow">
@@ -1368,7 +1388,7 @@ td.pm{white-space:nowrap}
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
         <label class="adminOnly">Counter of this PC</label>
-        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 25-12 / 15</small></div>
+        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 18</small></div>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -1470,20 +1490,20 @@ td.pm{white-space:nowrap}
 
   <div class="view hidden" id="v-users">
     <div class="stabs adminOnly"><button data-s="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button><button data-s="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Users &amp; Branches</button><button data-s="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>Backup</button><button data-s="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>Offers</button><button data-s="vip"><i class="ic all"></i>Customers</button><button data-s="billset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Bill design</button></div>
-        <div class="toolbar">
+        <div class="toolbar" id="uBar">
       <button class="b-green" id="uAdd">+ Add user</button>
       <button class="b-ghost" id="uRefresh">⟳ Refresh</button>
-      <span style="color:var(--muted)">Admin = everything &nbsp;·&nbsp; Cashier = billing for his own branch only</span>
+      <span style="color:var(--muted)">Cashier = billing for his own branch &nbsp;·&nbsp; extra access only when ticked</span>
     </div>
-    <div class="card" style="padding:0;overflow:auto">
+    <div class="card" id="uCard" style="padding:0;overflow:auto">
       <table><thead><tr><th>Username</th><th>Display name</th><th>Role</th><th>Branch</th><th>Status</th><th></th></tr></thead><tbody id="uBody"></tbody></table>
     </div>
-    <div class="toolbar" style="margin-top:18px">
+    <div class="toolbar" id="bBar" style="margin-top:18px">
       <button class="b-blue" id="bAdd">+ Add branch</button>
       <b style="color:var(--navy)">Branches</b>
       <span style="color:var(--muted)">Each branch has its own PC / bills. Disable a branch to stop its cashiers from logging in.</span>
     </div>
-    <div class="card" style="padding:0;overflow:auto">
+    <div class="card" id="bCard" style="padding:0;overflow:auto">
       <table><thead><tr><th>Branch ID</th><th>Name</th><th>Address</th><th>Phone</th><th>Cashiers</th><th>Status</th><th></th></tr></thead><tbody id="bBody"></tbody></table>
     </div>
   </div>
@@ -1784,7 +1804,7 @@ function alertsDlg(start){
         : (syShown.length ? '' : '<div class="alNone"><i class="ic check"></i><b>'+(s ? 'Nothing matches your search' : 'All clear')+'</b><span>'+(s ? 'Try another name or SKU.' : 'There is nothing in this list.')+'</span></div>'));
       $$('#alBody [data-sm]',root).forEach(function(b){ b.onclick = function(){ sysMark([b.dataset.sm], b.dataset.to==='1').then(draw); }; });
       var ar = $('#alAllRead',root); if(ar) ar.onclick = function(){ sysMark('all', true).then(draw); };
-      $$('#alBody .alItem',root).forEach(function(b){ b.onclick = function(){ if(!isAdmin()) return; var it = A.bySku[shown[Number(b.dataset.i)].c.sku.toLowerCase()]; if(it){ close('x'); setTimeout(function(){ itemDlg(it); }, 50); } }; });
+      $$('#alBody .alItem',root).forEach(function(b){ b.onclick = function(){ if(!can('items')) return; var it = A.bySku[shown[Number(b.dataset.i)].c.sku.toLowerCase()]; if(it){ close('x'); setTimeout(function(){ itemDlg(it); }, 50); } }; });
     };
     var data = function(){ return syShown.map(function(a){ return ['System', '', a.en, '', a.at||'', '', a.read?'Read':'Unread']; }).concat(shown.map(function(r){ return [r.t.label, r.c.sku, r.c.name, r.c.batch||'', r.c.exp||'', stockOf(r.c.sku), r.tag]; })); };
     var head = ['Alert','SKU','Item','Batch','Expiry','In stock','Status'];
@@ -1839,6 +1859,7 @@ function refreshCatalog(silent){
   return fetchJson(url, {}, 40000).then(function(p){
     if(!p.ok) throw new Error(p.error || 'catalog failed');
     if(p.sys){ A.sys = p.sys.alerts; delete p.sys; }          // admin alerts are not stored with the catalog
+    if(p.me){ setMe(p.me); delete p.me; }                     // this user's permissions (not stored: the cache is shared)
     return kvSet('catalog', p).then(function(){
       applyCatalogPayload(p);
       if(!silent) setStatus('Catalog updated: '+p.count+' items.', false);
@@ -1943,8 +1964,8 @@ function applyOffers(b){
   });
 }
 function offUi(){
-  var b = A.bill, any = (A.offers||[]).some(function(o){ return o.active; }), can = isAdmin() || setBool('Cashier_Offer_Off', false);
-  var bt = $('#bOffer'); if(bt){ bt.classList.toggle('hidden', !(any && can && b.mode!=='Return')); bt.textContent = b.noOffer ? 'Offers: OFF' : 'Offers: ON'; bt.classList.toggle('b-red', !!b.noOffer); bt.classList.toggle('b-green', !b.noOffer); }
+  var b = A.bill, any = (A.offers||[]).some(function(o){ return o.active; }), can_ = can('discount') || setBool('Cashier_Offer_Off', false);
+  var bt = $('#bOffer'); if(bt){ bt.classList.toggle('hidden', !(any && can_ && b.mode!=='Return')); bt.textContent = b.noOffer ? 'Offers: OFF' : 'Offers: ON'; bt.classList.toggle('b-red', !!b.noOffer); bt.classList.toggle('b-green', !b.noOffer); }
   var rf = $('#refBill'); if(rf){ rf.classList.toggle('hidden', b.mode!=='Return'); if(document.activeElement!==rf) rf.value = b.refBill||''; }
 }
 /* refund of a returned item = what the customer really paid for it in the original bill (offers included) */
@@ -2174,7 +2195,7 @@ function removeLine(i, confirm){
   askConfirm('Remove item','Remove this line?\n'+A.bill.lines[i].name,'Remove','Keep').then(function(y){ if(y) go(); else focusEntry(); });
 }
 function discountDlg(){
-  if(!isAdmin()){ setStatus('Only the admin can change discounts.', true); return; }
+  if(!can('discount')){ setStatus('Only the admin can change discounts.', true); return; }
   var b = A.bill; if(!b.lines.length){ setStatus('Add an item first.', true); return; }
   var i = selLine(), mx = maxDisc(), L0 = b.lines[i];
   var lim = function(w){ return w==='line' && L0.dt==='A' ? L0.price : mx; }, unit = function(w){ return w==='line' ? discUnit(L0) : '%'; };
@@ -2229,7 +2250,7 @@ function renderBill(){
     h += '<tr data-i="'+i+'" class="'+(i===A.lastLine?'sel':'')+'"><td>'+(b.lines.length-i)+'</td><td>'+esc(l.sku)+'</td><td class="name" title="'+esc(l.name)+'">'+thumbHtml(A.bySku[l.sku.toLowerCase()], l.name)+esc(l.name)+(l.offId&&(l.free||l.offDisc)?' <span class="offTag">'+esc(l.free?'FREE offer':('-'+l.offDisc+'%'))+'</span>':'')+'</td>'+
       '<td class="num"><input data-f="qty" type="number" step="any" value="'+l.qty+'" class="'+(l.qty<0?'neg':'')+'"></td>'+
       '<td class="num">'+n2(l.price)+'</td>'+
-      '<td class="num" data-u="'+esc(discUnit(l))+'"><input data-f="disc" type="number" step="any" value="'+l.disc+'"'+(isAdmin()?'':' readonly tabindex="-1" title="Only the admin can change discounts"')+'><small class="du">'+esc(discUnit(l))+'</small></td>'+
+      '<td class="num" data-u="'+esc(discUnit(l))+'"><input data-f="disc" type="number" step="any" value="'+l.disc+'"'+(can('discount')?'':' readonly tabindex="-1" title="Only the admin can change discounts"')+'><small class="du">'+esc(discUnit(l))+'</small></td>'+
       '<td class="num">'+l.tax+'</td><td class="num '+(a.gross<0?'neg':'')+'"><b>'+n2(a.gross)+'</b></td></tr>';
     if(l.free>0) h += '<tr class="freeRow"><td></td><td></td><td colspan="5"><span class="freeBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>FREE x '+l.free+'</span> <small>'+esc(l.name)+' - '+esc(l.offName)+'</small></td><td class="num"><b>0.00</b></td></tr>';
   }
@@ -2256,7 +2277,7 @@ function showLine(i){
   var fb = phSrc(l.name), src = it ? imgSrc(it.img) : '';
   im.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="'+esc(src||fb)+'">';
   $('img',im).onerror = function(){ this.onerror = null; this.src = fb; };
-  $('#btnEditItem').classList.toggle('hidden', !(it && isAdmin()));
+  $('#btnEditItem').classList.toggle('hidden', !(it && can('items')));
 }
 function renderChips(){
   var on = navigator.onLine;
@@ -2274,7 +2295,7 @@ function renderBranchSel(){
   s.value = A.branchId; renderUser();
 }
 function renderUser(){
-  $('#billDisc').readOnly = !isAdmin();
+  $('#billDisc').readOnly = !can('discount');
   var u = A.session; if(!u){ $('#userChip').innerHTML = ''; return; }
   var ini = (String(u.name||u.user||'?').trim()[0]||'?').toUpperCase();
   $('#userChip').className = 'uchip'+(u.role==='ADMIN'?'':' cash');
@@ -2528,7 +2549,7 @@ async function readItemFile(file){
   throw new Error('Please choose an .xlsx or .csv file.');
 }
 function importDlg(){
-  if(!isAdmin()) return;
+  if(!can('import')) return;
   if(!A.catalog.length && !navigator.onLine){ setStatus('Connect to the internet first.', true); return; }
   var html = '<div class="imp">'+
     '<div class="impStep"><b>1</b><div><b>Get the Excel template</b><div class="impBtns"><button type="button" class="b-green" id="impTpl">⬇ Download template (.xlsx)</button><button type="button" class="b-ghost" id="impExp">⬇ Export current items (.xlsx)</button><button type="button" class="b-ghost" id="impCsv">⬇ CSV template</button></div>'+
@@ -2639,7 +2660,7 @@ function dangerPassDlg(after){
   });
 }
 function clearAllDlg(){
-  if(!isAdmin()) return;
+  if(!isMain()) return;
   if(!A.dangerSet){ dangerPassDlg(clearAllDlg); return; }
   modal({title:'Delete ALL data', html:
     '<div class="ofm" style="min-width:min(460px,88vw)">'+
@@ -2662,7 +2683,7 @@ function clearAllDlg(){
   });
 }
 function itemDlg(it, updated){
-  if(!isAdmin()) return;
+  if(!can('items')) return;
   var edit = !!it; it = it || {sku:'', bar:'', name:'', retail:'', whole:'', tax:0, stock:0, img:'', active:true, dtype:'', dval:0};
   var cats = {}, sups = {}; A.catalog.forEach(function(c){ if(c.cat) cats[c.cat] = 1; if(c.sup) sups[c.sup] = 1; });
   var dl = function(id, arr){ return '<datalist id="'+id+'">'+arr.map(function(k){ return '<option value="'+esc(k)+'">'; }).join('')+'</datalist>'; };
@@ -2803,6 +2824,7 @@ function itemDlg(it, updated){
   $$('#ipSeg button', root).forEach(function(b){ b.onclick = function(){ g('fDT').value = b.getAttribute('data-v'); dirty = true; if(!g('fDT').value) g('fDV').value = ''; refresh(); if(g('fDT').value) g('fDV').focus(); }; });
   g('ipBack').onclick = g('ipCancel2').onclick = tryClose; g('ipAdd').onclick = g('ipUpd').onclick = g('ipSave2').onclick = save;
   g('ipAdd').disabled = edit; g('ipUpd').disabled = !edit; g('ipDel').disabled = !edit;
+  g('ipDel').classList.toggle('noperm', !can('item_delete')); g('ipAll').classList.toggle('noperm', !isMain());
   g('ipClr').onclick = function(){ if(busy) return; close(); itemDlg(null); };
   g('ipAll').onclick = function(){ if(busy) return; clearAllDlg(); };    // dialog opens ON TOP; the page stays
   g('ipDel').onclick = function(){
@@ -3168,13 +3190,13 @@ function healthTick(){
   var p = pendInfo();
   if(p.n && p.age>=10) queueAlert('PENDING10', {n:p.n, age:p.age});
   updWarn(); flushAlerts(); updAlertBadge();
-  if(++healthN % 6 === 0 && isAdmin()) sysFetch();            // every 3 minutes
+  if(++healthN % 6 === 0 && can('alerts')) sysFetch();            // every 3 minutes
 }
 function sysFetch(){
-  if(!isAdmin() || !navigator.onLine || !tok() || !cfg.url) return Promise.resolve();
+  if(!can('alerts') || !navigator.onLine || !tok() || !cfg.url) return Promise.resolve();
   return postApi({action:'alerts_list'}).then(function(r){ if(r.ok){ A.sys = r.alerts; updAlertBadge(); } }).catch(function(){});
 }
-function sysUnread(){ return (isAdmin() && A.sys) ? A.sys.unread : 0; }
+function sysUnread(){ return (can('alerts') && A.sys) ? A.sys.unread : 0; }
 function sysMark(ids, read){
   return postApi({action:'alerts_mark', ids:ids, read:read}).then(function(r){
     if(!r.ok) throw new Error(r.error||'failed'); A.sys = r.alerts; updAlertBadge();
@@ -3182,7 +3204,7 @@ function sysMark(ids, read){
 }
 function sysRows(all){
   var out = localProblems().map(function(x){ return {local:true, ta:x.ta, en:x.en, at:'', read:false}; });
-  if(isAdmin() && A.sys) out = out.concat(A.sys.list.filter(function(a){ return all || !a.read; }));
+  if(can('alerts') && A.sys) out = out.concat(A.sys.list.filter(function(a){ return all || !a.read; }));
   return out;
 }
 function sysRowHtml(a){
@@ -3193,12 +3215,32 @@ function sysRowHtml(a){
 
 /* ---------------- Dashboard card ---------------- */
 var HS = null, hsAt = 0;
+/* storage status for an admin who has the tick: numbers only, no Sheet or file links */
+function stoLoad(){
+  var box = $('#dHealth'), msg = function(t){ box.innerHTML = '<h3>Storage status</h3><div class="hsNote">'+t+'</div>'; };
+  if(!navigator.onLine) return msg('Needs internet. Pending on this PC: <b>'+pendInfo().n+'</b>');
+  msg('Checking the storage…');
+  postApi({action:'storage_summary'}).then(function(r){
+    if(!r.ok) throw new Error(r.error||'failed');
+    var p = Math.max(0, Math.min(100, r.pct)), lv = (r.problem || p>=80) ? 2 : p>=60 ? 1 : 0, col = ['#16a34a','#d97706','#dc2626'][lv];
+    var pend = r.devices.reduce(function(n,d){ return n + (Number(d.pend)||0); }, 0), last = r.devices.map(function(d){ return d.sync; }).filter(String).sort().pop() || '-';
+    var tile = function(t, v, s, bad){ return '<div class="stoT"><span>'+t+'</span><b class="'+(bad?'bad':'')+'">'+v+'</b><small>'+s+'</small></div>'; };
+    box.innerHTML = '<div class="stoHd"><h3>Storage status</h3><span class="stoPill" style="background:'+col+'">'+['Healthy','Getting full','Tell the Main Admin'][lv]+'</span><button type="button" class="b-ghost" id="stoRe">&#8635; Check</button></div>'+
+      '<div class="stoBody"><div class="stoRing" style="background:conic-gradient('+col+' '+Math.max(p,1)*3.6+'deg,#e2e8f0 0)"><div><b>'+r.pct+'%</b><small>used</small></div></div><div class="stoGrid">'+
+      tile('Room left', (Math.round((100-p)*10)/10)+'%', r.days==null ? 'of the current storage' : 'about '+r.days+' days to the next file')+
+      tile('Bills saved', Number(r.bills).toLocaleString(), 'in Google')+
+      tile('Pending bills', pend, 'last sync '+esc(last), pend>0)+
+      tile('Last backup', esc(r.backup.at||'Never'), r.backup.failed ? 'Failed' : r.backup.auto ? 'Daily backup is ON' : 'Daily backup is OFF', r.backup.failed)+
+      '</div></div>';
+    $('#stoRe').onclick = stoLoad;
+  }).catch(function(e){ msg('Could not check: '+esc(e.message)+' <button type="button" class="b-ghost" id="stoRe">Try again</button>'); $('#stoRe').onclick = stoLoad; });
+}
 function pctBar(p){
   var c = p>=80?'#dc2626':p>=70?'#ea580c':p>=60?'#d97706':'#16a34a';
   return '<div class="pbar"><i style="width:'+Math.min(100,Math.max(p,0.6))+'%;background:'+c+'"></i><s style="left:60%"></s><s style="left:70%"></s><s style="left:80%"></s></div>';
 }
 function healthLoad(force){
-  if(!isAdmin()) return;
+  if(!isMain()){ if(can('storage')) stoLoad(); return; }
   if(HS && !force && Date.now()-hsAt < 300000){ healthRender(); return; }
   if(!navigator.onLine){ $('#dHealth').innerHTML = '<h3>System health</h3><div class="hsNote">Needs internet. Pending on this PC: <b>'+pendInfo().n+'</b></div>'; return; }
   if(!HS) $('#dHealth').innerHTML = '<h3>System health</h3><div class="hsNote">Checking the storage…</div>';
@@ -3486,11 +3528,11 @@ function bkRenderSrv(){
   h += '<span class="k">Last daily copy</span><span>'+(r.daily_last ? '<b>'+esc(r.daily_last)+'</b> &nbsp;<small>('+r.daily_count+' daily copies kept)</small>' : 'none yet')+'</span>';
   h += '<span class="k">Monthly copies</span><span>'+(r.monthly_count ? r.monthly.map(function(m){ return '<span class="bkPill bkOn" style="margin-right:4px">'+esc(m)+'</span>'; }).join('') : 'none yet (the first one is made when a month ends)')+'</span>';
   h += '<span class="k">Last run</span><span>'+esc(r.last_run||'-')+'</span>';
-  h += '<span class="k">Drive folder</span><span><a href="'+esc(r.folder_url)+'" target="_blank" rel="noopener">Open "POS Backups" in Google Drive</a></span>';
+  if(r.folder_url) h += '<span class="k">Drive folder</span><span><a href="'+esc(r.folder_url)+'" target="_blank" rel="noopener">Open "POS Backups" in Google Drive</a></span>';
   if(r.err) h += '<div class="bkNote"><b>Last error:</b> '+esc(r.err)+'</div>';
   el.innerHTML = h;
 }
-function bkSrvDay(){ if(!isAdmin()) return; var d = ymd(); if(lsGet('pos_bk_day','')===d) return; bkSrvCall('backup_check').then(function(r){ if(r && r.ok) lsSet('pos_bk_day', d); }); }
+function bkSrvDay(){ if(!isMain()) return; var d = ymd(); if(lsGet('pos_bk_day','')===d) return; bkSrvCall('backup_check').then(function(r){ if(r && r.ok) lsSet('pos_bk_day', d); }); }
 function bkStart(){
   clearInterval(BKA.timer); BKA.loc = null;
   setTimeout(function(){ bkAutoRun(false, false); }, 3000);
@@ -3505,13 +3547,13 @@ function bkWire(){
   $('#bkSrvRef').onclick = function(){ bkSrvCall('backup_status'); };
 }
 function renderBackupInfo(){
-  bkRenderLoc(); if(isAdmin()){ if(!BKA.srv) bkRenderSrv(); bkSrvCall('backup_status'); }
+  bkRenderLoc(); if(isMain() || can('drivebackup')){ if(!BKA.srv) bkRenderSrv(); bkSrvCall('backup_status'); }
   kvGet('lastBackup').then(function(d){
     $('#bkInfo').textContent = 'Bills on this PC: '+A.bills.length+'   ·   Pending sync: '+A.bills.filter(function(b){ return !b.synced; }).length+'   ·   Last backup: '+(d||'never');
   });
 }
 function renderBanner(){
-  if(!isAdmin()){ $('#banner').classList.add('hidden'); return; }
+  if(!can('backup')){ $('#banner').classList.add('hidden'); return; }
   kvGet('lastBackup').then(function(d){
     var today = ymd(), has = A.bills.some(function(b){ return b.date===today; }), bn = $('#banner');
     if(has && d!==today){
@@ -3527,7 +3569,7 @@ function renderBanner(){
 function applyRows(){ var m = lsGet('pos_rows','n'); document.body.classList.remove('rows-c','rows-n','rows-l'); document.body.classList.add('rows-'+m); }
 applyRows();
 function loadSettingsForm(){
-  $('#sUrl').value = cfg.url||'';
+  $('#sUrl').value = isMain() ? (cfg.url||'') : '';
   var urlLock = function(){ $('#sUrlBox').style.display = 'none'; $('#sUrlLock').style.display = 'flex'; };
   urlLock(); $('#sUrlEye').onclick = urlLock;
   $('#sUrlLock').onkeydown = function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); this.click(); } };
@@ -3549,7 +3591,7 @@ function loadSettingsForm(){
   else $('#sInfo').textContent = inf;
 }
 function saveSettingsForm(){
-  cfg.url = $('#sUrl').value.trim();
+  if(isMain() && $('#sUrl').value.trim()) cfg.url = $('#sUrl').value.trim();
   lsSet('pos_counter', $('#sCounter').value); renderUser();
   cfg.paper = $('#sPaper').value; cfg.print = $('#sAuto').value; cfg.interval = $('#sInt').value;
   lsSet('pos_cfg', JSON.stringify(cfg)); lsSet('pos_rows', $('#sRow').value); applyRows(); startTimers(); toast('Settings saved');
@@ -3566,7 +3608,7 @@ function testConnection(){
    NAVIGATION + EVENTS
    ===================================================================== */
 function showView(v){
-  if((v==='dash' || v==='users' || v==='backup' || v==='offers' || v==='vip' || v==='billset') && !isAdmin()) v = 'bill';
+  if(!canView(v)) v = 'bill';
   ['bill','hist','rep','backup','set','dash','users','offers','vip','billset'].forEach(function(n){ $('#v-'+n).classList.toggle('hidden', n!==v); });
   $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v || (b.dataset.v==='set' && (v==='users'||v==='backup'||v==='offers'||v==='vip'||v==='billset'))); });
   $$('.stabs button[data-s]').forEach(function(b){ b.classList.toggle('on', b.dataset.s===v); });
@@ -3620,7 +3662,7 @@ function bindEvents(){
     var inp = e.target, tr = inp.closest('tr[data-i]'); if(!tr || inp.tagName!=='INPUT') return;
     var i = Number(tr.dataset.i), v = Number(inp.value);
     if(inp.dataset.f==='qty') applyQty(i, v);
-    else if(!isAdmin()){ setStatus('Only the admin can change discounts.', true); renderBill(); }
+    else if(!can('discount')){ setStatus('Only the admin can change discounts.', true); renderBill(); }
     else {
       var ln = A.bill.lines[i], mx = ln.dt==='A' ? ln.price : maxDisc();
       if(isFinite(v) && v>=0 && v<=mx){ ln.disc = v; ln.auto = false; A.lastLine = i; renderBill(); }
@@ -3629,7 +3671,7 @@ function bindEvents(){
     focusEntry();
   });
   $('#billDisc').onchange = function(){
-    if(!isAdmin()){ setStatus('Only the admin can change discounts.', true); renderBill(); return; }
+    if(!can('discount')){ setStatus('Only the admin can change discounts.', true); renderBill(); return; }
     var v = Number(this.value), mx = maxDisc();
     if(isFinite(v) && v>=0 && v<=mx) A.bill.discPct = v; else setStatus('Bill discount must be 0 - '+mx+' %.', true);
     this.value = A.bill.discPct; renderBill(); focusEntry();
@@ -3730,6 +3772,34 @@ var NO_LOGIN = false;
 function tok(){ return A.session ? A.session.token : ''; }
 function counterId(){ var c = lsGet('pos_counter',''); return /^C[1-4]$/.test(c) ? c : ''; }   // remembered by each PC
 function isAdmin(){ return !!A.session && A.session.role==='ADMIN'; }
+/* The Main Admin has everything. Others have only what he ticked. (The server checks the same rules.)
+   A server that does not send permissions yet (old Code.gs) behaves as before. */
+function isMain(){ return !!A.session && (A.session.perms ? !!A.session.main : isAdmin()); }
+function can(p){ return !!A.session && (A.session.perms ? (!!A.session.main || A.session.perms.indexOf(p)>=0) : isAdmin()); }
+var VIEW_PERM = {dash:'dash', users:'users', backup:'backup', offers:'offers', vip:'customers', billset:'billset'};
+function canView(v){ if(v==='users') return can('users') || can('branches'); if(v==='backup') return can('backup') || can('drivebackup'); return !VIEW_PERM[v] || can(VIEW_PERM[v]); }
+function applyPerms(){
+  var set = function(sel, ok){ $$(sel).forEach(function(e){ e.classList.remove('adminOnly'); e.classList.toggle('noperm', !ok); }); };
+  set('.stabs', true);
+  Object.keys(VIEW_PERM).forEach(function(v){ set('.stabs button[data-s="'+v+'"]', canView(v)); });
+  set('#nav button[data-v="dash"]', can('dash'));
+  set('#btnAddItem', can('items')); set('#btnImport', can('import')); set('#bDisc', can('discount'));
+  $$('#btnEditItem').forEach(function(e){ e.classList.remove('adminOnly'); e.classList.toggle('noperm', !can('items')); });
+  set('#bkSrvCard', isMain() || can('drivebackup')); set('#bkSrvOn', isMain()); set('#bkLocCard, #bkData', can('backup')); set('#dHealth', isMain() || can('storage')); set('#sTest', isMain());
+  var u = $('#sUrlLock'); if(u){ var box = u.closest('div.adminOnly, div[data-url]'); if(box){ box.setAttribute('data-url','1'); box.classList.remove('adminOnly'); box.classList.toggle('noperm', !isMain()); var l = box.previousElementSibling; if(l){ l.classList.remove('adminOnly'); l.classList.toggle('noperm', !isMain()); } } }
+  if(!isMain()){ $('#sUrl').value = ''; }
+  set('#uBar, #uCard', can('users')); set('#bBar, #bCard', can('branches'));
+  if(A.bill){ var bd = $('#billDisc'); if(bd) bd.readOnly = !can('discount'); }
+}
+function setMe(me){
+  var s = A.session; if(!s || !me) return;
+  if(JSON.stringify([s.role, s.main, s.perms, s.name])===JSON.stringify([me.role, me.main, me.perms, me.name])) return;
+  s.role = me.role; s.main = me.main; s.perms = me.perms; s.name = me.name; lsSet('pos_session', JSON.stringify(s));
+  var m = localUsers(), k = s.user.toLowerCase(); if(m[k]){ m[k].role = me.role; m[k].main = me.main; m[k].perms = me.perms; lsSet('pos_users', JSON.stringify(m)); }
+  document.body.classList.toggle('cashier', s.role!=='ADMIN'); applyPerms(); renderUser(); renderBill();
+  var open = ['dash','users','backup','offers','vip','billset'].filter(function(v){ return !$('#v-'+v).classList.contains('hidden'); })[0];
+  if(open && !canView(open)) showView('bill');
+}
 function localUsers(){ try{ return JSON.parse(lsGet('pos_users','{}')); }catch(e){ return {}; } }
 function localHash(user, pass){ return sha256('pos-local|'+user.toLowerCase()+'|'+pass); }
 function loadSession(){
@@ -3743,7 +3813,7 @@ function loadSession(){
 function lErr(m){ $('#lErr').textContent = m || ''; }
 function showLogin(){
   $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
-  $('#lUrl').value = cfg.url || ''; $('#lUser').value = lsGet('pos_lastuser','') || ''; $('#lPass').value = '';
+  $('#lUrl').value = ''; $('#lUser').value = lsGet('pos_lastuser','') || ''; $('#lPass').value = '';
   $('#lNet').innerHTML = navigator.onLine ? '<span>Online</span>' : '<span class="off">Offline - only users who already logged in on this PC can login</span>';
   if(!cfg.url){ var sd = $('#lSrv'); sd.classList.remove('hidden'); sd.open = true; }      // server box is shown ONLY when no server is set yet
   $('#login').classList.remove('open');
@@ -3772,7 +3842,7 @@ function doLogin(){
   var finish = function(s){ lsSet('pos_session', JSON.stringify(s)); lsSet('pos_lastuser', user); enterApp(s); };
   var offline = function(why){
     var rec = localUsers()[key];
-    if(rec && rec.hash===localHash(user, pass)) return finish({user:rec.user, name:rec.name, role:rec.role, branch:rec.branch, token:rec.token, exp:rec.exp, branches:rec.branches});
+    if(rec && rec.hash===localHash(user, pass)) return finish({user:rec.user, name:rec.name, role:rec.role, main:rec.main, perms:rec.perms, branch:rec.branch, token:rec.token, exp:rec.exp, branches:rec.branches});
     lErr(rec ? 'Wrong password.' : why);
   };
   var p;
@@ -3781,8 +3851,8 @@ function doLogin(){
   else p = fetchJson(String(cfg.url).trim(), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'login', user:user, pass:pass})}, 30000)
     .then(function(r){
       if(!r.ok) return lErr(r.error || 'Login failed');
-      var s = {user:r.user, name:r.name, role:r.role, branch:r.branch, token:r.token, exp:r.exp, branches:r.branches};
-      var m = localUsers(); m[key] = {user:r.user, name:r.name, role:r.role, branch:r.branch, token:r.token, exp:r.exp, branches:r.branches, hash:localHash(user, pass)};
+      var s = {user:r.user, name:r.name, role:r.role, main:r.main, perms:r.perms, branch:r.branch, token:r.token, exp:r.exp, branches:r.branches};
+      var m = localUsers(); m[key] = {user:r.user, name:r.name, role:r.role, main:r.main, perms:r.perms, branch:r.branch, token:r.token, exp:r.exp, branches:r.branches, hash:localHash(user, pass)};
       lsSet('pos_users', JSON.stringify(m));
       finish(s);
     }, function(e){ offline('Cannot reach the server: '+e.message); });
@@ -3792,6 +3862,7 @@ function enterApp(s){
   A.session = s;
   if(NO_LOGIN){ var lb=document.querySelector('[data-v="logout"],#btnLogout,#logoutBtn'); if(lb) lb.style.display='none'; }
   document.body.classList.toggle('cashier', s.role!=='ADMIN');
+  applyPerms();
   if(s.branches && s.branches.length) A.branches = s.branches;
   var saved = lsGet('pos_branch', '');
   var ok = A.branches.some(function(b){ return b.Branch_ID===saved; });
@@ -3853,7 +3924,7 @@ function admBranches(list){
   sel.value = cv || 'ALL'; if(!sel.value) sel.value = 'ALL';
 }
 function admLoad(){
-  if(!isAdmin()) return;
+  if(!can('dash')) return;
   if(!navigator.onLine){ setStatus('The dashboard needs internet.', true); return; }
   var url; try{ url = apiUrl({action:'sales', token:tok(), branch:$('#fBranch').value, from:$('#fFrom').value, to:$('#fTo').value, items:'1', limit:'20000'}); }catch(e){ return setStatus(e.message, true); }
   $('#dLoad').disabled = true; setStatus('Loading dashboard…');
@@ -4156,7 +4227,7 @@ function admDetail(b){
   return '<tr class="detail"><td colspan="9"><table><thead><tr><th>#</th><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Disc</th><th class="num">Tax %</th><th class="num">Total</th></tr></thead><tbody>'+
     rows.map(function(l){ return '<tr><td>'+l.line+'</td><td>'+esc(l.sku)+'</td><td>'+esc(l.name)+'</td><td class="num">'+l.qty+'</td><td class="num">'+n2(l.price)+'</td><td class="num">'+(sdTxt(l)||'0')+'</td><td class="num">'+l.tax_pct+'</td><td class="num">'+n2(l.line_total)+'</td></tr>'; }).join('')+
     '</tbody></table><div style="margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="color:var(--muted);font-size:12px">Bill ID: '+esc(b.bill_id)+' · Subtotal '+n2(b.subtotal)+' · Bill disc '+b.bill_disc_pct+'% · Tendered '+n2(b.tendered)+' · Change '+n2(b.change)+'</span>'+
-    '<button class="b-red" data-del="'+esc(b.bill_id)+'">🗑 Delete this bill</button></div></td></tr>';
+    (can('bill_delete') ? '<button class="b-red" data-del="'+esc(b.bill_id)+'">🗑 Delete this bill</button>' : '')+'</div></td></tr>';
 }
 function admDelete(id){
   var b = (ADM.bills||[]).filter(function(x){ return x.bill_id===id; })[0]; if(!b) return;
@@ -4190,8 +4261,27 @@ function admBind(){
 
 /* ---------------- users (admin) ---------------- */
 var USERS = [], USR_BR = [];
+/* [key, title, what it allows, may be given to a cashier]  - the same keys as in Code.gs */
+var PERMS = [
+  ['dash','Dashboard &amp; sales reports','See sales totals and bills (cashier: own branch)',1],
+  ['items','Add / edit items','Item details, price, stock, photo',1],
+  ['import','Excel import / export','Bring many items in from Excel',1],
+  ['discount','Give discounts','Bill discount (F7), line discount, offers off',1],
+  ['customers','Customers / VIP','Manage customers and points',1],
+  ['item_delete','Delete an item','Remove one item',0],
+  ['bill_delete','Delete bills','Remove a bill from the Dashboard',0],
+  ['offers','Offers','Create and change offers',0],
+  ['billset','Bill design','Logo, shop name, bill notes',0],
+  ['branches','Branches','Add / change branches',0],
+  ['users','Manage cashiers','Create cashiers. Never sees admin accounts',0],
+  ['backup','Backup on this PC','Download / restore bills on this PC',0],
+  ['alerts','System alerts','Sync / storage / backup warnings',0],
+  ['drivebackup','Google Drive backup','See backup status and press Back up now (no Drive link)',0],
+  ['storage','Storage status','How full the storage is, pending bills (no Sheet link)',0]
+];
+var PERM_ADMIN_DEFAULT = ['dash','items','discount','offers','customers','alerts','drivebackup','storage'];
 function usersLoad(){
-  if(!isAdmin()) return;
+  if(!can('users') && !can('branches')) return;
   postApi({action:'users_list'}).then(function(r){
     if(!r.ok) throw new Error(r.error || 'failed');
     USERS = r.users; USR_BR = r.branches || []; usersRender(); branchRender();
@@ -4200,9 +4290,11 @@ function usersLoad(){
 function usersRender(){
   $('#uBody').innerHTML = USERS.map(function(u, i){
     var me = A.session && u.user.toLowerCase()===A.session.user.toLowerCase();
-    return '<tr><td><b>'+esc(u.user)+'</b>'+(me?' <span class="badge ok">you</span>':'')+'</td><td>'+esc(u.name)+'</td><td>'+(u.role==='ADMIN'?'<span class="badge ret">Admin</span>':'Cashier')+'</td><td>'+esc(u.role==='ADMIN'?'All branches':u.branch)+'</td>'+
+    var role = u.main ? '<span class="badge ret">Main Admin</span><br><small>All access</small>' : (u.role==='ADMIN'?'<span class="badge ret">Admin</span>':'Cashier')+
+      (u.perms ? '<br><small>'+(u.perms.length ? u.perms.length+' extra access' : (u.role==='ADMIN'?'No access ticked':'Billing only'))+'</small>' : '');
+    return '<tr><td><b>'+esc(u.user)+'</b>'+(me?' <span class="badge ok">you</span>':'')+'</td><td>'+esc(u.name)+'</td><td>'+role+'</td><td>'+esc(u.role==='ADMIN'?'All branches':u.branch)+'</td>'+
       '<td>'+(u.active?'<span class="badge ok">active</span>':'<span class="badge no">disabled</span>')+'</td>'+
-      '<td><button class="b-ghost" data-e="'+i+'">Edit</button> '+(me?'':'<button class="b-red" data-d="'+i+'">Delete</button>')+'</td></tr>';
+      '<td><button class="b-ghost" data-e="'+i+'">Edit</button> '+(me||u.main?'':'<button class="b-red" data-d="'+i+'">Delete</button>')+'</td></tr>';
   }).join('') || '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No users</td></tr>';
   $$('#uBody button[data-e]').forEach(function(b){ b.onclick = function(){ userDlg(USERS[Number(b.dataset.e)]); }; });
   $$('#uBody button[data-d]').forEach(function(b){ b.onclick = function(){ userDelete(USERS[Number(b.dataset.d)]); }; });
@@ -4451,10 +4543,11 @@ function userDlg(u){
     '<div class="form" style="grid-template-columns:130px 1fr">'+
     '<label>Username</label><input id="fuUser" value="'+esc(isNew?'':u.user)+'" '+(isNew?'':'disabled')+' autocapitalize="off">'+
     '<label>Display name</label><input id="fuName" value="'+esc(isNew?'':u.name)+'">'+
-    '<label>Role</label><select id="fuRole"><option value="CASHIER">Cashier (billing only)</option><option value="ADMIN">Admin (everything)</option></select>'+
+    '<label>Role</label><select id="fuRole"><option value="CASHIER">Cashier</option>'+(isMain()?'<option value="ADMIN">Admin</option>':'')+'</select>'+
     '<label id="fuBrL">Branch</label><select id="fuBr">'+bopts+'</select>'+
     '<label>Password</label><input id="fuPass" type="password" autocomplete="new-password" placeholder="'+(isNew?'minimum 4 characters':'leave empty to keep the old one')+'">'+
     '<label>Status</label><select id="fuAct"><option value="Y">Active</option><option value="N">Disabled</option></select></div>'+
+    '<div class="permBox" id="fuPerm"></div>'+
     '<div id="fuErr" style="color:var(--red);font-weight:600;margin-top:10px;min-height:20px"></div>',
     buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save',cls:'b-green',primary:true,validate:function(root){
       var q = function(id){ return $('#'+id, root); }, err = '';
@@ -4467,14 +4560,27 @@ function userDlg(u){
     onOpen:function(root){
       var q = function(id){ return $('#'+id, root); };
       var sync = function(){ var adm = q('fuRole').value==='ADMIN'; q('fuBr').style.display = adm ? 'none' : ''; q('fuBrL').style.display = adm ? 'none' : ''; };
-      q('fuRole').onchange = sync;
+      var drawPerm = function(){
+        var box = q('fuPerm'), role = q('fuRole').value;
+        if(u && u.main){ box.innerHTML = '<h4><span>Main Admin - all access</span></h4>'; return; }
+        if(A.session && !A.session.perms){ box.innerHTML = '<small>Permissions need the new Code.gs (Deploy a new version).</small>'; return; }
+        var on = (!isNew && u.role===role && u.perms) ? u.perms : (role==='ADMIN' ? PERM_ADMIN_DEFAULT : []);
+        var list = PERMS.filter(function(x){ return (role==='ADMIN' || x[3]) && can(x[0]); });
+        box.innerHTML = '<h4><span>Access - tick what this user may do</span><button type="button" class="b-ghost" data-all="1">Tick all</button><button type="button" class="b-ghost" data-all="0">Clear</button></h4>'+
+          (role==='CASHIER' ? '<small style="display:block;margin-bottom:6px;color:#64748b">Billing is always allowed.</small>' : '')+
+          '<div class="permGrid">'+list.map(function(x){ return '<label><input type="checkbox" data-perm="'+x[0]+'"'+(on.indexOf(x[0])>=0?' checked':'')+'><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></label>'; }).join('')+'</div>';
+        $$('button[data-all]', box).forEach(function(b){ b.onclick = function(){ $$('input[data-perm]', box).forEach(function(c){ c.checked = b.dataset.all==='1'; }); }; });
+      };
+      q('fuRole').onchange = function(){ sync(); drawPerm(); };
       if(!isNew){ q('fuRole').value = u.role; q('fuAct').value = u.active ? 'Y' : 'N'; if(u.branch) q('fuBr').value = u.branch; }
-      sync(); (isNew ? q('fuUser') : q('fuName')).focus();
+      sync(); drawPerm(); (isNew ? q('fuUser') : q('fuName')).focus();
     }
   }).then(function(r){
     if(r.id!=='ok') return;
     var q = function(id){ return $('#'+id, r.root); };
-    postApi({action:'user_save', u:{user:q('fuUser').value.trim(), name:q('fuName').value.trim(), role:q('fuRole').value, branch:q('fuBr').value, pass:q('fuPass').value, active:q('fuAct').value}}).then(function(res){
+    var nu = {user:q('fuUser').value.trim(), name:q('fuName').value.trim(), role:q('fuRole').value, branch:q('fuBr').value, pass:q('fuPass').value, active:q('fuAct').value};
+    if($('.permGrid', r.root)) nu.perms = $$('input[data-perm]:checked', r.root).map(function(c){ return c.dataset.perm; });
+    postApi({action:'user_save', u:nu}).then(function(res){
       if(!res.ok) throw new Error(res.error || 'failed');
       USERS = res.users; usersRender(); toast('User saved');
     }).catch(function(e){ setStatus('Save failed: '+e.message, true); });
