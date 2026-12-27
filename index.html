@@ -158,6 +158,8 @@ body.cashier .adminOnly{display:none!important}
 .dyRow{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.dyRow>label{width:150px;font-weight:700}.dyRow input,.dyRow select{flex:1;min-width:90px}
 .dyMoves div{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0;border-bottom:1px solid #e2e8f0}.dyMoves span{flex:1}.dyMoves button{padding:1px 9px}
 .dySum{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc;margin:8px 0}.dySum div{display:flex;justify-content:space-between;padding:2px 0}.dySum .t{font-weight:800;border-top:1px solid #cbd5e1;margin-top:4px;padding-top:6px}
+.ctL{display:block;font-weight:700;margin:10px 0 4px}.ctAdm{border:2px solid #f59e0b;background:#fffbeb;border-radius:12px;padding:10px 12px;margin-top:12px}.ctAdm>b{display:block;color:#92400e}.ctAdm small{display:block;margin:2px 0 8px;color:#475569}.ctAdm input{width:100%}
+.ctErr{color:var(--red);font-weight:700;min-height:20px;margin:6px 0}.ctWarn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:8px 10px;margin-bottom:8px}.ctBig{width:100%;font-size:17px;padding:12px}.ctAlt{width:100%;margin-top:8px;font-size:13px}
 .grnTop{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.grnTop label{display:block;font-size:12px;font-weight:700;color:#475569}.grnTop input,.grnAdd input{width:100%;box-sizing:border-box}
 .grnAdd{margin:10px 0}.grnTbl{max-height:300px;overflow:auto}.grnTbl input{width:90px}
 @media (max-width:700px){.grnTop{grid-template-columns:1fr}.grnTbl input{width:64px}}
@@ -452,6 +454,7 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .badge.vip{background:#0f1b33;color:#f3dc9b}
 #custClear{background:#fee2e2;color:var(--red);padding:5px 10px}
 .pick{max-height:46vh;overflow:auto;margin-top:8px}
+.pickRow{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.pickRow>button[data-i]{flex:1;margin:0}.pick .pickRow>button[data-card]{width:auto;flex:none;margin:0;background:var(--blue,#2563eb);color:#fff;border-color:transparent;align-items:center;justify-content:center}
 .pick button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin-bottom:6px;white-space:normal}
 .pick button:hover,.pick button.first{border-color:#c9a34e;background:#fdf8ec}
 .pick small{display:block;color:var(--muted);font-weight:500}
@@ -725,7 +728,23 @@ button.vipGold{box-shadow:0 4px 14px rgba(201,163,78,.45);font-weight:800}
 .ip-bt .ipb{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:11px;padding:9px 15px;font-weight:800;font-size:14px;color:#fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:.12s}
 .ipb svg{width:18px;height:18px}.ipb:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
 .ipb:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
-.ipb-add{background:linear-gradient(135deg,#16a34a,#059669)}.ipb-upd{background:linear-gradient(135deg,#2563eb,#4f46e5)}
+.ip-bt .ipb.ipb-grn{flex:1.7 0 auto;position:relative;overflow:hidden;padding-top:5px;padding-bottom:5px;padding-left:7px;padding-right:11px;background:linear-gradient(135deg,#fbbf24,#f97316 55%,#db2777);box-shadow:0 0 0 1px rgba(255,255,255,.45) inset,0 4px 14px rgba(249,115,22,.55);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ipb-grn .grnIc{display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:#fff;color:#ea580c;flex:none}.ip-bt .ipb.ipb-grn .grnIc svg{width:17px;height:17px}
+.ipb-grn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .5s}
+.ipb-grn:hover::after,.ipb-grn:focus-visible::after{left:130%}.ipb-grn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.ipb-grn::after{display:none}}
+/* item page top bar: title, search and buttons share one row without covering each other */
+@media (min-width:901px){
+  .ip-bar .ip-lt{position:static;max-width:none;flex:0 1 auto;min-width:0}
+  .ip-bar .ip-bi{display:flex;flex:1;min-width:0;max-width:none;justify-content:flex-end}
+  .ip-bar .ip-bl{flex:1;min-width:0}
+  .ip-bar .ip-bt{flex:none}.ip-bar .ip-bt .ipb{flex:0 0 auto;padding-left:13px;padding-right:13px}
+  .ip-bar .ip-bt .ipb.ipb-grn{padding:5px 14px 5px 7px}
+}
+@media (min-width:901px) and (max-width:1320px){.ip-bar .ipb-clr span,.ip-bar .ipb-del span,.ip-bar .ipb-all span{display:none}}
+@media (min-width:901px) and (max-width:1100px){.ip-bar .ipb-add span,.ip-bar .ipb-upd span{display:none}.ip-bar .ip-t{display:none}}
+.ip-foot .ipb-grn{background:linear-gradient(135deg,#fbbf24,#f97316 55%,#db2777);text-shadow:0 1px 2px rgba(0,0,0,.25);display:inline-flex;align-items:center;gap:7px;border:0;color:#fff;font-weight:800;justify-content:center;white-space:nowrap}
+@media (max-width:700px){.ip-bar .ip-bi{flex:1 1 100%;width:100%}.ip-bar .ip-t span{display:none}}.ipb-add{background:linear-gradient(135deg,#16a34a,#059669)}.ipb-upd{background:linear-gradient(135deg,#2563eb,#4f46e5)}
 .ipb-clr{background:linear-gradient(135deg,#64748b,#475569)}.ipb-del{background:linear-gradient(135deg,#ef4444,#dc2626)}
 .ipb-all{background:linear-gradient(135deg,#7f1d1d,#450a0a);border:1px solid rgba(255,255,255,.25)}
 @media (max-width:1300px){.ip-t span{display:none}}
@@ -1416,7 +1435,7 @@ body.dh-health #dHealth, body.dh-close #dClose, body.dh-war #dWar, body.dh-kpis 
 
   <!-- ================= MY REPORT (every user: his own bills on this PC) ================= -->
   <div class="view hidden" id="v-rep">
-    <div class="card dayCard"><div><b>Day-end cash closing</b><small>Opening cash, expenses, then count the drawer</small></div><button type="button" class="b-green" id="dayBtn">Open</button></div>
+    <div class="card dayCard"><div><b>Counter (cash drawer)</b><small id="dayTxt">Open it with the money given to you, close it at the end</small></div><button type="button" class="b-green" id="dayBtn">Open counter</button></div>
     <div class="card">
       <div class="repBar">
         <label>From<input type="date" id="rFrom"></label>
@@ -1483,7 +1502,7 @@ body.dh-health #dHealth, body.dh-close #dClose, body.dh-war #dWar, body.dh-kpis 
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
         <label class="adminOnly">Counter of this PC</label>
-        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 28</small></div>
+        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 32</small></div>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -1534,7 +1553,7 @@ body.dh-health #dHealth, body.dh-close #dClose, body.dh-war #dWar, body.dh-kpis 
       </div>
     </div>
     <div class="card" id="dHealth"></div>
-    <div class="card" id="dClose"><div class="actHd"><h3>Day-end closings <small>what each drawer had</small></h3><button type="button" class="b-blue" id="dcLoad">Show</button></div><div id="dcList"></div></div>
+    <div class="card" id="dClose"><div class="actHd"><h3>Counter open / close <small>who got what, and what was handed over</small></h3><button type="button" class="b-blue" id="dcLoad">Show</button></div><div id="dcList"></div></div>
     <div class="card" id="dWar"><h3>Warranty</h3><div id="warDashBody"></div></div>
     <div class="kpis" id="kpis"></div>
     <div class="charts" id="dCharts"></div>
@@ -2260,6 +2279,7 @@ function onEntry(){
   if(p>0 && !isNaN(Number(txt.slice(0,p)))){ q = Math.abs(Number(txt.slice(0,p))); pre = q; txt = txt.slice(p+1).trim(); }
   if(!(q>0)) q = 1;
   var it = findExact(txt);
+  if(!it && custShown()){ var cu = custByCode(txt); if(cu){ inp.value = ''; ddHide(); setCust(cu); toast('Customer: '+cu.name); return; } }   // a customer card was scanned
   if(A.search){                                  // F4 search mode: the list may decide
     if(!it && ddItems.length){ it = ddItems[Math.max(ddSel,0)]; }
     else if(it && ddArrowed && ddItems[ddSel]) it = ddItems[ddSel];
@@ -3313,6 +3333,7 @@ function itemDlg(it, updated){
     '<div class="ip-bt">'+
       '<button type="button" class="ipb ipb-add" id="ipAdd" title="Add as a NEW item (Ctrl+S)">'+IC_PLUS+'<span>Add item</span></button>'+
       '<button type="button" class="ipb ipb-upd" id="ipUpd" title="Save changes to this item (Ctrl+S)">'+IC_SAVE+'<span>Update</span></button>'+
+      (can('purchase') ? '<button type="button" class="ipb ipb-grn" id="ipGrn" title="Purchase entry: goods received from a supplier"><i class="grnIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v8a2 2 0 002 2h14a2 2 0 002-2v-8"/><path d="M3 11h5l2 3h4l2-3h5"/><path d="M12 3v7"/><path d="M8.5 7L12 10.5 15.5 7"/></svg></i><span>Purchase Entry</span></button>' : '')+
       '<button type="button" class="ipb ipb-clr" id="ipClr" title="Clear the form and start a new item">'+IC_CLR+'<span>Clear</span></button>'+
       '<button type="button" class="ipb ipb-del" id="ipDel" title="Delete this item from the Sheet">'+IC_DEL+'<span>Delete</span></button>'+
       '<button type="button" class="ipb ipb-all" id="ipAll" title="Delete ALL items (needs the security password)">'+IC_ALL+'<span>Delete all</span></button>'+
@@ -3350,7 +3371,7 @@ function itemDlg(it, updated){
       '<div class="ip-g" style="grid-template-columns:1fr"><div class="ip-f"><textarea id="fNote" rows="3" maxlength="300" placeholder="Anything to remember about this item">'+v(it.note)+'</textarea></div></div>'+
     '</section>'+
   '</div></div></div>'+dl('dlCat',Object.keys(cats).sort())+dl('dlSup',Object.keys(sups).sort())+dl('dlUnit',['pcs','kg','g','l','ml','pack','box','dozen','m'])+
-  '<div class="ip-foot"><button type="button" class="b-ghost" id="ipCancel2">Cancel</button><button type="button" class="b-green" id="ipSave2">'+(edit?'Update item':'Add item')+'</button></div>';
+  '<div class="ip-foot"><button type="button" class="b-ghost" id="ipCancel2">Cancel</button>'+(can('purchase') ? '<button type="button" class="ipb-grn" id="ipGrn2">&#128230; Purchase Entry</button>' : '')+'<button type="button" class="b-green" id="ipSave2">'+(edit?'Update item':'Add item')+'</button></div>';
 
   var back = document.createElement('div'); back.className = 'mback ipage'; back.innerHTML = '<div class="ip">'+html+'</div>';
   var root = back.firstChild, g = function(id){ return $('#'+id, root); }, busy = false, dirty = false;
@@ -3481,6 +3502,9 @@ function itemDlg(it, updated){
   document.body.appendChild(back); document.addEventListener('keydown', onKey, true);
   root.addEventListener('input', function(){ dirty = true; refresh(); }); root.addEventListener('change', function(){ dirty = true; refresh(); });
   $$('#ipSeg button', root).forEach(function(b){ b.onclick = function(){ g('fDT').value = b.getAttribute('data-v'); dirty = true; if(!g('fDT').value) g('fDV').value = ''; refresh(); if(g('fDT').value) g('fDV').focus(); }; });
+  var toGrn = function(){ if(busy) return; tryClose(); if(!root.isConnected) grnDlg(); };
+  if(g('ipGrn')) g('ipGrn').onclick = toGrn;
+  if(g('ipGrn2')) g('ipGrn2').onclick = toGrn;
   g('ipBack').onclick = g('ipCancel2').onclick = tryClose; g('ipAdd').onclick = g('ipUpd').onclick = g('ipSave2').onclick = save;
   g('ipAdd').disabled = edit; g('ipUpd').disabled = !edit; g('ipDel').disabled = !edit;
   g('ipDel').classList.toggle('noperm', !can('item_delete')); g('ipAll').classList.toggle('noperm', !isMain());
@@ -3534,95 +3558,212 @@ function itemDlg(it, updated){
 }
 
 /* =====================================================================
-   DAY-END CASH CLOSING  (one drawer = this PC, per day; works offline)
+   COUNTER OPEN / COUNTER CLOSE  (one shift per cashier on this PC; works offline)
+   Open : cashier counts the money given, admin confirms with his password.
+   Close: cashier counts the drawer, sees Correct / SHORT / EXTRA, admin confirms what he received.
    ===================================================================== */
-function dayKey(){ return 'drawer_'+ymd(); }
-function dayCash(){                                                   // cash sales minus cash refunds on this PC today
-  var t = ymd();
-  return rnd2(repCalc(A.bills.filter(function(b){ return b.date===t; }), null).T.pay.CASH);
+function stampNow(){ return ymd()+' '+hms(); }
+function meKey(){ return String(A.session.user).toLowerCase(); }
+function shiftsGet(){ return kvGet('shifts').then(function(m){ return m || {}; }); }
+function shiftSave(sh){ return shiftsGet().then(function(m){ m[String(sh.user).toLowerCase()] = sh; return kvSet('shifts', m); }); }
+function shiftCash(sh){                                               // cash sales minus cash refunds by this cashier since the counter opened
+  return rnd2(repCalc(A.bills.filter(function(b){ return String(b.cashier_id).toLowerCase()===String(sh.user).toLowerCase() && b.created>sh.from; }), null).T.pay.CASH);
 }
-function daySums(d){
-  var i = 0, o = 0; d.moves.forEach(function(m){ if(m.t==='in') i += m.a; else o += m.a; });
-  var sales = dayCash();
-  return {sales:sales, cashIn:rnd2(i), cashOut:rnd2(o), expected:rnd2((Number(d.opening)||0)+sales+i-o)};
+function daySums(sh){
+  var i = 0, o = 0; sh.moves.forEach(function(m){ if(m.t==='in') i += m.a; else o += m.a; });
+  var sales = shiftCash(sh);
+  return {sales:sales, cashIn:rnd2(i), cashOut:rnd2(o), expected:rnd2(sh.opening+sales+i-o)};
 }
-function dayDlg(){
-  kvGet(dayKey()).then(function(d){
-    d = d || {opening:'', moves:[], closed:null};
-    var seeAll = can('dash');                                          // others count first, then see the expected amount
-    var save = function(){ return kvSet(dayKey(), d); };
-    modal({title:'Day-end cash closing - '+ymd(), html:
-      (d.closed ? '<div class="dySum"><b>Already closed at '+esc(d.closed.at.slice(11,16))+'</b> by '+esc(d.closed.by)+'. Closing again adds a new record.</div>' : '')+
-      '<div class="dyRow"><label for="dyOpen">Opening cash</label><input id="dyOpen" type="number" min="0" step="any" inputmode="decimal" value="'+esc(d.opening)+'" placeholder="Cash in the drawer in the morning"></div>'+
-      '<div class="dyRow"><label>Cash in / expense</label><select id="dyT"><option value="out">Expense / cash out</option><option value="in">Cash in</option></select><input id="dyA" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"><input id="dyR" type="text" maxlength="60" placeholder="Reason"><button type="button" class="b-blue" id="dyAdd">Add</button></div>'+
-      '<div class="dyMoves" id="dyM"></div><div id="dyS"></div>'+
-      '<div class="dyRow"><label for="dyC">Counted cash now</label><input id="dyC" type="number" min="0" step="any" inputmode="decimal" placeholder="Count the drawer"></div>'+
-      '<div class="dyRow"><label for="dyN">Note</label><input id="dyN" type="text" maxlength="300"></div>'+
-      '<div id="dyErr" style="color:var(--red);font-weight:700;min-height:20px"></div><button type="button" class="b-green" id="dyClose" style="width:100%">Close the day</button>',
-      buttons:[{id:'cancel',label:'Back'}],
-      onOpen:function(root, close){
-        var q = function(id){ return $('#'+id, root); };
-        var draw = function(){
-          q('dyM').innerHTML = d.moves.map(function(m, i){ return '<div><span>'+(m.t==='in'?'Cash in':'Expense')+' - '+esc(m.r||'-')+'</span><b>'+(m.t==='in'?'+':'-')+n2(m.a)+'</b>'+(seeAll ? '<button type="button" class="b-ghost" data-i="'+i+'">x</button>' : '')+'</div>'; }).join('');
-          var s = daySums(d);
-          q('dyS').innerHTML = !seeAll ? '' : '<div class="dySum"><div><span>Opening</span><b>'+n2(Number(d.opening)||0)+'</b></div><div><span>Cash sales on this PC</span><b>'+n2(s.sales)+'</b></div><div><span>Cash in</span><b>'+n2(s.cashIn)+'</b></div><div><span>Expenses / out</span><b>-'+n2(s.cashOut)+'</b></div><div class="t"><span>Should be in the drawer</span><b>'+n2(s.expected)+'</b></div></div>';
-        };
-        q('dyOpen').oninput = function(){ d.opening = this.value; save(); draw(); };
-        q('dyAdd').onclick = function(){
-          var a = Number(q('dyA').value), r = q('dyR').value.trim();
-          if(!(a>0)) return void (q('dyErr').textContent = 'Enter the amount');
-          if(!r) return void (q('dyErr').textContent = 'Enter the reason');
-          q('dyErr').textContent = ''; d.moves.push({t:q('dyT').value, a:rnd2(a), r:r, by:A.session.user, at:hms()}); q('dyA').value = ''; q('dyR').value = ''; save(); draw();
-        };
-        q('dyM').onclick = function(e){ var b = e.target.closest('button[data-i]'); if(!b) return; d.moves.splice(Number(b.dataset.i), 1); save(); draw(); };
-        q('dyClose').onclick = function(){
-          var cv = q('dyC').value;
-          if(d.opening==='') return void (q('dyErr').textContent = 'Enter the opening cash (0 if none)');
-          if(cv==='' || !(Number(cv)>=0)) return void (q('dyErr').textContent = 'Count the drawer and enter the amount');
-          this.disabled = true;
-          var s = daySums(d), rec = {id:'DC-'+devId()+'-'+Date.now().toString(36), date:ymd(), branch:A.branchId, counter:counterId(), at:ymd()+' '+hms(), by:A.session.name||A.session.user,
-            opening:Number(d.opening)||0, sales:s.sales, cashIn:s.cashIn, cashOut:s.cashOut, expected:s.expected, counted:rnd2(Number(cv)), diff:rnd2(Number(cv)-s.expected), note:q('dyN').value.trim(),
-            moves:d.moves.map(function(m){ return (m.t==='in'?'+':'-')+m.a+' '+m.r; }).join('; ')};
-          d.closed = {at:rec.at, by:rec.by};
-          save().then(function(){ return kvGet('dayPend'); }).then(function(p){ p = p || []; p.push(rec); return kvSet('dayPend', p); }).then(function(){ close('done'); dayResult(rec); dayFlush(); });
-        };
-        draw(); q(d.opening==='' ? 'dyOpen' : 'dyC').focus();
-      }
-    });
+function okText(ok){ return ok ? ok.name+(ok.offline ? ' (checked offline)' : '') : 'NOT confirmed by admin'; }
+function adminBox(what){
+  return '<div class="ctAdm"><b>Admin confirmation</b><small>'+what+'</small><input id="ctPass" type="password" autocomplete="new-password" placeholder="Admin types his password here"></div>';
+}
+function adminCheck(shiftId, stage, amount, pass){                    // Google checks the password; without internet, the copy on this PC
+  var offline = function(){
+    var m = localUsers(), k = Object.keys(m).filter(function(k){ return m[k].role==='ADMIN' && m[k].hash===localHash(k, pass); })[0];
+    if(!k) throw new Error('Cannot check without internet (wrong password, or the admin never logged in on this PC)');
+    var n = m[k].name; return {name:(n && n.toLowerCase()!==k) ? n : 'Admin', offline:true};
+  };
+  if(!navigator.onLine) return new Promise(function(res){ res(offline()); });
+  return postApi({action:'day_confirm', shift:shiftId, stage:stage, amount:amount, pass:pass}).then(function(r){
+    if(!r.ok) throw new Error(r.error||'Could not check');
+    return {name:r.name, proof:r.proof};
+  }, offline);
+}
+function dayQueue(kind, rec){
+  return kvGet('dayPend').then(function(p){ p = p || []; p.push({kind:kind, d:rec}); return kvSet('dayPend', p); }).then(function(){ setTimeout(dayFlush, 50); });
+}
+function counterDlg(){
+  if(!A.session) return;
+  shiftsGet().then(function(m){ if(m[meKey()]) closeDlg(m[meKey()]); else openDlg(m); });
+}
+function counterPrompt(tries){                                        // after a cashier logs in
+  if(!A.session || isAdmin() || $('#app').classList.contains('hidden')) return;
+  if($('.mback')){ if((tries||0)<20) setTimeout(function(){ counterPrompt((tries||0)+1); }, 1500); return; }
+  shiftsGet().then(function(m){ var sh = m[meKey()]; if(!sh) openDlg(m); else if(sh.openAt.slice(0,10)<ymd()) closeDlg(sh); });
+}
+function openDlg(all){
+  var others = Object.keys(all).filter(function(k){ return k!==meKey(); }).map(function(k){ return all[k].by; });
+  var id = 'DC-'+devId()+'-'+Date.now().toString(36);
+  modal({title:'Counter Open - '+(A.session.name||A.session.user), html:
+    (others.length ? '<div class="ctWarn">The counter of <b>'+esc(others.join(', '))+'</b> is still open on this PC. Ask to close it first, or the cash gets mixed.</div>' : '')+
+    '<label class="ctL" for="ctAmt">Money given to you (count it)</label><input id="ctAmt" class="big2" type="number" min="0" step="any" inputmode="decimal" placeholder="0">'+
+    adminBox('I gave this money to the cashier')+
+    '<div id="ctErr" class="ctErr"></div><button type="button" class="b-green ctBig" id="ctOpen">Open the counter</button><button type="button" class="b-ghost ctAlt" id="ctNoAdm">Admin is not here - open without confirmation</button>',
+    buttons:[{id:'cancel',label:'Later'}],
+    onOpen:function(root, close){
+      var q = function(i){ return $('#'+i, root); }, busy = false;
+      var go = function(withAdmin){
+        var v = q('ctAmt').value, pass = q('ctPass').value;
+        if(v==='' || !(Number(v)>=0)) return void (q('ctErr').textContent = 'Count the money and enter the amount (0 if none)');
+        if(withAdmin && !pass) return void (q('ctErr').textContent = 'The admin must type his password');
+        if(busy) return; busy = true; q('ctErr').textContent = withAdmin ? 'Checking...' : '';
+        var amt = rnd2(Number(v));
+        (withAdmin ? adminCheck(id, 'open', amt, pass) : Promise.resolve(null)).then(function(ok){
+          return kvGet('shiftLast').then(function(last){
+            var from = ymd()+' 00:00:00', l = (last||{})[meKey()] || '';
+            var sh = {id:id, user:A.session.user, by:A.session.name||A.session.user, branch:A.branchId, counter:counterId(), openAt:stampNow(), from:l>from ? l : from, opening:amt, openOk:ok, moves:[]};
+            return shiftSave(sh).then(function(){
+              close('done'); toast('Counter opened with '+n2(amt)+(ok ? ' - confirmed by '+ok.name : ' - not confirmed by admin')); renderCounter();
+              return dayQueue('open', {id:sh.id, user:sh.user, date:sh.openAt.slice(0,10), branch:sh.branch, counter:sh.counter, openAt:sh.openAt, opening:amt, openOk:ok});
+            });
+          });
+        }).catch(function(e){ busy = false; q('ctErr').textContent = e.message; q('ctPass').value = ''; });
+      };
+      q('ctOpen').onclick = function(){ go(true); }; q('ctNoAdm').onclick = function(){ go(false); };
+      q('ctAmt').onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); q('ctPass').focus(); } };
+      q('ctPass').onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); go(true); } };
+    }
   });
 }
+function closeDlg(sh){
+  var seeAll = can('dash');                                           // the cashier counts first, then sees the expected amount
+  var old = sh.openAt.slice(0,10)<ymd();
+  modal({title:'Counter Close - '+sh.by, html:
+    (old ? '<div class="ctWarn">This counter was opened on <b>'+esc(sh.openAt.slice(0,10))+'</b> and was not closed. Close it now, then open a new one.</div>' : '')+
+    '<div class="dySum"><div><span>Opened '+esc(sh.openAt.slice(11,16))+' with</span><b>'+n2(sh.opening)+'</b></div><div><span>Admin</span><b>'+esc(okText(sh.openOk))+'</b></div></div>'+
+    '<div class="ctL">Expense or extra cash during the day</div><div class="dyRow"><select id="dyT"><option value="out">Expense</option><option value="in">Cash in</option></select><input id="dyA" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"><input id="dyR" type="text" maxlength="60" placeholder="Reason"><button type="button" class="b-blue" id="dyAdd">Add</button></div>'+
+    '<div class="dyMoves" id="dyM"></div><div id="dyS"></div>'+
+    '<label class="ctL" for="dyC">Closing: count the drawer and enter the amount</label><input id="dyC" class="big2" type="number" min="0" step="any" inputmode="decimal" placeholder="Counted cash">'+
+    '<input id="dyN" type="text" maxlength="200" placeholder="Note (not required)" style="width:100%;margin-top:8px">'+
+    '<div id="ctErr" class="ctErr"></div><button type="button" class="b-green ctBig" id="dyClose">Check and close the counter</button>',
+    buttons:[{id:'cancel',label:'Back'}],
+    onOpen:function(root, close){
+      var q = function(i){ return $('#'+i, root); };
+      var draw = function(){
+        q('dyM').innerHTML = sh.moves.map(function(m, i){ return '<div><span>'+(m.t==='in'?'Cash in':'Expense')+' - '+esc(m.r||'-')+'</span><b>'+(m.t==='in'?'+':'-')+n2(m.a)+'</b>'+(seeAll ? '<button type="button" class="b-ghost" data-i="'+i+'">x</button>' : '')+'</div>'; }).join('');
+        var s = daySums(sh);
+        q('dyS').innerHTML = !seeAll ? '' : '<div class="dySum"><div><span>Cash sales in this shift</span><b>'+n2(s.sales)+'</b></div><div><span>Should be in the drawer now</span><b>'+n2(s.expected)+'</b></div></div>';
+      };
+      q('dyAdd').onclick = function(){
+        var a = Number(q('dyA').value), r = q('dyR').value.trim();
+        if(!(a>0)) return void (q('ctErr').textContent = 'Enter the amount');
+        if(!r) return void (q('ctErr').textContent = 'Enter the reason');
+        q('ctErr').textContent = ''; sh.moves.push({t:q('dyT').value, a:rnd2(a), r:r, at:hms()}); q('dyA').value = ''; q('dyR').value = ''; shiftSave(sh); draw();
+      };
+      q('dyM').onclick = function(e){ var b = e.target.closest('button[data-i]'); if(!b) return; sh.moves.splice(Number(b.dataset.i), 1); shiftSave(sh); draw(); };
+      var check = function(){
+        var v = q('dyC').value;
+        if(v==='' || !(Number(v)>=0)) return void (q('ctErr').textContent = 'Count the drawer and enter the amount');
+        var counted = rnd2(Number(v));
+        if(sh.first===undefined) sh.first = counted;
+        sh.note = q('dyN').value.trim();
+        shiftSave(sh).then(function(){ close('done'); resultDlg(sh, counted); });
+      };
+      q('dyClose').onclick = check;
+      q('dyC').onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } };
+      q('dyN').value = sh.note || '';
+      draw();
+      setTimeout(function(){ q('dyC').focus(); }, 30);
+    }
+  });
+}
+function diffWord(d){ return Math.abs(d)<0.005 ? 'Correct' : d<0 ? 'SHORT by '+n2(-d) : 'EXTRA '+n2(d); }
+function sumsHtml(r){
+  var row = function(a,b){ return '<div><span>'+a+'</span><b>'+b+'</b></div>'; }, good = Math.abs(r.diff)<0.005;
+  return '<div class="dySum">'+row('Money given at opening',n2(r.opening))+row('Cash sales',n2(r.sales))+row('Cash in',n2(r.cashIn))+row('Expenses / out','-'+n2(r.cashOut))+row('Should be',n2(r.expected))+row('Counted',n2(r.counted))+
+    '<div class="t" style="font-size:22px;color:'+(good?'#15803d':'#dc2626')+'"><span>Result</span><b id="dyRes">'+diffWord(r.diff)+'</b></div></div>';
+}
+function resultDlg(sh, counted){
+  var s = daySums(sh);
+  var r = {opening:sh.opening, sales:s.sales, cashIn:s.cashIn, cashOut:s.cashOut, expected:s.expected, counted:counted, diff:rnd2(counted-s.expected)};
+  modal({title:'Counter Close - hand over the cash', html:sumsHtml(r)+
+    adminBox('I received <b>'+n2(counted)+'</b> from the cashier')+
+    '<div id="ctErr" class="ctErr"></div><button type="button" class="b-green ctBig" id="ctRecv">Confirm - cash received</button><button type="button" class="b-ghost ctAlt" id="ctNoAdm">Admin is not here - close without confirmation</button>',
+    buttons:[{id:'back',label:'Count again'}],
+    onOpen:function(root, close){
+      var q = function(i){ return $('#'+i, root); }, busy = false;
+      var go = function(withAdmin){
+        var pass = q('ctPass').value;
+        if(withAdmin && !pass) return void (q('ctErr').textContent = 'The admin must type his password');
+        if(shiftCash(sh)!==s.sales){ close('done'); return resultDlg(sh, counted); }        // a sale was made meanwhile
+        if(busy) return; busy = true; q('ctErr').textContent = withAdmin ? 'Checking...' : '';
+        (withAdmin ? adminCheck(sh.id, 'close', counted, pass) : Promise.resolve(null)).then(function(ok){
+          var at = stampNow(), note = [sh.note, sh.first!==counted ? 'First count was '+n2(sh.first) : ''].filter(Boolean).join(' | ');
+          var rec = {id:sh.id, user:sh.user, by:sh.by, date:at.slice(0,10), branch:sh.branch, counter:sh.counter, openAt:sh.openAt, at:at, opening:sh.opening, openOk:sh.openOk, closeOk:ok,
+            sales:r.sales, cashIn:r.cashIn, cashOut:r.cashOut, expected:r.expected, counted:counted, diff:r.diff, note:note,
+            moves:sh.moves.map(function(m){ return (m.t==='in'?'+':'-')+m.a+' '+m.r; }).join('; ')};
+          return shiftsGet().then(function(m){ delete m[String(sh.user).toLowerCase()]; return kvSet('shifts', m); })
+            .then(function(){ return kvGet('shiftLast'); }).then(function(l){ l = l || {}; l[String(sh.user).toLowerCase()] = at; return kvSet('shiftLast', l); })
+            .then(function(){ return dayQueue('close', rec); }).then(function(){ close('done'); renderCounter(); dayResult(rec); });
+        }).catch(function(e){ busy = false; q('ctErr').textContent = e.message; q('ctPass').value = ''; });
+      };
+      q('ctRecv').onclick = function(){ go(true); }; q('ctNoAdm').onclick = function(){ go(false); };
+      q('ctPass').onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); go(true); } };
+    }
+  }).then(function(x){ if(x.id==='back') closeDlg(sh); });
+}
 function dayResult(r){
-  var word = Math.abs(r.diff)<0.005 ? 'Correct' : r.diff<0 ? 'SHORT by '+n2(-r.diff) : 'EXTRA '+n2(r.diff);
-  var row = function(a,b){ return '<div><span>'+a+'</span><b>'+b+'</b></div>'; };
-  modal({title:'Day closed', html:'<div class="dySum">'+row('Opening',n2(r.opening))+row('Cash sales',n2(r.sales))+row('Cash in',n2(r.cashIn))+row('Expenses / out','-'+n2(r.cashOut))+row('Should be',n2(r.expected))+row('Counted',n2(r.counted))+
-    '<div class="t" style="color:'+(Math.abs(r.diff)<0.005?'#15803d':'#dc2626')+'"><span>Result</span><b id="dyRes">'+word+'</b></div></div>',
+  modal({title:'Counter closed', html:sumsHtml(r)+'<div class="dySum"><div><span>Admin received</span><b>'+esc(okText(r.closeOk))+'</b></div></div>',
     buttons:[{id:'print',label:'Print slip',cls:'b-blue'},{id:'ok',label:'OK',primary:true}]}).then(function(x){
     if(x.id!=='print') return;
     var L = function(a,b,k){ return '<div class="ln'+(k?' '+k:'')+'"><span>'+a+'</span><span>'+b+'</span></div>'; };
-    printHtml('<div class="c sh">'+esc(setting('Store_Name','My Shop'))+'</div><div class="c"><b>DAY-END CLOSING</b></div><hr><div>'+esc(r.at)+'</div><div>'+esc(branchName()+(r.counter?' '+r.counter:''))+' - '+esc(r.by)+'</div><hr>'+
-      L('Opening',n2(r.opening))+L('Cash sales',n2(r.sales))+L('Cash in',n2(r.cashIn))+L('Expenses','-'+n2(r.cashOut))+L('Should be',n2(r.expected))+L('Counted',n2(r.counted))+'<hr>'+L('Result',word,'tt')+'<div style="margin-top:26px">Signature: ______________</div>', cfg.paper==='58'?'58':'80');
+    printHtml('<div class="c sh">'+esc(setting('Store_Name','My Shop'))+'</div><div class="c"><b>COUNTER CLOSE</b></div><hr><div>'+esc(branchName()+(r.counter?' '+r.counter:''))+' - '+esc(r.by)+'</div><div>Open: '+esc(r.openAt)+'</div><div>Close: '+esc(r.at)+'</div><hr>'+
+      L('Opening',n2(r.opening))+L('Cash sales',n2(r.sales))+L('Cash in',n2(r.cashIn))+L('Expenses','-'+n2(r.cashOut))+L('Should be',n2(r.expected))+L('Counted',n2(r.counted))+'<hr>'+L('Result',diffWord(r.diff),'tt')+'<hr>'+
+      '<div>Given: '+esc(okText(r.openOk))+'</div><div>Received: '+esc(okText(r.closeOk))+'</div><div style="margin-top:28px">Cashier: ______________</div><div style="margin-top:28px">Admin: ______________</div>', cfg.paper==='58'?'58':'80');
   });
 }
 var dayBusy = false;
-function dayFlush(){                                                   // closings saved offline go to Google later
+function dayFlush(){                                                   // counter open / close saved offline goes to Google later, in order
   if(dayBusy || !A.db || !A.session || !tok() || !cfg.url || !navigator.onLine) return;
   dayBusy = true;
   kvGet('dayPend').then(function(p){
     if(!p || !p.length) return;
-    var one = p[0];
-    return postApi({action:'day_close', d:one}).then(function(r){
+    var one = p[0], d = one.d || one, mine = localUsers()[String(d.user||'').toLowerCase()];
+    var obj = {action:one.kind==='open' ? 'day_open' : 'day_close', d:d, token:(mine && mine.exp>Date.now()) ? mine.token : tok()};   // saved under the cashier who did it
+    return fetchJson(String(cfg.url).trim(), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(obj)}, 60000).then(function(r){
       if(!r.ok) throw new Error(r.error||'failed');
-      return kvGet('dayPend').then(function(q){ return kvSet('dayPend', (q||[]).filter(function(x){ return x.id!==one.id; })); }).then(function(){ setTimeout(dayFlush, 200); });
+      return kvGet('dayPend').then(function(q){ return kvSet('dayPend', (q||[]).slice(1)); }).then(function(){ setTimeout(dayFlush, 200); });
     });
   }).catch(function(){}).then(function(){ dayBusy = false; });
+}
+function renderCounter(){
+  var t = $('#dayTxt'); if(!t || !A.db || !A.session) return;
+  shiftsGet().then(function(m){
+    var sh = m[meKey()];
+    t.textContent = sh ? 'Open since '+sh.openAt.slice(11,16)+' with '+n2(sh.opening)+' - add expenses or close here' : 'Closed - open it and enter the money given to you';
+    $('#dayBtn').textContent = sh ? 'Expense / Close' : 'Open counter';
+  });
+}
+function logoutAsk(){
+  if(!A.session || isAdmin() || !A.db) return logout();
+  shiftsGet().then(function(m){
+    var sh = m[meKey()];
+    if(!sh) return logout();
+    modal({title:'Your counter is still open', html:'<div style="font-size:15px">If your shift is over, close the counter and hand over the cash before you logout.</div>',
+      buttons:[{id:'cancel',label:'Back'},{id:'out',label:'Logout only'},{id:'close',label:'Close counter',primary:true}]}).then(function(x){ if(x.id==='out') logout(); else if(x.id==='close') closeDlg(sh); });
+  });
 }
 function dayList(){
   var box = $('#dcList');
   box.innerHTML = '<div style="padding:10px">Loading...</div>';
   postApi({action:'day_list'}).then(function(r){
     if(!r.ok) throw new Error(r.error||'failed');
-    box.innerHTML = r.list.length ? '<div class="actScroll"><table><thead><tr><th>Date</th><th>Branch</th><th>By</th><th class="num">Cash sales</th><th class="num">Expenses</th><th class="num">Should be</th><th class="num">Counted</th><th class="num">Difference</th><th>Details</th></tr></thead><tbody>'+
-      r.list.map(function(x){ return '<tr><td style="white-space:nowrap">'+esc(x.at||x.date)+'</td><td>'+esc(x.branch+(x.counter?' '+x.counter:''))+'</td><td>'+esc(x.by)+'</td><td class="num">'+n2(x.sales)+'</td><td class="num">'+n2(x.cashOut)+'</td><td class="num">'+n2(x.expected)+'</td><td class="num">'+n2(x.counted)+'</td><td class="num" style="font-weight:800;color:'+(Math.abs(x.diff)<0.005?'#15803d':'#dc2626')+'">'+n2(x.diff)+'</td><td>'+esc([x.moves, x.note].filter(Boolean).join(' | '))+'</td></tr>'; }).join('')+'</tbody></table></div>' : '<div style="padding:10px;color:var(--muted)">No closings yet.</div>';
+    var who = function(n){ return n ? esc(n) : '<span style="color:#dc2626">not confirmed</span>'; };
+    box.innerHTML = r.list.length ? '<div class="actScroll"><table><thead><tr><th>Opened</th><th>Closed</th><th>Branch</th><th>Cashier</th><th class="num">Given</th><th>Given by</th><th class="num">Cash sales</th><th class="num">Expenses</th><th class="num">Should be</th><th class="num">Handed over</th><th class="num">Difference</th><th>Received by</th><th>Details</th></tr></thead><tbody>'+
+      r.list.map(function(x){ var open = !x.at;
+        return '<tr><td style="white-space:nowrap">'+esc(x.openAt||x.date)+'</td><td style="white-space:nowrap">'+(open ? '<b style="color:#d97706">STILL OPEN</b>' : esc(x.at))+'</td><td>'+esc(x.branch+(x.counter?' '+x.counter:''))+'</td><td>'+esc(x.by)+'</td><td class="num">'+n2(x.opening)+'</td><td>'+who(x.openOk)+'</td>'+
+          (open ? '<td></td><td></td><td></td><td></td><td></td><td></td><td></td>' : '<td class="num">'+n2(x.sales)+'</td><td class="num">'+n2(x.cashOut)+'</td><td class="num">'+n2(x.expected)+'</td><td class="num">'+n2(x.counted)+'</td><td class="num" style="font-weight:800;color:'+(Math.abs(x.diff)<0.005?'#15803d':'#dc2626')+'">'+diffWord(x.diff)+'</td><td>'+who(x.closeOk)+'</td><td>'+esc([x.moves, x.note].filter(Boolean).join(' | '))+'</td>')+'</tr>'; }).join('')+'</tbody></table></div>' : '<div style="padding:10px;color:var(--muted)">No counter records yet.</div>';
   }).catch(function(e){ box.innerHTML = '<div style="padding:10px;color:var(--red)">'+esc(e.message)+'</div>'; });
 }
 
@@ -4545,7 +4686,7 @@ function showView(v){
   $$('#nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.v===v || (b.dataset.v==='set' && (v==='users'||v==='backup'||v==='offers'||v==='vip'||v==='billset'))); });
   $$('.stabs button[data-s]').forEach(function(b){ b.classList.toggle('on', b.dataset.s===v); });
   $('#mBar').classList.toggle('hidden', v!=='bill'); document.body.classList.toggle('onbill', v==='bill');
-  if(v==='dash'){ healthLoad(false); admLoad(); warDash(); } if(v==='war') warPage(); if(v==='vip') custTabLoad(); if(v==='billset') billLoadForm(); if(v==='users') usersLoad(); if(v==='offers') offersRender(); if(v==='hist') renderHistory(); if(v==='rep') repInit(); if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
+  if(v==='dash'){ healthLoad(false); admLoad(); warDash(); } if(v==='war') warPage(); if(v==='vip') custTabLoad(); if(v==='billset') billLoadForm(); if(v==='users') usersLoad(); if(v==='offers') offersRender(); if(v==='hist') renderHistory(); if(v==='rep'){ repInit(); renderCounter(); } if(v==='backup') renderBackupInfo(); if(v==='set') loadSettingsForm(); if(v==='bill') focusEntry();
 }
 function bindEvents(){
   $$('#nav button').forEach(function(b){ b.onclick = function(){ showView(b.dataset.v); }; });
@@ -4582,7 +4723,7 @@ function bindEvents(){
   $('#btnPurchase').onclick = function(){ grnDlg(); };
   warBind();
   $('#dLoad').addEventListener('click', function(){ warDash(); });
-  $('#dayBtn').onclick = function(){ dayDlg(); }; $('#dcLoad').onclick = dayList;
+  $('#dayBtn').onclick = counterDlg; $('#dcLoad').onclick = dayList;
   window.addEventListener('online', dayFlush);
   $('#btnAlerts').onclick = function(){ alertsDlg(); };
   $('#btnEditItem').onclick = function(){ var l = A.bill.lines[A.lastLine], it = l && A.bySku[l.sku.toLowerCase()]; if(it) itemDlg(it); };
@@ -4619,7 +4760,7 @@ function bindEvents(){
   $('#bDisc').onclick = discountDlg; $('#bHold').onclick = holdBill; $('#bRecall').onclick = recallDlg;
   $('#bNew').onclick = newBillAsk; $('#bPrint').onclick = printLast; $('#bTender').onclick = tender;
   $('#btnSync').onclick = function(){ syncNow(true); };
-  $('#btnLogout').onclick = function(){ logout(); };
+  $('#btnLogout').onclick = logoutAsk;
   $('#branchSel').onchange = function(){ switchBranch(this.value); };
   // history
   ['hFrom','hTo','hSync'].forEach(function(id){ $('#'+id).onchange = renderHistory; }); $('#hQ').oninput = renderHistory;
@@ -4720,7 +4861,7 @@ function applyPerms(){
   set('.stabs', true);
   Object.keys(VIEW_PERM).forEach(function(v){ set('.stabs button[data-s="'+v+'"]', canView(v)); });
   set('#nav button[data-v="dash"]', can('dash'));
-  set('#btnAddItem', can('items')); set('#btnPurchase', can('purchase')); set('#btnImport', can('import')); set('#bDisc', can('discount'));
+  set('#btnAddItem', can('items')); set('#btnPurchase', can('purchase') && !can('items')); /* normally inside the item page */ set('#btnImport', can('import')); set('#bDisc', can('discount'));
   $$('#btnEditItem').forEach(function(e){ e.classList.remove('adminOnly'); e.classList.toggle('noperm', !can('items')); });
   set('#bkSrvCard', isMain() || can('drivebackup')); set('#bkSrvOn', isMain()); set('#bkLocCard, #bkData', can('backup')); set('#dHealth', isMain() || can('storage')); set('#sTest', isMain());
   var u = $('#sUrlLock'); if(u){ var box = u.closest('div.adminOnly, div[data-url]'); if(box){ box.setAttribute('data-url','1'); box.classList.remove('adminOnly'); box.classList.toggle('noperm', !isMain()); var l = box.previousElementSibling; if(l){ l.classList.remove('adminOnly'); l.classList.toggle('noperm', !isMain()); } } }
@@ -4815,7 +4956,7 @@ function enterApp(s){
     if(A.restoredNo){ var rn = A.restoredNo; A.restoredNo = null; setStatus('Your unfinished bill was saved to Hold as '+rn+'. Press Recall (F6) to continue it.', false); toast('Unfinished bill saved to Hold: '+rn); }
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
     refreshCatalog(true).then(function(){ renderChips(); renderBill(); });
-    updWarn(); setTimeout(flushAlerts, 3000); setTimeout(dayFlush, 5000);
+    updWarn(); setTimeout(flushAlerts, 3000); setTimeout(dayFlush, 5000); setTimeout(counterPrompt, 700); renderCounter();
     bkStart();
     if(A.bills.some(function(b){ return !b.synced; })) scheduleSync(4000);
   }).catch(function(e){ setStatus('Storage error: '+e.message+'  (use Chrome/Edge, not private mode)', true); });
@@ -5607,7 +5748,7 @@ function offerItems(o){ return o.skus==='*' ? 'All items' : [o.sup, o.cat, o.has
 function setCust(v){
   A.bill.custId = v ? v.id : ''; A.bill.custName = v ? v.name : ''; renderBill();
   var of = custOffers(); if(v && of.length) toast(of.length+' VIP offer'+(of.length>1?'s':'')+' for '+v.name);
-  setStatus(v ? 'VIP customer: '+v.name+' ('+v.id+')'+(of.length ? ' · Offers: '+of.map(function(o){ return o.name; }).join(', ') : '') : 'Walk-in customer.', false); focusEntry();
+  setStatus(v ? (custKind(v.id)==='VIP' ? 'VIP customer: ' : 'Customer: ')+v.name+' ('+v.id+')'+(of.length ? ' · Offers: '+of.map(function(o){ return o.name; }).join(', ') : '') : 'Walk-in customer.', false); focusEntry();
 }
 function renderCust(){
   var b = A.bill, on = !!b.custId;
@@ -5619,26 +5760,91 @@ function renderCust(){
   $('#custTxt').textContent = b.custName+' · '+b.custId;
   $('#custInfo').textContent = (st.tier==='Member' ? 'Normal' : st.tier)+' · '+n2(st.points)+' pts'+(add ? '  ('+(add>0?'+':'')+n2(add)+' this bill)' : '');
 }
+/* ---- choose the customer: NOTHING is listed; a full phone number, the customer number or a scan of the card finds him ---- */
+function custPhoneKey(p){ return String(p||'').replace(/\D/g,'').replace(/^94(?=\d{9}$)/,'').replace(/^0/,''); }
+function custByCode(t){                                                // "VIP-00001" / "CUS-1" as printed on the card
+  var m = /^\s*(vip|cus)[\s-]*0*(\d+)\s*$/i.exec(String(t)); if(!m) return null;
+  var pre = m[1].toUpperCase(), no = Number(m[2]);
+  return (A.vips||[]).concat(A.members||[]).filter(function(v){ var x = /^(VIP|CUS)-?0*(\d+)$/i.exec(v.id); return x && x[1].toUpperCase()===pre && Number(x[2])===no; })[0] || null;
+}
+function custMatch(t){
+  t = String(t||'').trim(); if(!t) return [];
+  var one = custByCode(t); if(one) return [one];
+  if(!/^\+?[\d\s-]+$/.test(t)) return [];
+  var k = custPhoneKey(t); if(k.length<9) return [];
+  return (A.vips||[]).concat(A.members||[]).filter(function(v){ return custPhoneKey(v.phone)===k; });
+}
 function custPick(){
-  var list = (A.vips||[]).concat(A.members||[]).sort(function(a,b){ return a.name.localeCompare(b.name); }), shown = [], typed = '';
-  modal({title:'Select customer', html:'<input id="cq" placeholder="Phone / name / customer number" autocomplete="off" style="width:100%"><div class="pick" id="cl"></div>',
+  var shown = [], typed = '';
+  modal({title:'Select customer', html:'<input id="cq" placeholder="Phone number or customer number - or scan the card" autocomplete="off" style="width:100%"><div class="pick" id="cl"></div>',
     buttons:[{id:'new',label:'+ New customer',cls:'b-green'},{id:'walk',label:'Walk-in (no customer)'},{id:'cancel',label:'Close'}],
     onOpen:function(root, close){
       var q = $('#cq',root), box = $('#cl',root);
+      var note = function(t){ return '<div style="padding:18px;text-align:center;color:var(--muted)">'+t+'</div>'; };
       var draw = function(){
-        var t = q.value.trim().toLowerCase(), digits = t.replace(/\D/g,''); typed = q.value.trim();
-        shown = list.filter(function(v){ return !t || (v.name+' '+v.id+' '+v.phone).toLowerCase().indexOf(t)>=0 || (digits.length>=4 && v.phone.replace(/\D/g,'').indexOf(digits.replace(/^0/,''))>=0); }).slice(0,60);
-        box.innerHTML = shown.map(function(v,i){ var s = vipStats(v.id), tag = s.tier==='Member' ? 'Normal' : 'VIP '+s.tier; return '<button type="button" data-i="'+i+'" class="'+(i===0&&t?'first':'')+'"><span><b>'+esc(v.name)+'</b><small>'+esc(v.id)+' · '+esc(v.phone)+(custVerified(v.id)?'':' · verification pending')+'</small></span><span class="rt"><span class="tier '+s.tier+'">'+tag+'</span><small>'+n2(s.points)+' pts</small></span></button>'; }).join('')
-          || '<div style="padding:18px;text-align:center;color:var(--muted)">'+(list.length?'No match. Press + New customer.':'No customers yet')+'</div>';
+        typed = q.value.trim(); shown = custMatch(typed);
+        var full = custPhoneKey(typed).length>=9 || /^(vip|cus)[\s-]*\d{5,}$/i.test(typed);
+        box.innerHTML = shown.map(function(v,i){ var s = vipStats(v.id), tag = s.tier==='Member' ? 'Normal' : 'VIP '+s.tier;
+            return '<div class="pickRow"><button type="button" data-i="'+i+'" class="'+(i===0?'first':'')+'"><span><b>'+esc(v.name)+'</b><small>'+esc(v.id)+' · '+esc(v.phone)+'</small></span><span class="rt"><b>'+tag+'</b><small>'+n2(s.points)+' pts</small></span></button><button type="button" class="b-blue" data-card="'+i+'">Card</button></div>'; }).join('')
+          || note(!typed ? 'Type the full phone number (07XXXXXXXX)<br>or the customer number (VIP-00001 / CUS-00001)' : full ? 'No customer with this number. Press <b>+ New customer</b>.' : 'Keep typing the full number…');
         $$('button[data-i]',box).forEach(function(bt){ bt.onclick = function(){ var v = shown[Number(bt.dataset.i)]; close('pick'); setCust(v); }; });
+        $$('button[data-card]',box).forEach(function(bt){ bt.onclick = function(){ var v = shown[Number(bt.dataset.card)]; close('pick'); setCust(v); custCardDlg(v); }; });
       };
       q.addEventListener('input', draw);
-      q.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); if(shown[0]){ var v = shown[0]; close('pick'); setCust(v); } } });
+      q.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); draw(); if(shown.length===1){ var v = shown[0]; close('pick'); setCust(v); } } });
       draw();
     }
   }).then(function(r){
     if(r.id==='walk') setCust(null);
-    if(r.id==='new'){ var digits = typed.replace(/[\s-]/g,''); custAddDlg(/^\+?\d{4,}$/.test(digits) ? {phone:digits} : {name:typed}, function(v){ setCust(v); }); }
+    if(r.id==='new'){ var digits = typed.replace(/[\s-]/g,''); custAddDlg(/^\+?\d{4,}$/.test(digits) ? {phone:digits} : {}, function(v){ setCust(v); }); }
+  });
+}
+
+/* ---- customer card with QR + barcode (both hold only the customer number) ---- */
+function custCardCanvas(v){
+  var vip = custKind(v.id)==='VIP', W = 1012, H = 638;
+  var c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d');
+  var font = function(px, w){ g.font = (w||700)+' '+px+'px "Segoe UI",Arial,sans-serif'; };
+  var fit = function(t, x, y, max, px){ do{ font(px, 800); px -= 2; }while(g.measureText(t).width>max && px>20); g.fillText(t, x, y); };
+  var bg = g.createLinearGradient(0,0,W,H);
+  if(vip){ bg.addColorStop(0,'#0f1b33'); bg.addColorStop(1,'#2b3f6b'); } else { bg.addColorStop(0,'#ffffff'); bg.addColorStop(1,'#eef2ff'); }
+  g.fillStyle = bg; g.fillRect(0,0,W,H);
+  if(vip){ g.strokeStyle = '#d9b45a'; g.lineWidth = 8; g.strokeRect(22,22,W-44,H-44); }
+  else { g.fillStyle = '#312e81'; g.fillRect(0,0,W,150); }
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = vip ? '#f3dc9b' : '#ffffff'; fit(setting('Store_Name','My Shop'), 60, 102, 600, 54);
+  font(34, 800); g.textAlign = 'right'; g.fillText(vip ? '\u265B VIP MEMBER' : 'CUSTOMER CARD', W-60, 100); g.textAlign = 'left';
+  g.fillStyle = vip ? '#ffffff' : '#111827'; fit(v.name, 60, 270, 600, 56);
+  g.fillStyle = vip ? '#d9b45a' : '#312e81'; font(44, 800); g.fillText(v.id, 60, 340);
+  g.fillStyle = vip ? '#cbd5e1' : '#475569'; font(26, 500); g.fillText('Show this card at the counter', 60, 390);
+  // QR on a white plate
+  var M = qrMatrix(v.id), side = 250, qx = W-60-side, qy = 180;
+  g.fillStyle = '#fff'; g.fillRect(qx, qy, side, side);
+  if(M){ var cell = Math.floor((side-30)/M.length), off = Math.floor((side-cell*M.length)/2); g.fillStyle = '#000';
+    for(var r=0;r<M.length;r++) for(var k=0;k<M.length;k++) if(M[r][k]) g.fillRect(qx+off+k*cell, qy+off+r*cell, cell, cell); }
+  // barcode for ordinary (line) scanners
+  var w = code128(v.id), units = 0, i; for(i=0;i<w.length;i++) units += Number(w.charAt(i));
+  var u = Math.max(2, Math.floor(540/(units+20))), bw = (units+20)*u, x = 60+10*u;
+  g.fillStyle = '#fff'; g.fillRect(60, 440, bw, 150); g.fillStyle = '#000';
+  for(i=0;i<w.length;i++){ var n = Number(w.charAt(i))*u; if(i%2===0) g.fillRect(x, 455, n, 120); x += n; }
+  return c;
+}
+function custCardDlg(v){
+  if(!v) return;
+  var url = custCardCanvas(v).toDataURL('image/png'), shop = setting('Store_Name','My Shop'), file = v.id+'.png';
+  modal({title:'Customer card - '+v.name, wide:true, html:'<img id="ccImg" alt="Customer card" src="'+url+'" style="display:block;width:100%;max-width:500px;margin:0 auto;border-radius:14px;border:1px solid var(--line)">',
+    buttons:[{id:'close',label:'Close'},{id:'slip',label:'Print on bill printer',cls:'b-teal'},{id:'a4',label:'Print card (A4)',cls:'b-blue'},{id:'save',label:'Save picture',cls:'b-ghost'},{id:'wa',label:'WhatsApp',cls:'b-green',primary:true}]}).then(function(r){
+    if(r.id==='a4') printHtml('<img alt="" src="'+url+'" style="width:85.6mm;height:54mm;border:1px dashed #999">', 'A4');
+    if(r.id==='slip') printHtml('<div class="c sh">'+esc(shop)+'</div><div class="c"><b>'+(custKind(v.id)==='VIP' ? 'VIP MEMBER' : 'CUSTOMER CARD')+'</b></div><hr><div class="c it">'+esc(v.name)+'</div><div class="c">'+esc(v.id)+'</div><div class="c"><img alt="" src="'+qrImage(v.id)+'" style="width:34mm"></div><div class="bcw">'+barcodeSVG(v.id)+'<div>'+esc(v.id)+'</div></div><div class="c">Show this at the counter</div>', cfg.paper==='58'?'58':'80');
+    var save = function(){ var a = document.createElement('a'); a.href = url; a.download = file; document.body.appendChild(a); a.click(); a.remove(); };
+    if(r.id==='save') save();
+    if(r.id==='wa'){
+      var num = custPhoneKey(v.phone), text = shop+' - your card ('+v.id+'). Show it at the counter.';
+      var bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+      var f = null; try{ f = new File([arr], file, {type:'image/png'}); }catch(e){}
+      var manual = function(){ save(); window.open('https://wa.me/'+(num.length===9 ? '94'+num : num)+'?text='+encodeURIComponent(text), '_blank'); toast('Picture saved - attach it in WhatsApp'); };
+      if(f && navigator.canShare && navigator.canShare({files:[f]}) && /Android|iPhone|iPad/i.test(navigator.userAgent)) navigator.share({files:[f], text:text}).catch(function(){}); else manual();
+    }
   });
 }
 
@@ -5822,10 +6028,11 @@ function vipView(v){
       '<div class="sec"><div class="vinfo">'+vipLine('phone',v.phone)+vipLine('idc',v.nic)+vipLine('mail',v.email)+vipLine('pin',v.address)+'</div></div>'+
       '<div class="sec vScroll"><h5>Month by month</h5>'+months+'</div><div class="sec vScroll"><h5>Bills</h5>'+list+'</div></div>';
     var btns = [{id:'close',label:'Close',primary:true},{id:'del',label:'Delete',cls:'b-red'},{id:'print',label:'Print',cls:'b-teal'}];
-    if(v.status==='Approved'){ btns.splice(1,0,{id:'offer',label:'Give offer',cls:'b-purple'},{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'mail',label:'Send e-mail again',cls:'b-ghost'}); }
+    if(v.status==='Approved'){ btns.splice(1,0,{id:'card',label:'Card (QR)',cls:'b-blue'},{id:'offer',label:'Give offer',cls:'b-purple'},{id:'wa',label:'WhatsApp',cls:'b-green'},{id:'mail',label:'Send e-mail again',cls:'b-ghost'}); }
     else btns.splice(1,0,{id:'ok',label:'Approve',cls:'b-green'});
     modal({title:v.name+' · '+v.id, wide:true, html:det, buttons:btns, onOpen:function(root){ dlgHead(root, 'crown', v.name, v.id+' · member details', 780); }}).then(function(x){
       if(x.id==='print') printHtml('<h2>'+esc(v.name)+' ('+esc(v.id)+')</h2><p>'+esc(v.phone)+'</p><h4>Month by month</h4>'+months+'<h4>Bills</h4>'+list, 'A4');
+      if(x.id==='card') custCardDlg(v);
       if(x.id==='wa') vipWa(v);
       if(x.id==='offer') refreshCatalog(true).then(function(){ offerDlg(null, {aud:v.id, type:'PCT', name:'Special offer - '+v.name, skus:'*'}); });
       if(x.id==='ok') vipDecide(v, true);
@@ -6001,8 +6208,9 @@ function memView(v){
       ((r.used||[]).map(function(u){ return '<tr><td>'+esc(u.at)+'</td><td>'+esc(u.bill_id)+'</td><td class="num">'+n2(u.points)+'</td></tr>'; }).join('') || '<tr><td colspan="3">No points used yet</td></tr>')+'</tbody></table>';
     var det = '<div class="of2"><div class="vstats"><div><small>Total purchases</small><b>'+money(v.total)+'</b></div><div><small>Points balance</small><b>'+n2(v.points)+'</b></div><div><small>Verification</small><b>'+(memOk(v)?'Until '+esc(v.vu):'Pending')+'</b></div></div>'+
       '<div class="sec"><div class="vinfo">'+vipLine('phone',v.phone)+vipLine('mail',v.email)+'</div></div><div class="sec vScroll"><h5>Bills</h5>'+list+'</div><div class="sec vScroll"><h5>Points used</h5>'+used+'</div></div>';
-    modal({title:v.name+' · '+v.id, wide:true, html:det, buttons:[{id:'close',label:'Close',primary:true},{id:'ver',label:'Send verification code',cls:'b-green'},{id:'mail',label:'Change e-mail',cls:'b-ghost'},{id:'print',label:'Print',cls:'b-teal'},{id:'del',label:'Delete',cls:'b-red'}],
+    modal({title:v.name+' · '+v.id, wide:true, html:det, buttons:[{id:'close',label:'Close',primary:true},{id:'ver',label:'Send verification code',cls:'b-green'},{id:'mail',label:'Change e-mail',cls:'b-ghost'},{id:'print',label:'Print',cls:'b-teal'},{id:'card',label:'Card (QR)',cls:'b-blue'},{id:'del',label:'Delete',cls:'b-red'}],
       onOpen:function(root){ dlgHead(root, 'user', v.name, v.id+' · customer details', 760); }}).then(function(x){
+      if(x.id==='card') custCardDlg(v);
       if(x.id==='ver') verifyDlg(v.id, memLoad);
       if(x.id==='print') printHtml('<h2>'+esc(v.name)+' ('+esc(v.id)+')</h2><p>'+esc(v.phone)+'</p><h4>Bills</h4>'+list+'<h4>Points used</h4>'+used, 'A4');
       if(x.id==='mail') askInput('Change e-mail', 'New e-mail for '+v.name+'\n(they must verify again)', v.email, 'email').then(function(e){
