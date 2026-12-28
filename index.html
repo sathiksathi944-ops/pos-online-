@@ -155,6 +155,8 @@ body.cashier .adminOnly{display:none!important}
 @media (max-width:700px){#btnPurchase{order:8;min-height:38px}}
 .dayCard{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dayCard small{display:block;color:#64748b}
 #dClose{margin-bottom:12px}
+.wmTag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px 2px 6px;border-radius:99px;background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:12px;font-weight:800;white-space:nowrap;vertical-align:middle}.wmTag svg{width:14px;height:14px;flex:none}
+#grid td.name .wmTag{display:flex;width:max-content;margin:3px 0 0}
 button.delIc{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;height:38px;padding:0 10px;border-radius:10px;background:#fef2f2;color:#dc2626;border:1.5px solid #fca5a5;vertical-align:middle}
 button.delIc svg{width:20px;height:20px;flex:none}button.delIc:hover{background:#dc2626;border-color:#dc2626;color:#fff;filter:none}
 button.delIc.noperm,button.delIc.hidden,body.cashier button.delIc.adminOnly{display:none}
@@ -1515,7 +1517,7 @@ body.dh-health #dHealth, body.dh-close #dClose, body.dh-war #dWar, body.dh-kpis 
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
         <label class="adminOnly">Counter of this PC</label>
-        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 39</small></div>
+        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 40</small></div>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -2214,7 +2216,7 @@ function ddUpdate(){
   ddItems = searchItems(q); ddSel = ddItems.length ? 0 : -1;
   if(!ddItems.length){ dd.classList.add('hidden'); return; }
   dd.innerHTML = ddItems.map(function(c,i){
-    return '<div class="r'+(i===0?' sel':'')+'" data-i="'+i+'">'+thumbHtml(c)+'<b>'+esc(c.name)+'</b><span>'+esc(c.sku)+'</span><span>'+esc(c.bar)+'</span><b class="num">'+n2(priceFor(c,A.bill.mode))+'</b><span class="num">'+stockOf(c.sku)+'</span></div>';
+    return '<div class="r'+(i===0?' sel':'')+'" data-i="'+i+'">'+thumbHtml(c)+'<b>'+esc(c.name)+warTag(c.sku)+'</b><span>'+esc(c.sku)+'</span><span>'+esc(c.bar)+'</span><b class="num">'+n2(priceFor(c,A.bill.mode))+'</b><span class="num">'+stockOf(c.sku)+'</span></div>';
   }).join('');
   dd.classList.remove('hidden');
 }
@@ -2340,7 +2342,7 @@ function setMulti(on){
 }
 function qtyDlg(it, def){
   var price = priceFor(it, A.bill.mode);
-  var html = '<div class="qd-item">'+thumbHtml(it)+'<div><b>'+esc(it.name)+'</b><span>'+esc(it.sku)+(it.bar?' · '+esc(it.bar):'')+'<br>Price '+n2(price)+' · Stock '+(it._left!=null ? it._left : stockOf(it.sku)-qtyInBill(it.sku))+'</span></div></div>'+
+  var html = '<div class="qd-item">'+thumbHtml(it)+'<div><b>'+esc(it.name)+'</b>'+warTag(it.sku)+'<span>'+esc(it.sku)+(it.bar?' · '+esc(it.bar):'')+'<br>Price '+n2(price)+' · Stock '+(it._left!=null ? it._left : stockOf(it.sku)-qtyInBill(it.sku))+'</span></div></div>'+
     '<div class="qd-step"><button type="button" data-d="-1">−</button><input id="qdv" type="number" step="any" min="0" inputmode="decimal" value="'+esc(def)+'"><button type="button" data-d="1">+</button></div>'+
     '<div class="qd-quick">'+[1,2,3,4,5,6,10,12,24].map(function(n){ return '<button type="button" data-q="'+n+'">'+n+'</button>'; }).join('')+'</div>'+
     '<div class="qd-tot"><span>Amount (price × qty)</span><b id="qdt">0.00</b></div>';
@@ -2394,7 +2396,7 @@ function addItem(it, qty, alt){
   else if(xi && xi.days < 0) warn = '   ⚠ EXPIRED '+it.exp;
   var mq = Number(it.minq); if(it.minq!=='' && it.minq!=null && mq>0 && stockOf(it.sku)-qtyInBill(it.sku) <= mq) warn += '   ⚠ low stock';
   if(b.mode==='Return' && b.refBill){ var rl = b.lines[sel]; if(rl.refMiss) warn += '   ⚠ not found in bill '+b.refBill+' - refunded at today\'s price'; else if(rl.refQty && Math.abs(rl.qty)>rl.refQty) warn += '   ⚠ more than the '+rl.refQty+' sold in that bill'; }
-  setStatus('Added: '+b.lines[sel].name+'   (qty '+b.lines[sel].qty+')'+warn, !!warn);
+  setStatus('Added: '+b.lines[sel].name+'   (qty '+b.lines[sel].qty+')'+(itemWar(b.lines[sel].sku) ? '   ·  Warranty '+warPeriod(itemWar(b.lines[sel].sku)) : '')+warn, !!warn);
 }
 function selLine(){
   var n = A.bill.lines.length;
@@ -2485,7 +2487,7 @@ function renderBill(){
   var b = A.bill, incl = setBool('Prices_Include_Tax', false), tb = $('#grid'), h = '';
   for(var i=b.lines.length-1; i>=0; i--){          // newest line first (on top)
     var l = b.lines[i], a = lineAmounts(l, incl);
-    h += '<tr data-i="'+i+'" class="'+(i===A.lastLine?'sel':'')+'"><td>'+(b.lines.length-i)+'</td><td>'+esc(l.sku)+'</td><td class="name" title="'+esc(l.name)+'">'+thumbHtml(A.bySku[l.sku.toLowerCase()], l.name)+esc(l.name)+(l.offId&&(l.free||l.offDisc)?' <span class="offTag">'+esc(l.free?'FREE offer':('-'+l.offDisc+'%'))+'</span>':'')+(itemWar(l.sku)?' <span class="wTag">🛡 Warranty '+warPeriod(itemWar(l.sku))+'</span>':'')+'</td>'+
+    h += '<tr data-i="'+i+'" class="'+(i===A.lastLine?'sel':'')+'"><td>'+(b.lines.length-i)+'</td><td>'+esc(l.sku)+'</td><td class="name" title="'+esc(l.name)+'">'+thumbHtml(A.bySku[l.sku.toLowerCase()], l.name)+esc(l.name)+warTag(l.sku)+(l.offId&&(l.free||l.offDisc)?' <span class="offTag">'+esc(l.free?'FREE offer':('-'+l.offDisc+'%'))+'</span>':'')+'</td>'+
       '<td class="num"><input data-f="qty" type="number" step="any" value="'+l.qty+'" class="'+(l.qty<0?'neg':'')+'"></td>'+
       '<td class="num">'+n2(l.price)+'</td>'+
       '<td class="num" data-u="'+esc(discUnit(l))+'"><input data-f="disc" type="number" step="any" value="'+l.disc+'"'+(can('discount')?'':' readonly tabindex="-1" title="Only the admin can change discounts"')+'><small class="du">'+esc(discUnit(l))+'</small></td>'+
@@ -2978,6 +2980,11 @@ var CLM_NAME = {RECEIVED:'Item received from customer', SENT:'Sent to supplier /
 function warPeriod(m){ m = Number(m)||0; if(!m) return ''; if(m%12===0) return (m/12)+' year'+(m===12?'':'s'); return m+' month'+(m===1?'':'s'); }
 function warMonthOpts(sel){ var a = [1,2,3,6,9,12,18,24,36,48,60]; sel = Number(sel)||0; if(sel && a.indexOf(sel)<0) a.push(sel); a.sort(function(x,y){ return x-y; });
   return a.map(function(m){ return '<option value="'+m+'"'+(m===sel?' selected':'')+'>'+warPeriod(m)+'</option>'; }).join(''); }
+/* the biller sees at once that an item carries a warranty, and for how long */
+function warTag(sku){
+  var m = itemWar(sku); if(!m) return '';
+  return '<span class="wmTag" title="This item has a warranty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Warranty '+warPeriod(m)+'</span>';
+}
 function itemWar(sku){ if(!warOn()) return 0; var it = A.bySku[String(sku).toLowerCase()]; return it ? Number(it.wm)||0 : 0; }
 function dmy(d){ var p = String(d||'').split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : String(d||''); }
 function warDays(a, b){ return Math.round((Date.parse(b+'T00:00:00Z') - Date.parse(a+'T00:00:00Z'))/86400000); }
