@@ -155,6 +155,10 @@ body.cashier .adminOnly{display:none!important}
 @media (max-width:700px){#btnPurchase{order:8;min-height:38px}}
 .dayCard{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dayCard small{display:block;color:#64748b}
 #dClose{margin-bottom:12px}
+#dBStock{margin-bottom:12px}#dBStock.noperm{display:none}
+.bsTbl{overflow:auto;max-height:46vh;margin:8px 0}.bsTbl table{width:100%;border-collapse:collapse}.bsTbl th,.bsTbl td{padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:left}.bsTbl .num{text-align:right}.bsTbl input{width:90px}
+.bsDlg>input{width:100%;margin-bottom:6px}.bsTop{display:flex;gap:12px;align-items:flex-end;margin-bottom:8px}.bsTop label{flex:1;display:flex;flex-direction:column;gap:3px;font-weight:700}#trSave{width:100%;margin-top:6px}
+.bsLine{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0;font-size:13px;color:#475569}
 .dyRow{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.dyRow>label{width:150px;font-weight:700}.dyRow input,.dyRow select{flex:1;min-width:90px}
 .dyMoves div{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0;border-bottom:1px solid #e2e8f0}.dyMoves span{flex:1}.dyMoves button{padding:1px 9px}
 .dySum{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc;margin:8px 0}.dySum div{display:flex;justify-content:space-between;padding:2px 0}.dySum .t{font-weight:800;border-top:1px solid #cbd5e1;margin-top:4px;padding-top:6px}
@@ -454,7 +458,7 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--b
 .badge.vip{background:#0f1b33;color:#f3dc9b}
 #custClear{background:#fee2e2;color:var(--red);padding:5px 10px}
 .pick{max-height:46vh;overflow:auto;margin-top:8px}
-.pickRow{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.pickRow>button[data-i]{flex:1;margin:0}.pick .pickRow>button[data-card]{width:auto;flex:none;margin:0;background:var(--blue,#2563eb);color:#fff;border-color:transparent;align-items:center;justify-content:center}
+.pickRow{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.pickRow>button[data-i]{flex:1;margin:0}.pick .pickRow>button[data-recv]{width:auto;flex:none;margin:0;background:#16a34a;color:#fff;border-color:transparent;align-items:center}.pick .pickRow>button[data-card]{width:auto;flex:none;margin:0;background:var(--blue,#2563eb);color:#fff;border-color:transparent;align-items:center;justify-content:center}
 .pick button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin-bottom:6px;white-space:normal}
 .pick button:hover,.pick button.first{border-color:#c9a34e;background:#fdf8ec}
 .pick small{display:block;color:var(--muted);font-weight:500}
@@ -640,7 +644,8 @@ button.vipGold{box-shadow:0 4px 14px rgba(201,163,78,.45);font-weight:800}
 .tdHead b{font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
 .tdIc{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center}.tdIc svg{width:26px;height:26px}
 .tdLbl{margin:14px 0 6px;font-size:12px;font-weight:800;color:#64748b;letter-spacing:.6px;text-transform:uppercase}
-.paySel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.paySel{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px}.paySel button.on[data-p=CREDIT]{background:linear-gradient(135deg,#dc2626,#b91c1c);border-color:#b91c1c;color:#fff}
+.crInfo{border:1px solid #fecaca;background:#fef2f2;color:#991b1b;border-radius:10px;padding:8px 12px;margin-top:10px;font-weight:700}
 .paySel button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px 8px;border-radius:14px;border:2px solid #e2e8f0;background:#f8fafc;color:#475569;font-weight:800;font-size:15px;position:relative;transition:.15s}
 .paySel button svg{width:30px;height:30px}
 .paySel button span{line-height:1}
@@ -1204,7 +1209,7 @@ section>.ip-m{margin-top:7px;border-radius:8px;padding:5px 10px}
 .ip-c.cY textarea{resize:none;height:96px;width:100%;padding:8px 10px;font:inherit;border:1px solid #d6d3d1;border-radius:8px;box-sizing:border-box}
 </style>
 <style id="reportStyle">
-.badge.pCASH{background:#dcfce7;color:#166534}.badge.pCARD{background:#dbeafe;color:#1e40af}.badge.pOTHER{background:#fef3c7;color:#92400e}
+.badge.pCASH{background:#dcfce7;color:#166534}.badge.pCARD{background:#dbeafe;color:#1e40af}.badge.pOTHER{background:#fef3c7;color:#92400e}.badge.pCREDIT{background:#fee2e2;color:#991b1b}
 .repBar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .repBar label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--slate);gap:3px}
 .repWho{font-size:13px;color:var(--muted);margin:2px 0 0}
@@ -1212,7 +1217,7 @@ section>.ip-m{margin-top:7px;border-radius:8px;padding:5px 10px}
 .payRow .pc{border-radius:12px;padding:12px 14px;border:2px solid;background:#fff}
 .payRow .pc small{display:block;font-weight:700;font-size:12px;letter-spacing:.3px}
 .payRow .pc b{font-size:22px}
-.payRow .pc.cash{border-color:#16a34a;color:#166534}.payRow .pc.card{border-color:#2563eb;color:#1e40af}.payRow .pc.other{border-color:#d97706;color:#92400e}.payRow .pc.tot{border-color:#312e81;color:#312e81;background:#eef2ff}
+.payRow .pc.cash{border-color:#16a34a;color:#166534}.payRow .pc.card{border-color:#2563eb;color:#1e40af}.payRow .pc.other{border-color:#d97706;color:#92400e}.payRow .pc.credit{border-color:#dc2626;color:#991b1b}.payRow .pc.tot{border-color:#312e81;color:#312e81;background:#eef2ff}
 td.pm{white-space:nowrap}
 
 #nav button.noperm{display:none!important}
@@ -1502,7 +1507,7 @@ body.dh-health #dHealth, body.dh-close #dClose, body.dh-war #dWar, body.dh-kpis 
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
         <label class="adminOnly">Counter of this PC</label>
-        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 32</small></div>
+        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 35</small></div>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -1554,6 +1559,8 @@ body.dh-health #dHealth, body.dh-close #dClose, body.dh-war #dWar, body.dh-kpis 
     </div>
     <div class="card" id="dHealth"></div>
     <div class="card" id="dClose"><div class="actHd"><h3>Counter open / close <small>who got what, and what was handed over</small></h3><button type="button" class="b-blue" id="dcLoad">Show</button></div><div id="dcList"></div></div>
+    <div class="card" id="dBStock"><div class="actHd"><h3>Branch stock <small>what each branch has</small></h3><button type="button" class="b-blue" id="bsTr">Transfer goods</button><button type="button" class="b-ghost" id="bsHist">Past transfers</button></div><div class="dyRow"><input id="bsFind" type="text" placeholder="Type item name, code or barcode" autocomplete="off"></div><div id="bsList"></div></div>
+    <div class="card" id="dCredit"><div class="actHd"><h3>Credit (due) <small>who owes how much</small></h3><button type="button" class="b-blue" id="crLoad">Show</button></div><div class="dyRow"><input id="crFind" type="text" placeholder="Phone or customer number - to set a limit or receive money" autocomplete="off"><button type="button" class="b-ghost" id="crGo">Find</button></div><div id="crList"></div></div>
     <div class="card" id="dWar"><h3>Warranty</h3><div id="warDashBody"></div></div>
     <div class="kpis" id="kpis"></div>
     <div class="charts" id="dCharts"></div>
@@ -1949,9 +1956,16 @@ function pendingQtyBySku(){
   A.bills.forEach(function(b){ if(!b.synced) b.items.forEach(function(l){ m[l.sku] = (m[l.sku]||0) + l.qty; if(l.pk){ var k = l.sku+'|'+l.pk; A.pendPk[k] = (A.pendPk[k]||0) + l.qty; } }); });
   return m;
 }
+/* ---- stock of each branch: it.stock is the whole shop, it.bs holds the branches that are not the main one ---- */
+function bsOn(){ return setting('Branch_Stock','')==='Y' && !!setting('Main_Branch',''); }
+function bsQty(it, br){
+  var main = String(setting('Main_Branch','')), bs = it.bs || {};
+  if(br!==main) return Number(bs[br])||0;
+  return rnd3(Object.keys(bs).reduce(function(a,k){ return k===main ? a : a-(Number(bs[k])||0); }, Number(it.stock)||0));
+}
 function recomputeStock(){
   var pq = pendingQtyBySku(); A.stock = {};
-  A.catalog.forEach(function(it){ A.stock[it.sku] = it.stock - (pq[it.sku]||0); });
+  A.catalog.forEach(function(it){ A.stock[it.sku] = (bsOn() ? bsQty(it, A.branchId) : it.stock) - (pq[it.sku]||0); });
 }
 function stockOf(sku){ return A.stock[sku] || 0; }
 
@@ -2207,6 +2221,7 @@ function billQtyAt(sku, pk){ return A.bill.lines.reduce(function(s,l){ return l.
 function altLeft(it, p){ return rnd3(p.q - ((A.pendPk||{})[it.sku+'|'+p.r]||0) - billQtyAt(it.sku, p.r)); }
 function rnd3(x){ return Math.round(x*1000)/1000; }
 function priceLeft(it, p){                                   // p = null is the main price; null answer = not counted
+  if(bsOn()) return null;                                    // per-price counts are for the whole shop, not one branch
   var ex = extraPrices(it).filter(hasQ); if(!ex.length) return null;
   if(p){ var now = ex.filter(function(x){ return x.r===p.r; })[0]; return now ? altLeft(it, now) : null; }
   return rnd3(ex.reduce(function(a,x){ return a-altLeft(it, x); }, stockOf(it.sku) - qtyInBill(it.sku)));
@@ -2857,6 +2872,7 @@ function dashHidden(){ return String(setting('Dash_Hide','')).split(',').filter(
 function applyShop(){
   var w = warOn(), hide = dashHidden();
   var nb = $('#nav button[data-v="war"]'); if(nb) nb.classList.toggle('noperm', !w);
+  var bc = $('#dBStock'); if(bc){ bc.classList.toggle('noperm', !bsOn()); $$('#bsTr, #bsHist').forEach(function(e){ e.classList.toggle('noperm', !can('purchase')); }); if(bsOn() && $('#bsFind').value) bsShow(); }
   document.body.classList.toggle('noCust', !custShown());
   document.body.classList.toggle('noWar', !w);
   DASH_CARDS.forEach(function(c){ document.body.classList.toggle('dh-'+c[0], hide.indexOf(c[0])>=0 || (c[0]==='war' && !w)); });
@@ -2874,13 +2890,15 @@ function shopDlg(){
       ck('soWar', warOn(), 'Warranty', 'Warranty page, item tick, warranty cards and messages')+
       ck('soCust', custShown(), 'VIP / Normal customers', 'Untick to hide the Customers page and the customer button on the bill')+
       ck('soWarPr', setting('Warranty_Print','')==='Y', 'Print warranty on the bill', 'A line like “Warranty: 1 year” under the item')+
+      ck('soBS', setting('Branch_Stock','')==='Y', 'Separate stock for each branch', 'Untick when there is only one shop. Goods are moved with Dashboard → Branch stock → Transfer')+
+      (setting('Main_Branch','') ? '' : '<div class="ofr"><label>Today’s stock is in<br><small>asked only once</small></label><select id="soMain">'+A.branches.filter(function(b){ return b.Active!==false; }).map(function(b){ return '<option value="'+esc(b.Branch_ID)+'">'+esc(b.Branch_Name)+'</option>'; }).join('')+'</select></div>')+
       '<div class="ofr"><label>Warranty conditions<br><small>printed on the card</small></label><textarea id="soTerms" rows="6" maxlength="1500">'+esc(setting('Warranty_Terms','')||WAR_TERMS)+'</textarea></div>' : '')+
     [['Show on the Dashboard', DASH_CARDS],['Total boxes (one by one)', DASH_BOXES],['Stock lists (one by one)', DASH_STOCK]].map(function(g){ return '<h4>'+g[0]+'</h4><div class="shopGrid">'+g[1].map(function(c){ return ck('soD_'+c[0], hide.indexOf(c[0])<0, esc(c[1])); }).join('')+'</div>'; }).join('')+'</div>',
     buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save',cls:'b-green',primary:true}]
   }).then(function(r){
     if(r.id!=='ok') return;
     var o = {Dash_Hide: DASH_CARDS.concat(DASH_BOXES, DASH_STOCK).filter(function(c){ return !$('#soD_'+c[0], r.root).checked; }).map(function(c){ return c[0]; }).join(',')};
-    if(full){ o.Warranty_On = $('#soWar', r.root).checked; o.Customers_On = $('#soCust', r.root).checked; o.Warranty_Print = $('#soWarPr', r.root).checked; o.Warranty_Terms = $('#soTerms', r.root).value.trim(); o.page = location.href.split('#')[0]; }
+    if(full){ o.Warranty_On = $('#soWar', r.root).checked; o.Customers_On = $('#soCust', r.root).checked; o.Warranty_Print = $('#soWarPr', r.root).checked; o.Warranty_Terms = $('#soTerms', r.root).value.trim(); o.page = location.href.split('#')[0]; o.Branch_Stock = $('#soBS', r.root).checked; if($('#soMain', r.root)) o.main = $('#soMain', r.root).value; }
     postApi({action:'shop_save', opts:o}).then(function(x){
       if(!x.ok) throw new Error(x.error||'failed');
       return refreshCatalog(true).then(function(){ applyShop(); if(!$('#v-dash').classList.contains('hidden')) admLoad(); toast('Saved. Other PCs get it after Sync.'); });
@@ -3141,7 +3159,7 @@ function warClaimDlg(w){
   }).then(function(r){
     if(r.id!=='ok') return;
     var v = function(id){ return $('#'+id, r.root).value; };
-    warCall({action:'war_claim', w_no:w.w_no, claim_no:c?c.no:'', problem:v('clP'), status:v('clS'), charge:v('clCh'), cost:v('clCo'), due:v('clDu'), note:v('clN'), takeStock:!!($('#clT',r.root)&&$('#clT',r.root).checked), allowExpired:expired})
+    warCall({action:'war_claim', branch:A.branchId, w_no:w.w_no, claim_no:c?c.no:'', problem:v('clP'), status:v('clS'), charge:v('clCh'), cost:v('clCo'), due:v('clDu'), note:v('clN'), takeStock:!!($('#clT',r.root)&&$('#clT',r.root).checked), allowExpired:expired})
       .then(function(x){ toast('Claim '+x.claim_no+' saved'); refreshCatalog(true); return warLoad(); }).catch(function(e){ info('Claim not saved', e.message); });
   });
 }
@@ -3435,11 +3453,12 @@ function itemDlg(it, updated){
   var mpSum = function(){ return $$('.mpQ', root).reduce(function(a,e){ return a+(Number(e.value)||0); }, 0); };
   var mpTotal = function(){
     var many = $$('.mpRow', root).length>0;
-    $('label[for="fStk"]', root).textContent = many ? 'Stock (main price)' : 'Stock qty';
+    $('label[for="fStk"]', root).textContent = (many ? 'Stock (main price)' : 'Stock qty') + (bsOn() ? ' - all branches' : '');
     g('mpTot').textContent = many ? 'Total stock of all prices: '+rnd3(num('fStk')+mpSum()) : '';
   };
   if((it.mp||[]).length) g('fStk').value = rnd3((Number(it.stock)||0) - it.mp.reduce(function(a,p){ return a+(Number(p.q)||0); }, 0));
   (it.mp||[]).forEach(mpRow); mpNums();
+  if(bsOn() && edit) g('fStk').closest('.ip-g').insertAdjacentHTML('afterend', '<div class="bsLine">'+A.branches.filter(function(b){ return b.Active!==false; }).map(function(b){ return '<span>'+esc(b.Branch_Name)+': <b>'+bsQty(it, b.Branch_ID)+'</b></span>'; }).join('')+'</div>');
   g('mpRows').addEventListener('input', mpTotal); g('fStk').addEventListener('input', mpTotal);
   g('mpAdd').onclick = function(){ dirty = true; $('.mpR', mpRow({})).focus(); };
   g('mpRows').addEventListener('click', function(e){ var x = e.target.closest('.mpDel'); if(x){ x.parentNode.remove(); dirty = true; mpNums(); } });
@@ -3768,6 +3787,179 @@ function dayList(){
 }
 
 /* =====================================================================
+   CREDIT (DUE) ACCOUNTS : sell on credit, see the balance, receive money (works offline)
+   ===================================================================== */
+/* ---------- branch stock: see and transfer ---------- */
+function bsBrs(){ return A.branches.filter(function(b){ return b.Active!==false; }); }
+function brName(id){ var b = A.branches.filter(function(x){ return x.Branch_ID===id; })[0]; return b ? b.Branch_Name : id; }
+function bsMatch(v){
+  v = v.trim().toLowerCase(); if(!v) return [];
+  var one = A.bySku[v] || A.byBar[v]; if(one) return [one];
+  return A.catalog.filter(function(c){ return c.active && (String(c.name).toLowerCase().indexOf(v)>=0 || String(c.sku).toLowerCase().indexOf(v)>=0); }).slice(0,20);
+}
+function bsShow(){
+  var v = $('#bsFind').value, list = bsMatch(v), brs = bsBrs();
+  $('#bsList').innerHTML = !v.trim() ? '' : !list.length ? '<div class="nod">No item found</div>' :
+    '<div class="bsTbl"><table><thead><tr><th>Item</th>'+brs.map(function(b){ return '<th class="num">'+esc(b.Branch_Name)+'</th>'; }).join('')+'<th class="num">Total</th></tr></thead><tbody>'+
+    list.map(function(c){ return '<tr><td><b>'+esc(c.name)+'</b><br><small>'+esc(c.sku)+'</small></td>'+brs.map(function(b){ return '<td class="num">'+bsQty(c, b.Branch_ID)+'</td>'; }).join('')+'<td class="num"><b>'+c.stock+'</b></td></tr>'; }).join('')+'</tbody></table></div>';
+}
+function bsTransfer(){
+  if(!navigator.onLine){ toast('This needs internet'); return; }
+  var T = {id:'T-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6), lines:[]}, own = !isAdmin(), brs = bsBrs();
+  if(brs.length<2){ info('Transfer goods','There is only one active branch.'); return; }
+  var opts = function(sel){ return brs.map(function(b){ return '<option value="'+esc(b.Branch_ID)+'"'+(b.Branch_ID===sel?' selected':'')+'>'+esc(b.Branch_Name)+'</option>'; }).join(''); };
+  refreshCatalog(true).then(function(){
+    var other = brs.filter(function(b){ return b.Branch_ID!==A.branchId; })[0].Branch_ID;
+    modal({title:'Transfer goods', wide:true, html:'<div class="bsDlg"><div class="bsTop"><label>From<select id="trFrom"'+(own?' disabled':'')+'>'+opts(A.branchId)+'</select></label><b>→</b><label>To<select id="trTo">'+opts(other)+'</select></label></div>'+
+      '<input id="trFind" type="text" placeholder="Scan or type item code / name, then Enter" autocomplete="off" list="trDl"><datalist id="trDl">'+A.catalog.filter(function(c){ return c.active; }).map(function(c){ return '<option value="'+esc(c.sku)+'">'+esc(c.name)+'</option>'; }).join('')+'</datalist>'+
+      '<div id="trT"></div><input id="trNote" type="text" placeholder="Note (who took the goods)" maxlength="200"><div class="err" id="trErr"></div><button type="button" class="b-green" id="trSave">Transfer now</button></div>',
+      buttons:[{id:'cancel',label:'Close'}],
+      onOpen:function(root, close){
+        var q = function(id){ return $('#'+id, root); };
+        var draw = function(){
+          var from = q('trFrom').value;
+          q('trT').innerHTML = T.lines.length ? '<div class="bsTbl"><table><thead><tr><th>Item</th><th class="num">In '+esc(brName(from))+'</th><th>Send</th><th></th></tr></thead><tbody>'+T.lines.map(function(l,i){ return '<tr data-i="'+i+'"><td><b>'+esc(l.it.name)+'</b><br><small>'+esc(l.it.sku)+'</small></td><td class="num">'+bsQty(l.it, from)+'</td><td><input type="number" min="0" step="any" value="'+l.qty+'"></td><td><button type="button" class="b-ghost" data-x>✕</button></td></tr>'; }).join('')+'</tbody></table></div>' : '';
+        };
+        var add = function(){
+          var list = bsMatch(q('trFind').value); if(!q('trFind').value.trim()) return;
+          if(list.length!==1) return void (q('trErr').textContent = list.length ? 'More than one item matches. Type the item code.' : 'Item not found');
+          var it = list[0], ex = T.lines.filter(function(l){ return l.it.sku===it.sku; })[0];
+          if(ex) ex.qty = (Number(ex.qty)||0)+1; else T.lines.push({it:it, qty:1});
+          q('trFind').value = ''; q('trErr').textContent = ''; draw();
+        };
+        q('trFind').onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); add(); } };
+        q('trFind').onchange = function(){ if(A.bySku[this.value.trim().toLowerCase()]) add(); };
+        q('trFrom').onchange = draw;
+        q('trT').oninput = function(e){ var tr = e.target.closest('tr[data-i]'); if(tr) T.lines[Number(tr.dataset.i)].qty = e.target.value; };
+        q('trT').onclick = function(e){ if(!e.target.closest('[data-x]')) return; T.lines.splice(Number(e.target.closest('tr').dataset.i), 1); draw(); };
+        q('trSave').onclick = function(){
+          var btn = this;
+          if(!T.lines.length) return void (q('trErr').textContent = 'Add the items first');
+          btn.disabled = true; q('trErr').textContent = '';
+          postApi({action:'stock_transfer', id:T.id, from:q('trFrom').value, to:q('trTo').value, note:q('trNote').value, lines:T.lines.map(function(l){ return {sku:l.it.sku, qty:Number(l.qty)}; })}).then(function(r){
+            if(!r.ok) throw new Error(r.error||'failed');
+            close('done'); toast('Transferred'); return refreshCatalog(true).then(bsShow);
+          }).catch(function(e){ btn.disabled = false; q('trErr').textContent = e.message; });
+        };
+      }
+    });
+  });
+}
+function bsPast(){
+  postApi({action:'transfer_list'}).then(function(r){
+    if(!r.ok) throw new Error(r.error||'failed');
+    modal({title:'Past transfers', wide:true, html: r.list.length ? '<div class="bsTbl"><table><thead><tr><th>Date</th><th>Item</th><th class="num">Qty</th><th>From → To</th><th>By</th></tr></thead><tbody>'+r.list.map(function(x){ return '<tr><td>'+esc(x.at)+'</td><td>'+esc(x.name)+'</td><td class="num">'+x.qty+'</td><td>'+esc(brName(x.from))+' → '+esc(brName(x.to))+'</td><td>'+esc(x.by)+'</td></tr>'; }).join('')+'</tbody></table></div>' : '<div class="nod">No transfers yet</div>', buttons:[{id:'cancel',label:'Close'}]});
+  }).catch(function(e){ info('Past transfers', e.message); });
+}
+function credLoad(){ kvGet('credPend').then(function(p){ A.credPend = p || []; }); }
+function custDue(id){                                     // server balance + credit bills and payments of this PC not yet sent
+  var v = vipById(id), d = v ? Number(v.due)||0 : 0;
+  (A.bills||[]).forEach(function(b){ if(!b.synced && b.pay==='CREDIT' && b.cust_id===id) d += b.total; });
+  (A.credPend||[]).forEach(function(p){ if(p.cust===id) d -= p.amount; });
+  return rnd2(d);
+}
+function custLimit(id){ var v = vipById(id); return v ? Number(v.limit)||0 : 0; }
+function creditOver(id, amt){ return custDue(id)+amt > custLimit(id)+0.005; }
+function creditInfo(id, amt){
+  var due = custDue(id), lim = custLimit(id);
+  return '<div class="crInfo">Owes now: '+money(due)+' &middot; after this bill: '+money(rnd2(due+amt))+'<br>Limit: '+money(lim)+(creditOver(id, amt) ? ' &middot; OVER THE LIMIT - admin password needed' : '')+'</div>';
+}
+function creditApprove(b, amt, done){                     // over the limit: the admin types his password
+  b.billId = b.billId || newId();
+  modal({title:'Credit over the limit', html:creditInfo(b.custId, amt)+adminBox('I allow this credit sale of <b>'+money(amt)+'</b> to '+esc(b.custName))+'<div id="ctErr" class="ctErr"></div><button type="button" class="b-green ctBig" id="crOk">Allow the credit sale</button>',
+    buttons:[{id:'cancel',label:'Cancel'}],
+    onOpen:function(root, close){
+      var q = function(i){ return $('#'+i, root); }, busy = false;
+      var go = function(){
+        var pass = q('ctPass').value; if(!pass) return void (q('ctErr').textContent = 'The admin must type his password');
+        if(busy) return; busy = true; q('ctErr').textContent = 'Checking...';
+        adminCheck(b.billId, 'credit', amt, pass).then(function(ok){ close('done'); b.creditOk = ok.name+(ok.offline ? ' (offline)' : ''); done(); })
+          .catch(function(e){ busy = false; q('ctErr').textContent = e.message; q('ctPass').value = ''; });
+      };
+      q('crOk').onclick = go; q('ctPass').onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } };
+    }
+  });
+}
+function creditReceive(v, after){
+  if(!v) return;
+  var due = custDue(v.id), method = 'CASH';
+  modal({title:'Receive money - '+v.name, html:'<div class="crInfo">'+esc(v.id)+' owes '+money(due)+'</div><label class="ctL" for="crAmt">Amount received now</label><input id="crAmt" class="big2" type="number" min="0" step="any" inputmode="decimal">'+
+      '<div class="tdLbl">Method</div><select id="crM" style="width:100%"><option value="CASH">Cash</option><option value="CARD">Card</option><option value="OTHER">Other / bank</option></select><input id="crNote" type="text" maxlength="100" placeholder="Note (not required)" style="width:100%;margin-top:8px"><div id="ctErr" class="ctErr"></div>',
+    buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save payment',cls:'b-green',primary:true,validate:function(root){
+      var a = Number($('#crAmt',root).value); if(!(a>0) || a>due+0.005){ $('#ctErr',root).textContent = due>0 ? 'Enter an amount from 1 to '+n2(due) : 'Nothing is owed'; return false; }
+    }}]
+  }).then(function(r){
+    if(r.id!=='ok') return;
+    var amt = rnd2(Number($('#crAmt',r.root).value)); method = $('#crM',r.root).value;
+    var rec = {id:'CR-'+devId()+'-'+Date.now().toString(36), cust:v.id, name:v.name, amount:amt, method:method, note:$('#crNote',r.root).value.trim(), branch:A.branchId, at:stampNow(), user:A.session.user};
+    return kvGet('credPend').then(function(p){ p = p || []; p.push(rec); A.credPend = p; return kvSet('credPend', p); })
+      .then(function(){                                   // cash goes into the open counter, so closing stays correct
+        if(method!=='CASH') return;
+        return shiftsGet().then(function(m){ var sh = m[meKey()]; if(sh){ sh.moves.push({t:'in', a:amt, r:'Credit received: '+v.name, at:hms()}); return shiftSave(sh); } });
+      }).then(function(){
+        setTimeout(credFlush, 50); toast('Received '+n2(amt)+' from '+v.name);
+        var left = custDue(v.id);
+        modal({title:'Payment saved', html:'<div style="font-size:16px">'+esc(v.name)+' paid <b>'+money(amt)+'</b>.<br>Still owes: <b>'+money(left)+'</b></div>', buttons:[{id:'no',label:'Close'},{id:'print',label:'Print receipt',cls:'b-teal',primary:true}]}).then(function(x){
+          if(x.id==='print'){ var L = function(a,b,k){ return '<div class="ln'+(k?' '+k:'')+'"><span>'+a+'</span><span>'+b+'</span></div>'; };
+            printHtml('<div class="c sh">'+esc(setting('Store_Name','My Shop'))+'</div><div class="c"><b>PAYMENT RECEIPT</b></div><hr><div>'+esc(rec.at)+'</div><div>'+esc(v.name)+' ('+esc(v.id)+')</div><hr>'+L('Received ('+esc(PAYN[method])+')', n2(amt), 'tt')+L('Still due', n2(left))+'<div style="margin-top:28px">Received by: ______________</div>', cfg.paper==='58'?'58':'80'); }
+          if(after) after();
+        });
+      });
+  });
+}
+var credBusy = false;
+function credFlush(){                                      // payments saved offline go to Google later
+  if(credBusy || !A.db || !A.session || !tok() || !cfg.url || !navigator.onLine) return;
+  credBusy = true;
+  kvGet('credPend').then(function(p){
+    if(!p || !p.length) return;
+    var one = p[0], mine = localUsers()[String(one.user||'').toLowerCase()];
+    return fetchJson(String(cfg.url).trim(), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'credit_pay', d:one, token:(mine && mine.exp>Date.now()) ? mine.token : tok()})}, 60000).then(function(r){
+      if(!r.ok) throw new Error(r.error||'failed');
+      return kvGet('credPend').then(function(q){ q = (q||[]).filter(function(x){ return x.id!==one.id; }); var v = vipById(one.cust); if(v) v.due = r.due; A.credPend = q; return kvSet('credPend', q); }).then(function(){ setTimeout(credFlush, 200); });
+    });
+  }).catch(function(){}).then(function(){ credBusy = false; });
+}
+function creditCall(obj, done){
+  if(!navigator.onLine) return void toast('Offline - this needs internet.');
+  postApi(obj).then(function(r){ if(!r.ok) throw new Error(r.error==='Unknown action' ? 'Update the Apps Script (Code.gs) and deploy a New version first.' : r.error); done(r); }).catch(function(e){ info('Credit', e.message); });
+}
+function creditRows(list){
+  var box = $('#crList'), total = list.reduce(function(s,x){ return s+x.due; }, 0);
+  box.innerHTML = list.length ? '<div class="crInfo">Total to be received: '+money(rnd2(total))+'</div><div class="actScroll"><table><thead><tr><th>Customer</th><th>Phone</th><th class="num">Owes</th><th class="num">Limit</th><th></th></tr></thead><tbody>'+
+    list.map(function(x){ return '<tr><td><b>'+esc(x.name)+'</b><br><small>'+esc(x.id)+'</small></td><td>'+esc(x.phone)+'</td><td class="num" style="font-weight:800">'+n2(x.due)+'</td><td class="num">'+n2(x.limit)+'</td><td style="white-space:nowrap">'+
+      (x.due>0.005 ? '<button type="button" class="b-green" data-cr="recv" data-id="'+esc(x.id)+'">Receive</button> ' : '')+(isAdmin() ? '<button type="button" class="b-ghost" data-cr="lim" data-id="'+esc(x.id)+'">Limit</button> ' : '')+'<button type="button" class="b-ghost" data-cr="his" data-id="'+esc(x.id)+'">History</button></td></tr>'; }).join('')+'</tbody></table></div>'
+    : '<div style="padding:10px;color:var(--muted)">No credit accounts yet. Find a customer above to set a limit.</div>';
+  $$('button[data-cr]',box).forEach(function(b){ b.onclick = function(){
+    var x = list.filter(function(y){ return y.id===b.dataset.id; })[0];
+    if(b.dataset.cr==='lim') return creditLimitDlg(x);
+    if(b.dataset.cr==='his') return creditHistory(x);
+    var v = vipById(x.id) || x; v.due = x.due; creditReceive(v, creditList);
+  }; });
+}
+function creditList(){ $('#crList').innerHTML = '<div style="padding:10px">Loading...</div>'; creditCall({action:'credit_list'}, function(r){ creditRows(r.list); }); }
+function creditFind(){
+  var v = custMatch($('#crFind').value)[0];
+  if(!v) return void info('Credit', 'No customer with this phone / customer number.');
+  creditCall({action:'credit_history', id:v.id}, function(r){ creditRows([{id:v.id, name:v.name, phone:v.phone, due:r.due, limit:custLimit(v.id)}]); });
+}
+function creditLimitDlg(x){
+  askInput('Credit limit', 'Most that '+x.name+' may owe (0 = admin password every time)', x.limit, 'number').then(function(n){
+    if(n===null || n==='' || !(Number(n)>=0)) return;
+    creditCall({action:'credit_limit', id:x.id, limit:Number(n)}, function(r){ var v = vipById(x.id); if(v) v.limit = Number(n); creditRows(r.list); toast('Limit saved'); refreshCatalog(true); });
+  });
+}
+function creditHistory(x){
+  creditCall({action:'credit_history', id:x.id}, function(r){
+    var T = {SALE:'Credit bill', RETURN:'Return', PAY:'Payment'};
+    var t = '<table><thead><tr><th>Date</th><th>What</th><th class="num">Amount</th><th>Note</th></tr></thead><tbody>'+r.list.map(function(e){ return '<tr><td>'+esc(e.at)+'</td><td>'+T[e.type]+(e.method?' ('+esc(PAYN[e.method])+')':'')+'</td><td class="num">'+n2(e.amount)+'</td><td>'+esc(e.note)+'</td></tr>'; }).join('')+'</tbody></table>';
+    modal({title:x.name+' - owes '+money(r.due), wide:true, html:'<div class="actScroll">'+t+'</div>', buttons:[{id:'print',label:'Print',cls:'b-teal'},{id:'close',label:'Close',primary:true}]}).then(function(y){
+      if(y.id==='print') printHtml('<h2>'+esc(x.name)+' ('+esc(x.id)+')</h2><h3>Owes '+money(r.due)+'</h3>'+t, 'A4');
+    });
+  });
+}
+
+/* =====================================================================
    PURCHASE ENTRY (GRN)  - the unsaved entry is kept on this PC
    ===================================================================== */
 function grnNew(){ return {id:'GRN-'+devId()+'-'+Date.now().toString(36), supplier:'', invoice:'', date:ymd(), note:'', lines:[]}; }
@@ -3802,7 +3994,7 @@ function grnDlg(){
           q('gErr').textContent = ''; q('gFind').value = '';
           var ex = G.lines.filter(function(l){ return l.sku===it.sku && !Number(l.pk); })[0];
           if(ex) ex.qty = (Number(ex.qty)||0)+1;
-          else { G.lines.push({sku:it.sku, name:it.name, qty:1, cost:it.cost===''||it.cost==null?'':it.cost, retail:'', old:it.retail, stock:it.stock}); if(!q('gSup').value.trim() && it.sup){ q('gSup').value = G.supplier = it.sup; } }
+          else { G.lines.push({sku:it.sku, name:it.name, qty:1, cost:it.cost===''||it.cost==null?'':it.cost, retail:'', old:it.retail, stock:bsOn()?stockOf(it.sku):it.stock}); if(!q('gSup').value.trim() && it.sup){ q('gSup').value = G.supplier = it.sup; } }
           keep(); draw();
         };
         q('gFind').onkeydown = function(e){ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); add(); } };
@@ -3822,7 +4014,7 @@ function grnDlg(){
           if(G.lines.some(function(l){ return !(Number(l.qty)>0); })) return void (q('gErr').textContent = 'Every quantity must be more than 0');
           if(!navigator.onLine) return void (q('gErr').textContent = 'Needs internet. The entry is kept on this PC.');
           btn.disabled = true; q('gErr').textContent = ''; btn.textContent = 'Saving...';
-          postApi({action:'purchase_save', grn:{id:G.id, supplier:G.supplier, invoice:G.invoice, date:G.date, note:G.note, lines:G.lines.map(function(l){ return {sku:l.sku, qty:Number(l.qty), cost:Number(l.cost)||0, retail:l.retail, pk:Number(l.pk)||0}; })}}).then(function(r){
+          postApi({action:'purchase_save', grn:{branch:A.branchId, id:G.id, supplier:G.supplier, invoice:G.invoice, date:G.date, note:G.note, lines:G.lines.map(function(l){ return {sku:l.sku, qty:Number(l.qty), cost:Number(l.cost)||0, retail:l.retail, pk:Number(l.pk)||0}; })}}).then(function(r){
             if(!r.ok) throw new Error(r.error||'failed');
             return kvSet('grnDraft', null).then(function(){ close('done'); toast('Purchase saved - stock updated'); refreshCatalog(true); });
           }).catch(function(e){ btn.disabled = false; btn.textContent = 'Save purchase (add to stock)'; q('gErr').textContent = 'Not confirmed: '+e.message+'. Press Save again - it will not be added twice.'; });
@@ -3996,9 +4188,9 @@ function tender(){
   var isRet = b.mode==='Return';
   if(isRet){
     var rp = 'CASH';
-    modal({title:'Return', html:'<div class="tdHead ret"><div><small>REFUND / CREDIT</small><b>'+money(Math.abs(t.grand))+'</b></div></div><div class="tdLbl">Refund method</div>'+payBtns(),
-      buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Refund',cls:'b-green',primary:true}],
-      onOpen:function(root){ payInit(root, 'CASH', function(m){ rp = m; }); }
+    modal({title:'Return', html:'<div class="tdHead ret"><div><small>REFUND / CREDIT</small><b>'+money(Math.abs(t.grand))+'</b></div></div><div class="tdLbl">Refund method</div>'+payBtns()+'<div id="tErr" class="ctErr"></div>',
+      buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Refund',cls:'b-green',primary:true,validate:function(root){ if(rp==='CREDIT' && !b.custId){ $('#tErr',root).textContent = 'Select the customer first (to take it off his due).'; return false; } }}],
+      onOpen:function(root){ payInit(root, 'CASH', function(m){ rp = m; $('#tErr',root).textContent = rp==='CREDIT' && b.custId ? 'This amount is taken off what he owes.' : ''; }); }
     }).then(function(r){ if(r.id==='ok') commit(t.grand, 0, rp); else focusEntry(); });
     return;
   }
@@ -4010,15 +4202,16 @@ function tender(){
     strip+'<div class="tdLbl">Payment method</div>'+payBtns()+
     '<div id="cashPart"><div class="tdLbl">Amount tendered</div><div class="tdAmt"><span>Rs</span><input class="big2" id="tAmt" type="number" step="any" value="'+gt.toFixed(2)+'"></div>'+
     '<div class="quick">'+quick.map(function(v){ return '<button data-q="'+v+'">'+(v===gt?'Exact':n2(v))+'</button>'; }).join('')+'</div>'+
-    '<div class="tdChg"><span>Change to give</span><b id="tChg">'+money(0)+'</b></div></div>',
+    '<div class="tdChg"><span>Change to give</span><b id="tChg">'+money(0)+'</b></div></div><div id="tCred"></div><div id="tErr" class="ctErr"></div>',
     buttons:[{id:'cancel',label:'Cancel'},{id:'ok',label:'Save bill',cls:'b-green',primary:true,validate:function(root){
+      if(payMode==='CREDIT' && !b.custId){ $('#tErr',root).textContent = 'Credit needs a customer. Cancel, select the customer, then Tender again.'; beep(); return false; }
       var v = parseFloat($('#tAmt',root).value); if(!(v >= gt-0.005 && v>=0)){ $('#tAmt',root).style.outline='2px solid red'; beep(); return false; }
     }}],
     onOpen:function(root, close){
       $$('button[data-pt]',root).forEach(function(x){ x.onclick = function(){ close('pt-'+x.dataset.pt); }; });
       var inp = $('#tAmt',root), chg = $('#tChg',root);
       var upd = function(){ var v = parseFloat(inp.value); chg.textContent = money(isFinite(v) ? Math.max(0, rnd2(v-gt)) : 0); };
-      payInit(root, 'CASH', function(m){ payMode = m; var cash = m==='CASH'; $('#cashPart',root).style.display = cash ? '' : 'none'; if(!cash){ inp.value = gt.toFixed(2); upd(); } else { inp.focus(); inp.select(); } });
+      payInit(root, 'CASH', function(m){ payMode = m; var cash = m==='CASH'; $('#cashPart',root).style.display = cash ? '' : 'none'; $('#tErr',root).textContent = ''; $('#tCred',root).innerHTML = m==='CREDIT' && b.custId ? creditInfo(b.custId, gt) : ''; if(!cash){ inp.value = gt.toFixed(2); upd(); } else { inp.focus(); inp.select(); } });
       inp.addEventListener('input', upd);
       $$('button[data-q]',root).forEach(function(q){ q.onclick = function(){ inp.value = Number(q.dataset.q).toFixed(2); upd(); inp.focus(); }; });
     }
@@ -4028,21 +4221,25 @@ function tender(){
     if(r.id==='pt-ver') return verifyDlg(b.custId, tender);
     if(r.id!=='ok') return focusEntry();
     var tn = payMode==='CASH' ? parseFloat($('#tAmt',r.root).value) : gt;
-    if(b.red) redeemAndSave(b, tn, rnd2(tn-gt), payMode); else commit(tn, rnd2(tn-gt), payMode);
+    var save = function(){ if(b.red) redeemAndSave(b, tn, rnd2(tn-gt), payMode); else commit(tn, rnd2(tn-gt), payMode); };
+    b.creditOk = '';
+    if(payMode==='CREDIT'){ tn = 0; var keep = save; save = function(){ tn = gt; keep(); }; if(creditOver(b.custId, gt)) return creditApprove(b, gt, save); }
+    save();
   });
 }
-var PAYN = {CASH:'Cash', CARD:'Card', OTHER:'Other'};
+var PAYN = {CASH:'Cash', CARD:'Card', OTHER:'Other', CREDIT:'Credit'};
 var PAYI = {
   CASH:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.7"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>',
   CARD:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>',
-  OTHER:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.5 8.5l2 2 3.5-3.5"/></svg>'
+  OTHER:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.5 8.5l2 2 3.5-3.5"/></svg>',
+  CREDIT:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>'
 };
-function payBtns(){ return '<div class="paySel" id="paySel">'+[['CASH','Cash','F1'],['CARD','Card','F2'],['OTHER','Other','F3']].map(function(x){ return '<button type="button" data-p="'+x[0]+'">'+PAYI[x[0]]+'<span>'+x[1]+'</span><small>'+x[2]+'</small></button>'; }).join('')+'</div>'; }
+function payBtns(){ return '<div class="paySel" id="paySel">'+[['CASH','Cash','F1'],['CARD','Card','F2'],['OTHER','Other','F3']].concat(custShown() ? [['CREDIT','Credit','F4']] : []).map(function(x){ return '<button type="button" data-p="'+x[0]+'">'+PAYI[x[0]]+'<span>'+x[1]+'</span><small>'+x[2]+'</small></button>'; }).join('')+'</div>'; }
 
 function payInit(root, def, cb){
   var cur = def, set = function(m){ cur = m; $$('#paySel button', root).forEach(function(b){ b.classList.toggle('on', b.dataset.p===m); }); cb(m); };
   $$('#paySel button', root).forEach(function(b){ b.onclick = function(){ set(b.dataset.p); }; });
-  root.addEventListener('keydown', function(e){ var m = {F1:'CASH', F2:'CARD', F3:'OTHER'}[e.key]; if(m){ e.preventDefault(); e.stopPropagation(); set(m); } });
+  root.addEventListener('keydown', function(e){ var m = {F1:'CASH', F2:'CARD', F3:'OTHER', F4:custShown() ? 'CREDIT' : ''}[e.key]; if(m){ e.preventDefault(); e.stopPropagation(); set(m); } });
   set(def);
 }
 function snapshot(b, tendered, change, id, no, pay){
@@ -4054,6 +4251,7 @@ function snapshot(b, tendered, change, id, no, pay){
     tendered:tendered||0, change:change||0, cashier:(A.session ? A.session.name : ''), cashier_id:(A.session ? A.session.user : ''), pay:pay||'CASH', incl:incl,
     cust_id:b.custId||'', cust_name:b.custId ? (b.custName||'') : '', points:vipPoints(b, t.grand), redeem:t.redeem||0,
     warPrint:warOn() && setting('Warranty_Print','')==='Y',
+    credit_ok:pay==='CREDIT' ? (b.creditOk||'') : '', due:pay==='CREDIT' && b.custId ? rnd2(custDue(b.custId)+t.grand) : null,
     items:(function(){
       var out = [], n = 0;
       b.lines.forEach(function(l){
@@ -4145,6 +4343,7 @@ function receiptHTML(s, paper){
   if(s.saved>0 && !isRet) h += '<div class="ln"><span>You saved (offers)</span><span>'+m(s.saved)+'</span></div>';
   if(isRet && s.ref_bill) h += '<div class="ln"><span>Original bill</span><span>'+esc(s.ref_bill)+'</span></div>';
   h += '<div class="ln"><span>'+(isRet?'Refund by':'Paid by')+'</span><span>'+esc(PAYN[s.pay||'CASH'])+'</span></div>';
+  if(s.pay==='CREDIT' && s.due!=null) h += '<div class="ln tt"><span>Total due</span><span>'+n2(s.due)+'</span></div>'+(isRet?'':'<div style="margin-top:24px">Signature: ______________</div>');
   if(!isRet && (s.pay||'CASH')==='CASH') h += '<div class="ln"><span>Tendered</span><span>'+n2(s.tendered)+'</span></div><div class="ln"><span>Change</span><span>'+n2(s.change)+'</span></div>';
   if(s.cust_id) h += '<div class="ln"><span>'+(s.points<0?'Points removed':'Points earned')+'</span><span>'+n2(Math.abs(s.points||0))+'</span></div>';
   h += '<hr>'+P.retBox()+(foot?'<div class="c">'+foot+'</div>':'')+P.barcode+'<div class="c" style="margin-top:6px">.</div>';
@@ -4723,8 +4922,8 @@ function bindEvents(){
   $('#btnPurchase').onclick = function(){ grnDlg(); };
   warBind();
   $('#dLoad').addEventListener('click', function(){ warDash(); });
-  $('#dayBtn').onclick = counterDlg; $('#dcLoad').onclick = dayList;
-  window.addEventListener('online', dayFlush);
+  $('#dayBtn').onclick = counterDlg; $('#crLoad').onclick = creditList; $('#bsFind').oninput = bsShow; $('#bsTr').onclick = bsTransfer; $('#bsHist').onclick = bsPast; $('#crGo').onclick = creditFind; $('#dcLoad').onclick = dayList;
+  window.addEventListener('online', dayFlush); window.addEventListener('online', credFlush);
   $('#btnAlerts').onclick = function(){ alertsDlg(); };
   $('#btnEditItem').onclick = function(){ var l = A.bill.lines[A.lastLine], it = l && A.bySku[l.sku.toLowerCase()]; if(it) itemDlg(it); };
   $('#modeSel').onchange = function(){ setMode(this.value); };
@@ -4811,7 +5010,7 @@ function switchBranch(id){
   if(id===A.branchId) return;
   if(A.bill.lines.length){ holdBill().then(go); } else go();
   function go(){
-    A.draftReady = false; if(A.db) A.db.close();
+    A.draftReady = false; var oldDb = A.db; if(oldDb) setTimeout(function(){ oldDb.close(); }, 3000);   // a write still on its way must not hit a closed database
     A.branchId = id; lsSet('pos_branch', id); A.bill = newBill('Retail'); A.lastLine = -1; $('#modeSel').value = 'Retail';
     loadBranchData().then(function(){ refreshCatalog(true).then(renderChips); toast('Branch: '+branchName()); focusEntry(); BKA.loc = null; setTimeout(function(){ bkAutoRun(false, false); }, 2500); });
   }
@@ -4863,7 +5062,7 @@ function applyPerms(){
   set('#nav button[data-v="dash"]', can('dash'));
   set('#btnAddItem', can('items')); set('#btnPurchase', can('purchase') && !can('items')); /* normally inside the item page */ set('#btnImport', can('import')); set('#bDisc', can('discount'));
   $$('#btnEditItem').forEach(function(e){ e.classList.remove('adminOnly'); e.classList.toggle('noperm', !can('items')); });
-  set('#bkSrvCard', isMain() || can('drivebackup')); set('#bkSrvOn', isMain()); set('#bkLocCard, #bkData', can('backup')); set('#dHealth', isMain() || can('storage')); set('#sTest', isMain());
+  set('#bkSrvCard', isMain() || can('drivebackup')); set('#bkSrvOn', isMain()); set('#bkLocCard, #bkData', can('backup')); set('#dHealth', isMain() || can('storage')); set('#dCredit', can('customers') && custShown()); set('#dBStock', bsOn()); set('#bsTr, #bsHist', can('purchase')); set('#sTest', isMain());
   var u = $('#sUrlLock'); if(u){ var box = u.closest('div.adminOnly, div[data-url]'); if(box){ box.setAttribute('data-url','1'); box.classList.remove('adminOnly'); box.classList.toggle('noperm', !isMain()); var l = box.previousElementSibling; if(l){ l.classList.remove('adminOnly'); l.classList.toggle('noperm', !isMain()); } } }
   if(!isMain()){ $('#sUrl').value = ''; }
   set('#uBar, #uCard', can('users')); set('#actCard', can('activity'));
@@ -4956,7 +5155,7 @@ function enterApp(s){
     if(A.restoredNo){ var rn = A.restoredNo; A.restoredNo = null; setStatus('Your unfinished bill was saved to Hold as '+rn+'. Press Recall (F6) to continue it.', false); toast('Unfinished bill saved to Hold: '+rn); }
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
     refreshCatalog(true).then(function(){ renderChips(); renderBill(); });
-    updWarn(); setTimeout(flushAlerts, 3000); setTimeout(dayFlush, 5000); setTimeout(counterPrompt, 700); renderCounter();
+    updWarn(); setTimeout(flushAlerts, 3000); setTimeout(dayFlush, 5000); setTimeout(counterPrompt, 700); credLoad(); setTimeout(credFlush, 6000); renderCounter();
     bkStart();
     if(A.bills.some(function(b){ return !b.synced; })) scheduleSync(4000);
   }).catch(function(e){ setStatus('Storage error: '+e.message+'  (use Chrome/Edge, not private mode)', true); });
@@ -5019,7 +5218,7 @@ function admLoad(){
 /* =====================================================================
    REPORTS  (admin: all branches / one branch from the Sheet;  every user: own bills on this PC)
    ===================================================================== */
-function repGroup(name){ return {name:name, nS:0, nR:0, sales:0, rets:0, disc:0, tax:0, pay:{CASH:0, CARD:0, OTHER:0}}; }
+function repGroup(name){ return {name:name, nS:0, nR:0, sales:0, rets:0, disc:0, tax:0, pay:{CASH:0, CARD:0, OTHER:0, CREDIT:0}}; }
 function repAdd(o, b){
   if(b.type==='RETURN'){ o.nR++; o.rets += Math.abs(b.total); } else { o.nS++; o.sales += b.total; }
   o.disc += b.discount_amt||0; o.tax += b.tax_amt||0;
@@ -5064,7 +5263,7 @@ function repHTML(R, o, paper){
   var L = function(a, b, cls){ return '<div class="ln'+(cls?' '+cls:'')+'"><span>'+a+'</span><span>'+b+'</span></div>'; };
   var h2 = '<div class="c sh">'+store+'</div><div class="c"><b>'+esc(o.title)+'</b></div><hr>'+meta.map(function(x){ return '<div>'+x[0]+': '+esc(x[1])+'</div>'; }).join('')+'<hr>'+
     L('Sales bills', T.nS)+L('Gross sales', n2(T.sales))+L('Returns ('+T.nR+')', '-'+n2(T.rets))+'<hr>'+L('NET SALES', n2(net), 'tt')+'<hr>'+
-    L('Discount', n2(T.disc))+L('Tax', n2(T.tax))+'<hr><div class="c"><b>PAYMENTS (net)</b></div>'+L('Cash', n2(T.pay.CASH))+L('Card', n2(T.pay.CARD))+L('Other', n2(T.pay.OTHER))+'<hr>'+L('CASH IN DRAWER', n2(T.pay.CASH), 'tt');
+    L('Discount', n2(T.disc))+L('Tax', n2(T.tax))+'<hr><div class="c"><b>PAYMENTS (net)</b></div>'+L('Cash', n2(T.pay.CASH))+L('Card', n2(T.pay.CARD))+L('Other', n2(T.pay.OTHER))+(T.pay.CREDIT ? L('Credit (due)', n2(T.pay.CREDIT)) : '')+'<hr>'+L('CASH IN DRAWER', n2(T.pay.CASH), 'tt');
   if(o.byBranch){ h2 += '<hr><div class="c"><b>BY BRANCH</b></div>'; repRows(R.byB).forEach(function(g){ h2 += '<div class="it">'+esc(g.name)+'</div>'+L('Net '+(g.nS+g.nR)+' bills', n2(g.sales-g.rets))+L('Cash / Card', n2(g.pay.CASH)+' / '+n2(g.pay.CARD)); }); }
   if(o.byCashier){ h2 += '<hr><div class="c"><b>BY CASHIER</b></div>'; repRows(R.byC).forEach(function(g){ h2 += '<div class="it">'+esc(g.name)+'</div>'+L('Net '+(g.nS+g.nR)+' bills', n2(g.sales-g.rets))+L('Cash / Card', n2(g.pay.CASH)+' / '+n2(g.pay.CARD)); }); }
   if(o.list && o.list.length){ h2 += '<hr><div class="c"><b>BILLS</b></div>'; o.list.forEach(function(b){ h2 += L(esc(String(b.bill_no).slice(-9))+' '+(b.created||'').slice(11,16)+' '+(b.pay||'CASH').slice(0,1), n2(b.total)); }); }
@@ -5077,7 +5276,7 @@ function printHtml(html, paper){
   setTimeout(function(){ window.print(); }, 80);
 }
 function payCards(T){
-  return '<div class="pc cash"><small>CASH</small><b>'+money(T.pay.CASH)+'</b></div><div class="pc card"><small>CARD</small><b>'+money(T.pay.CARD)+'</b></div><div class="pc other"><small>OTHER</small><b>'+money(T.pay.OTHER)+'</b></div><div class="pc tot"><small>TOTAL RECEIVED</small><b>'+money(T.pay.CASH+T.pay.CARD+T.pay.OTHER)+'</b></div>';
+  return '<div class="pc cash"><small>CASH</small><b>'+money(T.pay.CASH)+'</b></div><div class="pc card"><small>CARD</small><b>'+money(T.pay.CARD)+'</b></div><div class="pc other"><small>OTHER</small><b>'+money(T.pay.OTHER)+'</b></div>'+(T.pay.CREDIT ? '<div class="pc credit"><small>CREDIT (not received)</small><b>'+money(T.pay.CREDIT)+'</b></div>' : '')+'<div class="pc tot"><small>TOTAL RECEIVED</small><b>'+money(T.pay.CASH+T.pay.CARD+T.pay.OTHER)+'</b></div>';
 }
 function rngDates(r){
   var f = new Date(), t = new Date();
@@ -5250,7 +5449,7 @@ function admCharts(bills, byD, RC){
     c += chCard('Sales by hour', a<0 ? '<div class="nod">No data</div>' : chCols(hr.slice(a, z+1), hr.map(function(_, h){ return h+'h'; }).slice(a, z+1), '#16a34a'), '<span class="chg nu" id="chGrow">&hellip;</span>');
   }
   var T = RC.T;
-  c += chCard('Payment mix', chDonut([{n:'Cash', v:T.pay.CASH, c:'#16a34a'},{n:'Card', v:T.pay.CARD, c:'#2563eb'},{n:'Other', v:T.pay.OTHER, c:'#f59e0b'}]));
+  c += chCard('Payment mix', chDonut([{n:'Cash', v:T.pay.CASH, c:'#16a34a'},{n:'Card', v:T.pay.CARD, c:'#2563eb'},{n:'Other', v:T.pay.OTHER, c:'#f59e0b'},{n:'Credit', v:T.pay.CREDIT, c:'#dc2626'}]));
   var br = Object.keys(RC.byB).map(function(k){ var g = RC.byB[k]; return {n:g.name, v:g.sales-g.rets}; }).sort(function(a, b){ return b.v-a.v; }).slice(0,6);
   c += chCard('Branches (net)', chHBars(br, CH_COL));
   var it = {}; (ADM.items||[]).forEach(function(l){ var o = it[l.sku] = it[l.sku] || {n:l.name, v:0}; o.v += l.line_total; });
@@ -5785,9 +5984,10 @@ function custPick(){
         typed = q.value.trim(); shown = custMatch(typed);
         var full = custPhoneKey(typed).length>=9 || /^(vip|cus)[\s-]*\d{5,}$/i.test(typed);
         box.innerHTML = shown.map(function(v,i){ var s = vipStats(v.id), tag = s.tier==='Member' ? 'Normal' : 'VIP '+s.tier;
-            return '<div class="pickRow"><button type="button" data-i="'+i+'" class="'+(i===0?'first':'')+'"><span><b>'+esc(v.name)+'</b><small>'+esc(v.id)+' · '+esc(v.phone)+'</small></span><span class="rt"><b>'+tag+'</b><small>'+n2(s.points)+' pts</small></span></button><button type="button" class="b-blue" data-card="'+i+'">Card</button></div>'; }).join('')
+            return '<div class="pickRow"><button type="button" data-i="'+i+'" class="'+(i===0?'first':'')+'"><span><b>'+esc(v.name)+'</b><small>'+esc(v.id)+' · '+esc(v.phone)+'</small></span><span class="rt"><b>'+tag+'</b><small>'+n2(s.points)+' pts</small>'+(custDue(v.id)>0.005 ? '<small class="neg">Due '+n2(custDue(v.id))+'</small>' : '')+'</span></button>'+(custDue(v.id)>0.005 ? '<button type="button" class="b-green" data-recv="'+i+'">Receive</button>' : '')+'<button type="button" class="b-blue" data-card="'+i+'">Card</button></div>'; }).join('')
           || note(!typed ? 'Type the full phone number (07XXXXXXXX)<br>or the customer number (VIP-00001 / CUS-00001)' : full ? 'No customer with this number. Press <b>+ New customer</b>.' : 'Keep typing the full number…');
         $$('button[data-i]',box).forEach(function(bt){ bt.onclick = function(){ var v = shown[Number(bt.dataset.i)]; close('pick'); setCust(v); }; });
+        $$('button[data-recv]',box).forEach(function(bt){ bt.onclick = function(){ var v = shown[Number(bt.dataset.recv)]; close('pick'); creditReceive(v); }; });
         $$('button[data-card]',box).forEach(function(bt){ bt.onclick = function(){ var v = shown[Number(bt.dataset.card)]; close('pick'); setCust(v); custCardDlg(v); }; });
       };
       q.addEventListener('input', draw);
@@ -6597,6 +6797,7 @@ function start(){
   if(/^#join/i.test(location.hash)){ initBrand(); joinForm(); return; }
   if(/^#returns/i.test(location.hash)){ initBrand(); returnsPage(); return; }
   var wq = /^#warranty=([a-z0-9]+)/i.exec(location.hash); if(wq){ initBrand(); warPublicPage(wq[1]); return; }
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function(){});   // page opens without internet (needs sw.js beside this file)
   initBrand(); initFs(); A.bill = newBill('Retail'); bindEvents(); admBind(); bindLogin(); setMulti(false); setStatus('Ready.', false);
   if(NO_LOGIN){ enterApp({token:'open', role:'ADMIN', user:'admin', name:'Admin', exp:9e15, branches:[]}); return; }
   var s = loadSession();
