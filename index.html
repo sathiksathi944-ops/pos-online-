@@ -1227,7 +1227,7 @@ section>.ip-m{margin-top:7px;border-radius:8px;padding:5px 10px}
 .payRow .pc{border-radius:12px;padding:12px 14px;border:2px solid;background:#fff}
 .payRow .pc small{display:block;font-weight:700;font-size:12px;letter-spacing:.3px}
 .payRow .pc b{font-size:22px}
-.payRow .pc.cash{border-color:#16a34a;color:#166534}.payRow .pc.card{border-color:#2563eb;color:#1e40af}.payRow .pc.other{border-color:#d97706;color:#92400e}.payRow .pc.credit{border-color:#dc2626;color:#991b1b}.payRow .pc.tot{border-color:#312e81;color:#312e81;background:#eef2ff}
+.payRow .pc.cash{border-color:#16a34a;color:#166534}.payRow .pc.card{border-color:#2563eb;color:#1e40af}.payRow .pc.other{border-color:#d97706;color:#92400e}.payRow .pc.credit{border-color:#dc2626;color:#991b1b}.payRow .pc span{display:block;font-size:11px;font-weight:600;opacity:.8}.payRow .pc.tot{border-color:#312e81;color:#312e81;background:#eef2ff}
 td.pm{white-space:nowrap}
 
 #nav button.noperm{display:none!important}
@@ -1517,7 +1517,7 @@ body.dh-health #dHealth, body.dh-close #dClose, body.dh-war #dWar, body.dh-kpis 
       <div class="form">
         <label class="adminOnly">Apps Script URL</label><div class="adminOnly" style="min-width:0"><div id="sUrlLock" class="urlLock" role="button" tabindex="0"><span class="ul-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></svg></span><span class="ul-t"><b>Connection link <em>LOCKED</em></b><small>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</small></span><span class="ul-b">Unlock</span></div><div id="sUrlBox" style="display:none;gap:8px;min-width:0"><input id="sUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:0"><button type="button" id="sUrlEye" class="btn" style="flex:none;padding:0 14px">Lock</button></div></div>
         <label class="adminOnly">Counter of this PC</label>
-        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 40</small></div>
+        <div class="adminOnly" style="min-width:0"><select id="sCounter" style="width:100%"><option value="">Only one counter</option><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select><small style="display:block;margin-top:3px;color:#64748b">App version: 26-12 / 41</small></div>
         <label>Receipt paper</label>
         <select id="sPaper"><option value="80">Thermal 80 mm</option><option value="58">Thermal 58 mm</option><option value="A4">A4 invoice</option></select>
         <label>Print after tender</label>
@@ -3943,6 +3943,14 @@ function credFlush(){                                      // payments saved off
     });
   }).catch(function(){}).then(function(){ credBusy = false; });
 }
+function credSettle(cb){                                    // first let saved payments reach Google, then read the balances
+  var n = 0;
+  (function go(){ kvGet('credPend').then(function(p){
+    p = p || []; if(!p.length || !navigator.onLine || n++>16) return cb(p);
+    credFlush(); setTimeout(go, 400);
+  }); })();
+}
+function credWaiting(list, id){ return list.reduce(function(s,p){ return p.cust===id ? s+p.amount : s; }, 0); }
 function creditCall(obj, done){
   if(!navigator.onLine) return void toast('Offline - this needs internet.');
   postApi(obj).then(function(r){ if(!r.ok) throw new Error(r.error==='Unknown action' ? 'Update the Apps Script (Code.gs) and deploy a New version first.' : r.error); done(r); }).catch(function(e){ info('Credit', e.message); });
@@ -3959,14 +3967,15 @@ function creditRows(list){
     if(b.dataset.cr==='lim') return creditLimitDlg(x);
     if(b.dataset.cr==='his') return creditHistory(x);
     if(b.dataset.cr==='mail') return creditMail(x);
-    var v = vipById(x.id) || x; v.due = x.due; creditReceive(v, creditRefresh);
+    var v = vipById(x.id) || x; v.due = x.srv===undefined ? x.due : x.srv; creditReceive(v, creditRefresh);
   }; });
 }
-function creditList(){ $('#crList').innerHTML = '<div style="padding:10px">Loading...</div>'; creditCall({action:'credit_list'}, function(r){ creditRows(r.list); }); }
+function creditList(){ $('#crList').innerHTML = '<div style="padding:10px">Loading...</div>'; credSettle(function(p){ creditCall({action:'credit_list'}, function(r){
+  r.list.forEach(function(x){ x.srv = x.due; x.due = rnd2(x.due-credWaiting(p, x.id)); }); creditRows(r.list); }); }); }
 function creditFind(){
   var v = custMatch($('#crFind').value)[0];
   if(!v) return void info('Credit', 'No customer with this phone / customer number.');
-  creditCall({action:'credit_history', id:v.id}, function(r){ creditRows([{id:v.id, name:v.name, phone:v.phone, due:r.due, limit:custLimit(v.id)}]); });
+  credSettle(function(p){ creditCall({action:'credit_history', id:v.id}, function(r){ creditRows([{id:v.id, name:v.name, phone:v.phone, srv:r.due, due:rnd2(r.due-credWaiting(p, v.id)), limit:custLimit(v.id)}]); }); });
 }
 function creditPage(){
   $('#crFind').value = ''; $('#crList').innerHTML = '';
@@ -4001,19 +4010,20 @@ function crFresh(){                                          // the amounts on t
   });
 }
 function crCard(v, after){
-  creditCall({action:'credit_history', id:v.id}, function(r){
+  credSettle(function(){ creditCall({action:'credit_history', id:v.id}, function(r){
     var c = vipById(v.id), lim = c ? Number(c.limit)||0 : 0; if(c) c.due = r.due;
-    var x = {id:v.id, name:v.name, phone:v.phone||'', due:r.due, limit:lim};
+    var left = rnd2(r.due-credWaiting(A.credPend||[], v.id));
+    var x = {id:v.id, name:v.name, phone:v.phone||'', due:left, limit:lim};
     var btns = [{id:'close',label:'Close',primary:true},{id:'his',label:'History',cls:'b-ghost'}];
     if(isAdmin()) btns.push({id:'lim',label:'Limit',cls:'b-ghost'});
-    if(r.due>0.005){ if(can('customers')) btns.push({id:'mail',label:'Send e-mail',cls:'b-blue'}); btns.push({id:'recv',label:'Receive money',cls:'b-green'}); }
-    modal({title:v.name+' · '+v.id, html:'<div class="crBig"><small>Amount due</small><b>'+money(r.due)+'</b><span>Limit '+money(lim)+(x.phone?' · '+esc(x.phone):'')+(v.email?' · '+esc(v.email):'')+'</span></div>', buttons:btns}).then(function(y){
+    if(left>0.005){ if(can('customers')) btns.push({id:'mail',label:'Send e-mail',cls:'b-blue'}); btns.push({id:'recv',label:'Receive money',cls:'b-green'}); }
+    modal({title:v.name+' · '+v.id, html:'<div class="crBig"><small>Amount due</small><b>'+money(left)+'</b><span>Limit '+money(lim)+(x.phone?' · '+esc(x.phone):'')+(v.email?' · '+esc(v.email):'')+'</span></div>', buttons:btns}).then(function(y){
       if(y.id==='his') creditHistory(x);
       if(y.id==='lim') creditLimitDlg(x, after);
       if(y.id==='mail') creditMail(x);
       if(y.id==='recv'){ var t = c || x; t.due = r.due; creditReceive(t, after); }
     });
-  });
+  }); });
 }
 function creditMail(x){
   creditCall({action:'credit_mail', id:x.id, preview:true}, function(p){
@@ -5357,7 +5367,7 @@ function printHtml(html, paper){
   setTimeout(function(){ window.print(); }, 80);
 }
 function payCards(T){
-  return '<div class="pc cash"><small>CASH</small><b>'+money(T.pay.CASH)+'</b></div><div class="pc card"><small>CARD</small><b>'+money(T.pay.CARD)+'</b></div><div class="pc other"><small>OTHER</small><b>'+money(T.pay.OTHER)+'</b></div>'+(T.pay.CREDIT ? '<div class="pc credit"><small>CREDIT (not received)</small><b>'+money(T.pay.CREDIT)+'</b></div>' : '')+'<div class="pc tot"><small>TOTAL RECEIVED</small><b>'+money(T.pay.CASH+T.pay.CARD+T.pay.OTHER)+'</b></div>';
+  return '<div class="pc cash"><small>CASH</small><b>'+money(T.pay.CASH)+'</b></div><div class="pc card"><small>CARD</small><b>'+money(T.pay.CARD)+'</b></div><div class="pc other"><small>OTHER</small><b>'+money(T.pay.OTHER)+'</b></div>'+(T.pay.CREDIT ? '<div class="pc credit"><small>SOLD ON CREDIT</small><b>'+money(T.pay.CREDIT)+'</b></div>' : '')+'<div class="pc tot"><small>PAID AT BILLING</small><b>'+money(T.pay.CASH+T.pay.CARD+T.pay.OTHER)+'</b></div>';
 }
 function rngDates(r){
   var f = new Date(), t = new Date();
@@ -5540,6 +5550,22 @@ function admCharts(bills, byD, RC){
   $('#dCharts').innerHTML = c;
   $$('#dCharts [data-ins]').forEach(function(e){ e.onclick = function(){ insGo(e.getAttribute('data-ins')); }; });
 }
+/* money still owed by credit customers, and credit money received in the chosen dates */
+function crDash(){
+  var tag = ++crDash.id;
+  if(!navigator.onLine || !(isAdmin() || can('customers'))) return;
+  credSettle(function(){
+    postApi({action:'credit_list', from:$('#fFrom').value, to:$('#fTo').value, branch:$('#fBranch').value}).then(function(r){
+      if(tag!==crDash.id || !r.ok) return;
+      var owed = rnd2(r.list.reduce(function(s,x){ return s+(x.due>0 ? x.due : 0); }, 0)), g = r.got, got = g ? rnd2(g.CASH+g.CARD+g.OTHER) : 0;
+      if(!owed && !got && !$('#dPay .credit')) return;
+      $$('#dPay .crx').forEach(function(e){ e.remove(); });
+      $('#dPay').insertAdjacentHTML('beforeend', (g ? '<div class="pc cash crx" id="crGot"><small>CREDIT MONEY RECEIVED</small><b>'+money(got)+'</b><span>Cash '+n2(g.CASH)+' &middot; Card '+n2(g.CARD)+' &middot; Other '+n2(g.OTHER)+'</span></div>' : '')+
+        '<div class="pc credit crx" id="crOwed"><small>STILL TO RECEIVE (now, all branches)</small><b>'+money(owed)+'</b></div>');
+    }).catch(function(){});
+  });
+}
+crDash.id = 0;
 /* growth = this period against the period of the same length just before it */
 function admGrowth(){
   var el = $('#chGrow'); if(!el) return;
@@ -5568,7 +5594,7 @@ function admRender(){
   var bx = function(k, h){ return dashOff(k) ? '' : h; };
   $('#kpis').innerHTML = bx('b_net', admKpi('k1','Net sales',n2(sales-rets))) + bx('b_gross', admKpi('k2','Gross sales',n2(sales))) + bx('b_ret', admKpi('k5','Returns',n2(rets))) +
     bx('b_count', admKpi('k4','Bills',nS+(nR?' (+'+nR+' returns)':''))) + bx('b_free', admFree()) + bx('b_disc', admKpi('k3','Discount given',n2(disc))) + bx('b_tax', admKpi('k6','Tax',n2(tax))) + bx('b_avg', admKpi('k2','Average bill',n2(nS?sales/nS:0)));
-  var RC = repCalc(bills, ADM.items); $('#dPay').innerHTML = payCards(RC.T);
+  var RC = repCalc(bills, ADM.items); $('#dPay').innerHTML = payCards(RC.T); crDash();
   try{ admCharts(bills, byD, RC); } catch(e){ $('#dCharts').innerHTML = ''; }
   try{ insRender(); } catch(e){ $('#dIns').innerHTML = ''; }
   $('#byCash').innerHTML = repRows(RC.byC).map(function(g){ return '<tr><td><b>'+esc(g.name)+'</b></td><td class="num">'+(g.nS+g.nR)+'</td><td class="num"><b>'+n2(g.sales-g.rets)+'</b></td><td class="num">'+n2(g.pay.CASH)+'</td><td class="num">'+n2(g.pay.CARD)+'</td><td class="num">'+n2(g.pay.OTHER)+'</td></tr>'; }).join('') || '<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px">No data</td></tr>';
